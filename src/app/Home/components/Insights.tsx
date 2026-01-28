@@ -132,11 +132,11 @@
 //                           <span className="font-medium">Date</span>
 //                           <span>{insight.date}</span>
 //                         </div>
-                        
+
 //                         <h3 className="text-lg font-bold text-gray-900 mb-3 line-clamp-3 group-hover:text-[#00A7B5] transition-colors">
 //                           {insight.title}
 //                         </h3>
-                        
+
 //                         <p className="text-sm text-gray-600 line-clamp-4">
 //                           {insight.description}
 //                         </p>
@@ -191,7 +191,7 @@ const Insights = () => {
   const insights = [
     {
       id: 1,
-      image: '/insight1.png',
+      image: '/insight2.jpg',
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
@@ -199,7 +199,7 @@ const Insights = () => {
     },
     {
       id: 2,
-      image: '/insight1.png',
+      image: '/insight2.jpg',
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
@@ -207,7 +207,7 @@ const Insights = () => {
     },
     {
       id: 3,
-      image: '/insight1.png',
+      image: '/insight2.jpg',
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
@@ -215,7 +215,7 @@ const Insights = () => {
     },
     {
       id: 4,
-      image: '/insight1.png',
+      image: '/insight2.jpg',
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
@@ -223,7 +223,7 @@ const Insights = () => {
     },
     {
       id: 5,
-      image: '/insight1.png',
+      image: '/insight2.jpg',
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
@@ -232,7 +232,7 @@ const Insights = () => {
   ]
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    { 
+    {
       loop: true,
       align: 'start',
       slidesToScroll: 1
@@ -253,7 +253,7 @@ const Insights = () => {
       <Heading
         title="INSIGHTS"
         linkText="EXPLORE ALL"
-        linkHref="/insights"
+        linkHref="/Insights"
       />
 
       <div className="container mx-auto px-4 max-w-7xl" style={{ fontFamily: "var(--font-ibm)" }}>
@@ -262,9 +262,9 @@ const Insights = () => {
         <div className="lg:hidden">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 mt-4">
             {insights.slice(0, 4).map((insight) => (
-              <Link 
-                key={`mobile-${insight.id}`} 
-                href={`/insights/${insight.id}`} 
+              <Link
+                key={`mobile-${insight.id}`}
+                href={`/insights/${insight.id}`}
                 className="group block"
               >
                 <div className="bg-transparent overflow-hidden">
@@ -274,7 +274,7 @@ const Insights = () => {
                       src={insight.image}
                       alt={insight.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
 
@@ -284,11 +284,11 @@ const Insights = () => {
                       <span className="font-medium">Date</span>
                       <span>{insight.date}</span>
                     </div>
-                    
+
                     <h3 className="text-sm sm:text-sm md:text-base font-bold text-gray-900 mb-1 sm:mb-2 line-clamp-3 group-hover:text-[#00A7B5] transition-colors leading-tight">
                       {insight.title}
                     </h3>
-                    
+
                     <p className="text-xs sm:text-xs md:text-sm text-gray-600 line-clamp-3 sm:line-clamp-4 leading-snug">
                       {insight.description}
                     </p>
@@ -300,7 +300,7 @@ const Insights = () => {
 
           {/* See More Button - Mobile/Tablet Only */}
           <div className="flex justify-center mt-6 md:mt-8">
-            <Link 
+            <Link
               href="/insights"
               className="px-8 sm:px-10 py-2.5 sm:py-3 bg-gray-800 text-white text-sm sm:text-base font-semibold rounded-full hover:bg-gray-700 transition-colors shadow-md"
             >
@@ -339,7 +339,7 @@ const Insights = () => {
                             src={insight.image}
                             alt={insight.title}
                             fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="transition-transform duration-300 group-hover:scale-105"
                           />
                         </div>
 
@@ -349,11 +349,11 @@ const Insights = () => {
                             <span className="font-medium">Date</span>
                             <span>{insight.date}</span>
                           </div>
-                          
+
                           <h3 className="text-lg font-bold text-gray-900 mb-3 line-clamp-3 group-hover:text-[#00A7B5] transition-colors">
                             {insight.title}
                           </h3>
-                          
+
                           <p className="text-sm text-gray-600 line-clamp-4">
                             {insight.description}
                           </p>

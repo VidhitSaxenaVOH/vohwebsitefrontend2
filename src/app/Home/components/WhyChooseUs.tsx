@@ -213,8 +213,8 @@ const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                     <path d="M15.5 9.5L17 11l-1.5 1.5L17 14l-1.5-1.5L14 14l1.5-1.5L14 11z" />
                 </svg>
             ),
-            title: 'Speakership',
-            description: 'Take the stage at healthcare forums to drive conversations and share bold perspectives.'
+            title: 'Brand Solutions',
+            description: 'Take center stage at healthcare forums to spark conversations and share bold perspectives.'
         }
     ]
 
@@ -263,7 +263,7 @@ const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                                 className="bg-white rounded-xl sm:rounded-2xl shadow-md p-2 sm:p-3 md:p-4 hover:shadow-lg transition-all duration-300"
                             >
                                 {/* Icon */}
-                                <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-linear-to-b from-[#048DEF] to-[#02BD9A] rounded-full flex items-center justify-center text-white mb-2 sm:mb-3 mx-auto">
+                                <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-linear-to-b from-[#048DEF]/60 to-[#02BD9A]/60 rounded-full flex items-center justify-center text-white mb-2 sm:mb-3 mx-auto">
                                     {feature.icon}
                                 </div>
 
@@ -301,12 +301,12 @@ const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                             <h2 className="text-[32px] font-bold text-gray-800 mb-2">
                                 {title}
                             </h2>
-                            <h3 className="text-[44px] font-bold bg-linear-to-r from-[#048DEF] to-[#02BD9A] bg-clip-text text-transparent mb-6">
+                            <h3 className="text-[44px] font-bold bg-linear-to-r from-[#048DEF]/60 to-[#02BD9A]/60 bg-clip-text text-transparent mb-6">
                                 {highlightText}
                             </h3>
                             <Link
                                 href={buttonUrl}
-                                className="inline-block px-6 py-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-lg hover:shadow-xl"
+                                className="inline-block px-8 py-3 bg-gray-800 hover:bg-gray-600 text-white font-semibold rounded-full transition-colors duration-300 shadow-lg hover:shadow-xl text-lg"
                             >
                                 {buttonText}
                             </Link>
@@ -324,7 +324,7 @@ const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                                         }}
                                     >
                                         {/* Icon */}
-                                        <div className="w-16 h-16 bg-linear-to-b from-[#048DEF] to-[#02BD9A] rounded-full flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300 mx-auto">
+                                        <div className="w-16 h-16 bg-linear-to-b from-[#048DEF]/60 to-[#02BD9A]/60 rounded-full flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300 mx-auto">
                                             {feature.icon}
                                         </div>
 

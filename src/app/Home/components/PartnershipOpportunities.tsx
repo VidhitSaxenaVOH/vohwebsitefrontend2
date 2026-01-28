@@ -203,11 +203,11 @@ const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> = ({
                 {/* Content */}
                 <div className="px-4 sm:px-6 md:px-8" style={{ fontFamily: "var(--font-ibm)" }}>
                     {/* Badge */}
-                    <div className="mb-3 md:mb-4 flex justify-center">
+                    {/* <div className="mb-3 md:mb-4 flex justify-center">
                         <span className="px-4 py-1.5 bg-linear-to-r from-[#048DEF] to-[#02BD9A] text-white text-xs font-bold rounded-full uppercase inline-block">
                             {badge}
                         </span>
-                    </div>
+                    </div> */}
 
                     {/* Titles */}
                     <div className="mb-2 md:mb-4 px-4 sm:px-0">
@@ -284,18 +284,18 @@ const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> = ({
                             {/* Left Column - Text Content */}
                             <div>
                                 {/* Badge */}
-                                <div className="inline-block mb-4">
+                                {/* <div className="inline-block mb-4">
                                     <span className="px-4 py-1.5 bg-linear-to-r from-[#048DEF] to-[#02BD9A] text-white text-xs font-bold rounded-full uppercase">
                                         {badge}
                                     </span>
-                                </div>
+                                </div> */}
 
                                 <div className="flex flex-col space-y-2">
                                     {/* Title */}
                                     <h3 className="text-4xl xl:text-5xl font-bold text-gray-900">
                                         {title}
                                     </h3>
-                                    <h4 className="text-4xl xl:text-5xl font-bold bg-linear-to-r from-[#048DEF] to-[#02BD9A] bg-clip-text text-transparent py-1">
+                                    <h4 className="text-4xl xl:text-5xl font-bold bg-linear-to-r from-[#048DEF] to-[#02BD9A] bg-clip-text text-transparent py-2">
                                         {highlightText}
                                     </h4>
                                     <h5 className="text-3xl xl:text-[42px] font-bold text-gray-900 mb-4">
@@ -312,7 +312,7 @@ const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> = ({
                                 <div className="flex flex-wrap gap-4">
                                     <Link
                                         href={primaryButtonUrl}
-                                        className="inline-flex items-center gap-2 px-6 py-2.5 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
+                                        className="inline-flex items-center gap-2 px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
                                     >
                                         {primaryButtonText}
                                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -321,7 +321,7 @@ const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> = ({
                                     </Link>
                                     <Link
                                         href={secondaryButtonUrl}
-                                        className="inline-flex items-center px-8 py-2.5 bg-white hover:bg-gray-50 text-gray-900 font-semibold rounded-full border-2 border-gray-900 transition-all duration-300 shadow-md hover:shadow-lg"
+                                        className="inline-flex items-center px-4 py-1.5 bg-white hover:bg-gray-50 text-gray-900 font-semibold rounded-full border-2 border-gray-900 transition-all duration-300 shadow-md hover:shadow-lg"
                                     >
                                         {secondaryButtonText}
                                     </Link>

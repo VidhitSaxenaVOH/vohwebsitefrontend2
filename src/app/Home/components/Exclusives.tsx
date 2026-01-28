@@ -56,7 +56,7 @@
 //           key={active}
 //           className="flex flex-col justify-center animate-slideInLeft"
 //         >
-//           <span className="border border-[#00A7B5] text-[#00A7B5] font-semibold text-sm px-4 py-1 w-fit rounded-md mb-6">
+//           <span className="border border-[#00A7B5]/50 text-[#00A7B5] font-semibold text-sm px-4 py-1 w-fit rounded-md mb-6">
 //             {slides[active].tag}
 //           </span>
 
@@ -100,7 +100,7 @@
 //               >
 //                 <div
 //                   className={`rounded-xl overflow-hidden shadow-lg border-4 ${
-//                     isCenter ? "border-[#00A7B5]" : "border-transparent"
+//                     isCenter ? "border-[#00A7B5]/50" : "border-transparent"
 //                   }`}
 //                 >
 //                   <Image
@@ -327,21 +327,21 @@ const slides = [
     tag: "LISTICLES",
     title: "Patient Safety Champions 2025: Protecting Every Life",
     desc: "Patient safety is the foundation of trust and quality in healthcare. In today's fast-evolving ecosystem, ensuring safety goes beyond protocols—it requires innovation, vigilance, and a patient-first mindset.",
-    img: "/exclusive1.png",
+    img: "/listicles.jpg",
   },
   {
     id: 2,
     tag: "INSIGHTS",
     title: "Atrial Fibrillation Market – Driving Growth",
     desc: "Discover how innovation is shaping the future of cardiac care across India.",
-    img: "/exclusive2.png",
+    img: "/listicles2.jpg",
   },
   {
     id: 3,
     tag: "SPOTLIGHT",
     title: "Top Health Investors 2024",
     desc: "Meet the top leaders shaping healthcare innovation in India.",
-    img: "/exclusive3.png",
+    img: "/listicles1.jpg",
   },
 ];
 
@@ -369,13 +369,13 @@ export default function Exclusives() {
   return (
     <section className="w-full bg-[#E9F1F2] py-10">
       {/* Heading */}
-      <Heading title="EXCLUSIVE" linkText="EXPLORE ALL" linkHref="/exclusive" />
+      <Heading title="EXCLUSIVE" linkText="EXPLORE ALL" linkHref="/Exclusives" />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 mt-6 px-4 md:px-6 lg:px-0" style={{ fontFamily: "var(--font-ibm)" }}>
 
         {/* LEFT TEXT SIDE */}
         <div key={active} className="flex flex-col justify-center animate-slideInLeft">
-          <span className="bg-transparent border-2 border-[#00A7B5] text-[#00A7B5] text-xs sm:text-sm font-medium px-3 py-1 rounded-md mb-4 sm:mb-6 w-fit">
+          <span className="bg-transparent border-2 border-[#00A7B5]/50 text-[#00A7B5] text-xs sm:text-sm font-medium px-3 py-1 rounded-md mb-4 sm:mb-6 w-fit">
             {slides[active].tag}
           </span>
 
@@ -435,7 +435,7 @@ export default function Exclusives() {
                   }`}
                 > */}
                 <div
-                  className={`rounded-lg shadow-xl overflow-hidden transition-all ${isCenter ? "ring-2 ring-[#00A7B5] ring-offset-0" : "opacity-80 hover:opacity-100"
+                  className={`rounded-lg overflow-hidden transition-all ${isCenter ? "ring-2 ring-[#00A7B5] ring-offset-0" : "opacity-80 hover:opacity-100"
                     }`}
                 >
                   {/* <Image
@@ -450,7 +450,7 @@ export default function Exclusives() {
                     alt={slide.title}
                     width={window.innerWidth < 640 ? (isCenter ? 260 : 200) : (isCenter ? 400 : 260)}
                     height={window.innerWidth < 640 ? (isCenter ? 170 : 140) : (isCenter ? 260 : 180)}
-                    className="object-contain rounded-md"
+                    className="rounded-md m-2"
                   />
 
                 </div>

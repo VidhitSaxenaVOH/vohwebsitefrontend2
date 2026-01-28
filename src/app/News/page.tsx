@@ -67,32 +67,32 @@ const NewsPage = () => {
       />
 
       <NewsSection
-        title="HEALTHTECh"
-        categorySlug="finance"
-        newsItems={newsData.finance}
+        title="HEALTHTECH"
+        categorySlug="healthtech"
+        newsItems={newsData.healthtech}
       />
       <NewsSection
         title="HOSPITALS & PROVIDERS"
-        categorySlug="hospitals-&-providers"
+        categorySlug="hospitals"
         newsItems={newsData.hospitals}
       />
 
       <NewsSection
         title="DIAGNOSTICS"
-        categorySlug="diagnoatics"
+        categorySlug="diagnostics"
         newsItems={newsData.hospitals}
       />
 
       <NewsSection
         title="MEDICAL DEVICES"
-        categorySlug="medical-devices"
-        newsItems={newsData.hospitals}
+        categorySlug="medicaldevices"
+        newsItems={newsData.medicaldevices}
       />
 
       <NewsSection
         title="POLICY & PUBLIC HEALTH"
-        categorySlug="diagnoatics"
-        newsItems={newsData.hospitals}
+        categorySlug="policymedicalpublichealth"
+        newsItems={newsData.policymedicalpublichealth}
       />
 
       <NewsSection
@@ -103,14 +103,14 @@ const NewsPage = () => {
 
       <NewsSection
         title="PRECISION MEDICINE"
-        categorySlug="precision-medicine"
-        newsItems={newsData.finance}
+        categorySlug="precisionmedicine"
+        newsItems={newsData.precisionmedicine}
       />
 
       <NewsSection
         title="GLOBAL"
         categorySlug="global"
-        newsItems={newsData.hospitals}
+        newsItems={newsData.global}
       />
 
 

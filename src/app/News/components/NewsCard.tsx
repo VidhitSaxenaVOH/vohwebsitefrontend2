@@ -20,7 +20,7 @@ const NewsCard: React.FC<Props> = ({ item }) => {
     const router = useRouter();
 
     const handleClick = () => {
-        router.push(`/news/${item.category}/${item.slug}`);
+        router.push(`/News/${item.category}/${item.slug}`);
     };
 
     return (
@@ -41,7 +41,7 @@ const NewsCard: React.FC<Props> = ({ item }) => {
 
             <div className="mt-2">
                 <div className="flex flex-wrap justify-between gap-2 mb-3">
-                    <span className="inline-block px-2 py-1 bg-white border-2 border-[#00A7B5] text-[#00A7B5] text-xs font-bold rounded">
+                    <span className="inline-block px-2 py-1 bg-white border-2 border-[#00A7B5]/50 text-[#00A7B5] text-xs font-bold rounded">
                         {item.category}
                     </span>
                     <span className="text-gray-600 text-sm">
@@ -50,7 +50,7 @@ const NewsCard: React.FC<Props> = ({ item }) => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-[#363030] font-semibold text-base md:text-lg leading-tight group-hover:text-teal-600 transition-colors duration-300">
+                <h3 className="text-[#363030] font-bold text-base md:text-lg leading-tight group-hover:text-teal-600 transition-colors duration-300">
                     {item.title}
                 </h3>
             </div>

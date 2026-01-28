@@ -1,0 +1,1 @@
+export { default as NewsDetailClient } from './NewsDetailClient';

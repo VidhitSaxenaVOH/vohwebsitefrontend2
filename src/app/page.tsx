@@ -21,8 +21,8 @@ export default function Home() {
     <NewsGridSection/>
     <Events/>
     <WhyChooseUs/>
-    <Exclusives/>
     <WebStories />
+    <Exclusives/>
     <Podcast />
     <SubmitStory />
     <LeadersVoices />

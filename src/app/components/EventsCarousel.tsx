@@ -264,7 +264,7 @@ const eventsData = [
     date: "22nd - 23rd May, 2025",
     location: "Brussels, Belgium",
     shortLabel: "CONFERENCE AND SUMMIT",
-    image: "/EventsImage.png",
+    image: "/events.jpg",
     registerLink: "#",
   },
   {
@@ -273,7 +273,7 @@ const eventsData = [
     date: "10 Aug 2025",
     location: "New Delhi",
     shortLabel: "EXPO",
-    image: "/EventsImage2.png",
+    image: "/events1.jpg",
     registerLink: "#",
   },
   {
@@ -282,7 +282,7 @@ const eventsData = [
     date: "22 June, 2025",
     location: "Delhi, India",
     shortLabel: "AWARDS",
-    image: "/EventsImage.png",
+    image: "/events2.jpg",
     registerLink: "#",
   },
   {
@@ -291,7 +291,7 @@ const eventsData = [
     date: "14 Jan 2026",
     location: "London",
     shortLabel: "SUMMIT",
-    image: "/EventsImage2.png",
+    image: "/events3.jpg",
     registerLink: "#",
   },
   {
@@ -300,7 +300,7 @@ const eventsData = [
     date: "2 Feb 2026",
     location: "Singapore",
     shortLabel: "EXPO",
-    image: "/EventsImage.png",
+    image: "/events4.jpg",
     registerLink: "#",
   },
 ];
@@ -480,14 +480,14 @@ export default function EventsCarousel() {
                 className="absolute left-1/2 top-1/2 transition-all duration-500 ease-out"
               >
                 <div className="relative w-[220px] h-40 rounded-2xl overflow-hidden shadow-xl bg-white">
-                  <Image src={ev.image} alt={ev.title} fill className="object-cover" />
-                  
+                  <Image src={ev.image} alt={ev.title} fill className="" />
+
                   {/* Overlay for center card */}
                   {pos === "C" && (
                     <>
                       {/* Dark gradient overlay */}
                       <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
-                      
+
                       {/* Content overlay */}
                       {/* <div className="absolute inset-0 flex flex-col justify-end p-3">
                         <h3 className="text-white text-sm font-bold leading-tight mb-1">
@@ -521,9 +521,8 @@ export default function EventsCarousel() {
               <button
                 key={`mobile-dot-${i}`}
                 onClick={() => setCurrent(i)}
-                className={`h-2 rounded-full transition-all ${
-                  current === i ? "bg-[#02AABB] w-4" : "bg-gray-400 w-2"
-                }`}
+                className={`h-2 rounded-full transition-all ${current === i ? "bg-[#02AABB] w-4" : "bg-gray-400 w-2"
+                  }`}
               />
             ))}
           </div>
@@ -536,7 +535,7 @@ export default function EventsCarousel() {
         {/* Mobile Bottom Bar */}
         <div className="mx-4 mt-4 bg-[#02AABB] text-white rounded-2xl py-3 px-4 flex flex-wrap items-center justify-between gap-2">
           <strong className="text-sm font-semibold">{active.title}</strong>
-          
+
           <div className="flex items-center gap-4 text-xs">
             <div className="flex items-center gap-1">
               <Calendar size={12} />
@@ -575,16 +574,16 @@ export default function EventsCarousel() {
                 className="absolute left-1/2 top-1/2 transition-all duration-500 ease-out"
               >
                 <div className="relative w-[320px] h-[220px] rounded-3xl overflow-hidden shadow-xl bg-white">
-                  <Image src={ev.image} alt={ev.title} fill className="object-cover" />
-                  
+                  <Image src={ev.image} alt={ev.title} fill className="" />
+
                   {pos === "C" && (
                     <>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-                      
+                      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
+
                       <div className="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-white shadow-md text-black text-[10px] font-bold">
                         {ev.shortLabel}
                       </div>
-                      
+
                       <div className="absolute inset-0 flex flex-col justify-end p-4">
                         <h3 className="text-white text-lg font-bold leading-tight mb-2">
                           {ev.title}
@@ -617,9 +616,8 @@ export default function EventsCarousel() {
               <button
                 key={`tablet-dot-${i}`}
                 onClick={() => setCurrent(i)}
-                className={`h-2 rounded-full transition-all ${
-                  current === i ? "bg-[#02AABB] w-5" : "bg-gray-400 w-2"
-                }`}
+                className={`h-2 rounded-full transition-all ${current === i ? "bg-[#02AABB] w-5" : "bg-gray-400 w-2"
+                  }`}
               />
             ))}
           </div>
@@ -632,7 +630,7 @@ export default function EventsCarousel() {
         {/* Tablet Bottom Bar */}
         <div className="w-[85%] mx-auto mt-4 bg-[#02AABB] text-white rounded-2xl py-4 px-6 flex items-center justify-between gap-4">
           <strong className="text-base font-semibold">{active.title}</strong>
-          
+
           <div className="flex items-center gap-2 text-sm">
             <Calendar size={16} />
             <span>{active.date}</span>
@@ -672,8 +670,8 @@ export default function EventsCarousel() {
                 style={style}
                 className="absolute left-1/2 top-1/2 transition-all duration-500 ease-out"
               >
-                <div className="relative w-[70vw] h-[45vw] md:w-[600px] md:h-[360px] rounded-[2rem] overflow-hidden shadow-2xl bg-white">
-                  <Image src={ev.image} alt={ev.title} fill className="object-fill" />
+                <div className="relative w-[70vw] h-[45vw] md:w-[600px] md:h-[360px] rounded-4xl overflow-hidden shadow-2xl bg-white">
+                  <Image src={ev.image} alt={ev.title} fill className="" />
 
                   {pos === "C" && (
                     <div className="absolute top-4 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full bg-white shadow-md text-black text-xs font-bold">
@@ -692,14 +690,13 @@ export default function EventsCarousel() {
             <ChevronLeft size={16} />
           </button>
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 mt-2">
             {eventsData.map((_, i) => (
               <button
                 key={`desktop-dot-${i}`}
                 onClick={() => setCurrent(i)}
-                className={`h-2 w-2 rounded-full transition-all ${
-                  current === i ? "bg-[#02AABB] w-4" : "bg-gray-400"
-                }`}
+                className={`h-2 w-2 rounded-full transition-all ${current === i ? "bg-[#02AABB] w-4" : "bg-gray-400"
+                  }`}
               />
             ))}
           </div>
@@ -710,7 +707,7 @@ export default function EventsCarousel() {
         </div>
 
         {/* Desktop Bottom Bar */}
-        <div className="w-[90%] md:w-[65%] mx-auto mt-4 bg-[#02AABB] text-white rounded-3xl py-5 px-8 flex flex-col md:flex-row justify-between items-center gap-3">
+        {/* <div className="w-[90%] md:w-[65%] mx-auto mt-4 bg-[#02AABB] text-white rounded-3xl py-5 px-8 flex flex-col md:flex-row justify-between items-center gap-3">
           <strong className="text-xl font-semibold text-center md:text-left">{active.title}</strong>
 
           <div className="flex items-center gap-2">
@@ -732,7 +729,50 @@ export default function EventsCarousel() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-7-7l7 7-7 7" />
             </svg>
           </Link>
+        </div> */}
+        <div className="w-[90%] md:w-[65%] mx-auto mt-4 
+                bg-[#02AABB] text-white rounded-3xl 
+                py-5 px-8 grid 
+                grid-cols-1 md:grid-cols-[2fr_1fr_1fr_auto] 
+                items-center gap-y-3 gap-x-6">
+
+          {/* Title */}
+          <strong className="text-xl font-semibold text-center md:text-left line-clamp-2">
+            {active.title}
+          </strong>
+
+          {/* Date */}
+          <div className="flex items-center gap-2 justify-center md:justify-start">
+            <Calendar size={18} />
+            <span className="font-medium whitespace-nowrap">
+              {active.date}
+            </span>
+          </div>
+
+          {/* Location */}
+          <div className="flex items-center gap-2 justify-center md:justify-start">
+            <MapPin size={18} />
+            <span className="font-medium whitespace-nowrap">
+              {active.location}
+            </span>
+          </div>
+
+          {/* Button */}
+          <Link
+            href={active.registerLink}
+            className="px-10 py-2 font-medium 
+               flex items-center gap-2 
+               justify-center md:justify-end 
+               whitespace-nowrap"
+          >
+            REGISTER NOW
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-7-7l7 7-7 7" />
+            </svg>
+          </Link>
+
         </div>
+
       </div>
 
     </section>

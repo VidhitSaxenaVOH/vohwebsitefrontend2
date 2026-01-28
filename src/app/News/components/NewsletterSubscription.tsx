@@ -288,7 +288,7 @@ const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
                 ">
                     {/* Top heading */}
                     <h2 className="text-base md:text-lg text-gray-700 mb-2 font-bold">
-                        Join the community of <span className="font-bold">2M+ industry professionals</span>
+                        Join the community of <span className="font-bold">50k+ industry professionals</span>
                     </h2>
 
                     {/* Subscribe Section with Input */}

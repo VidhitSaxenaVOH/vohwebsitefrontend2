@@ -8,11 +8,12 @@ export default function CategoryHero({ item }: { item: NewsItem }) {
   return (
     <div className="w-full">
       {/* Image */}
-      <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden">
+      <div className="relative w-full h-80 md:h-80 rounded-lg overflow-hidden">
         <Image
           src={item.image}
           alt={item.title}
           fill
+          quality={100}
           className="object-cover"
         />
       </div>

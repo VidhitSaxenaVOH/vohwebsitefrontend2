@@ -148,10 +148,10 @@ const Heading: React.FC<HeadingProps> = ({
       <div className="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
         
         {/* Vertical Line */}
-        <div className="w-1 h-8 sm:h-10 md:h-[50px] lg:h-[60px] xl:h-[68px] bg-[#2FA2D1] rounded-full shrink-0"></div>
+        <div className="w-1 h-8 sm:h-10 md:h-[50px] lg:h-[60px] xl:h-[52px] bg-[#2FA2D1] rounded-full shrink-0"></div>
 
         {/* Title */}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-[56px] font-extrabold tracking-wide text-[#5D5D5D] whitespace-nowrap" style={{ fontFamily: "var(--font-poppins)" }}>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-[52px] font-extrabold tracking-wide text-[#5D5D5D] whitespace-nowrap" style={{ fontFamily: "var(--font-poppins)" }}>
                     {title}
         </h2>
 
@@ -164,7 +164,7 @@ const Heading: React.FC<HeadingProps> = ({
         href={linkHref}
         className="flex items-center gap-1 sm:gap-2 md:gap-3 cursor-pointer shrink-0"
       >
-        <span className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-[26px] font-semibold tracking-tight text-[#5D5D5D] whitespace-nowrap" style={{ fontFamily: "var(--font-poppins)" }}>
+        <span className="text-sm sm:text-base md:text-lg lg:text-lg xl:text-[26px] font-semibold tracking-tight text-[#5D5D5D] whitespace-nowrap" style={{ fontFamily: "var(--font-poppins)" }}>
           {linkText}
         </span>
 

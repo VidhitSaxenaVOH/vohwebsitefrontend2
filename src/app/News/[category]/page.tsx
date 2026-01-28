@@ -72,9 +72,14 @@ import { newsData } from "../data/newsData";
 import CategoryHero from "../components/CategoryHero";
 import RelatedNews from "../components/RelatedNews";
 import NewsGrid from "../components/NewsGrid";
+import PartnershipOpportunities from "@/app/Home/components/PartnershipOpportunities";
+import NewsTicker from "@/app/Home/components/NewsTicker";
+import NewsletterSubscription from "../components/NewsletterSubscription";
+import WhyChooseUs from "@/app/Home/components/WhyChooseUs";
 
-export default function CategoryPage({ params }: { params: { category: string } }) {
-  const category = params.category;
+export default async function CategoryPage({ params }: { params: { category: string } }) {
+  // const category = params.category;
+  const { category } = await params;
 
   // If category doesn't exist
   if (!newsData[category]) {
@@ -90,33 +95,63 @@ export default function CategoryPage({ params }: { params: { category: string } 
   const relatedNews = allNews.slice(1, 5);
 
   // Other news for grid
-  const gridNews = allNews.slice(5);
+  const gridNews = allNews.slice(1, 6);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      
-      {/* Category Title */}
-      <h1 className="text-4xl font-bold text-center mb-10 uppercase">
-        {category}
-      </h1>
+    <>
+      <section className="bg-[#EBF2F3] overflow-hidden rounded-b-[40px]">
+        <div className="bg-white ">
+          <NewsTicker />
+          <NewsletterSubscription />
+          <div className="max-w-6xl mx-auto px-4 py-4">
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        
-        {/* Left Side — HERO NEWS (spans 2 columns) */}
-        <div className="lg:col-span-2">
-          <CategoryHero item={heroNews} />
+            {/* Category Title */}
+            <h1 className="text-[56px] text-[#5D5D5D] font-bold text-center mb-8 uppercase" style={{ fontFamily: "var(--font-poppins)" }}>
+              {category}
+            </h1>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-10" style={{ fontFamily: "var(--font-ibm)" }}>
+
+              {/* Left Side — HERO NEWS (spans 2 columns) */}
+              <div className="lg:col-span-2">
+                <CategoryHero item={heroNews} />
+              </div>
+
+              {/* Right Side — Related News */}
+              <div className="lg:col-span-1">
+                <RelatedNews items={relatedNews} />
+              </div>
+
+            </div>
+
+            {/* Bottom News Grid */}
+            <div className="">
+              <NewsGrid items={gridNews} />
+            </div>
+          </div>
+          {/* <PartnershipOpportunities /> */}
+          <WhyChooseUs />
         </div>
-
-        {/* Right Side — Related News */}
-        <div className="lg:col-span-1">
-          <RelatedNews items={relatedNews} />
-        </div>
-
-      </div>
-
-      {/* Bottom News Grid */}
-      <NewsGrid items={gridNews} />
-
-    </div>
+      </section>
+    </>
   );
 }
+
+
+// import React from 'react'
+// import NewsletterSubscription from '../components/NewsletterSubscription'
+// import NewsTicker from '@/app/Home/components/NewsTicker'
+// import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities'
+
+// const CategoryPage = () => {
+//   return (
+//     <>
+//     <NewsTicker />
+//     <NewsletterSubscription  />
+
+//     <PartnershipOpportunities/>
+//     </>
+//   )
+// }
+
+// export default CategoryPage

@@ -59,12 +59,12 @@ const Vohtv = () => {
   return (
     <section className='bg-[#EBF2F3] '>
       <div className="py-0 pb-4 sm:pb-0 md:py-8 rounded-b-[20px] sm:rounded-b-[40px] bg-white">
+        <Heading
+          title="VOH TV"
+          linkText="ALL CONTENT"
+          linkHref="/Voh-Tv"
+        />
         <div className="container mx-auto px-4">
-          <Heading
-            title="VOH TV"
-            linkText="ALL CONTENT"
-            linkHref="/vohtv"
-          />
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-6 mt-8 max-w-6xl mx-auto" style={{ fontFamily: "var(--font-ibm)" }}>
             {/* Featured Video - Left Side */}
@@ -74,7 +74,7 @@ const Vohtv = () => {
                   src={featuredVideo.thumbnail}
                   alt={featuredVideo.title}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="transition-transform duration-300 group-hover:scale-105"
                 />
                 {/* Play Button Overlay */}
                 <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -87,7 +87,7 @@ const Vohtv = () => {
               </div>
 
               <div>
-                <span className="inline-block px-3 py-1 bg-transparent border-2 border-[#00A7B5] text-[#00A7B5] text-xs font-medium rounded mb-3">
+                <span className="inline-block px-3 py-1 bg-transparent border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-medium rounded mb-3">
                   {featuredVideo.category}
                 </span>
                 <h3 className="text-lg md:text-xl font-bold text-gray-900 mb-2 group-hover:text-[#00A7B5] transition-colors">
@@ -115,7 +115,7 @@ const Vohtv = () => {
                       src={video.thumbnail}
                       alt={video.title}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="transition-transform duration-300 group-hover:scale-105"
                     />
                     {/* Small Play Button */}
                     <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -128,7 +128,7 @@ const Vohtv = () => {
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <span className="inline-block px-2 py-0.5 border-2 border-[#00A7B5] text-[#00A7B5] text-[10px] font-medium rounded mb-0">
+                    <span className="inline-block px-2 py-0.5 border-2 border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-medium rounded mb-0">
                       {video.category}
                     </span>
                     <h4 className="text-xs md:text-base font-bold text-gray-900 mb-1 line-clamp-3 group-hover:text-[#00A7B5] transition-colors">

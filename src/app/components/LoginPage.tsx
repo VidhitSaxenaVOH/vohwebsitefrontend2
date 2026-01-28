@@ -1,0 +1,211 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from 'react-icons/fa';
+
+const LoginPage = () => {
+    const [formData, setFormData] = useState({
+        email: '',
+        password: '',
+    });
+    const [showPassword, setShowPassword] = useState(false);
+    const [rememberMe, setRememberMe] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setIsLoading(true);
+
+        try {
+            // Add your login API call here
+            console.log('Form submitted:', formData, 'Remember me:', rememberMe);
+
+            // Simulate API call
+            await new Promise(resolve => setTimeout(resolve, 1000));
+
+            // Redirect to dashboard after successful login
+            // router.push('/dashboard');
+        } catch (error) {
+            console.error('Login error:', error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleGoogleLogin = () => {
+        // Implement Google OAuth login
+        console.log('Google login clicked');
+    };
+
+    const handleFacebookLogin = () => {
+        // Implement Facebook OAuth login
+        console.log('Facebook login clicked');
+    };
+
+    return (
+        <div className="min-h-screen bg-[#EBF2F3] flex items-center justify-center px-4 py-8">
+            {/* Main Card */}
+            <div className="w-full max-w-3xl mx-auto bg-white rounded-2xl shadow-lg p-8 md:p-10">
+                <div className='max-w-md mx-auto'>
+                    {/* Title */}
+                    <h1 className="text-2xl font-bold text-black text-center mb-6" style={{ fontFamily: "var(--font-ibm)" }}>
+                        Login
+                    </h1>
+
+                    {/* Social Login Buttons */}
+                    <div className="flex gap-4 mb-6" style={{ fontFamily: "var(--font-poppins)" }}>
+                        <button
+                            type="button"
+                            onClick={handleGoogleLogin}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] transition-colors"
+                        >
+                            <FaGoogle className="w-4 h-4 text-[#4285F4]" />
+                            <span className="text-sm font-medium text-gray-700">Google</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={handleFacebookLogin}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 l bg-[#F7F7F8] hover:bg-[#CECECE] transition-colors"
+                        >
+                            <FaFacebook className="w-4 h-4 text-[#1877F2]" />
+                            <span className="text-sm font-medium text-gray-700">Facebook</span>
+                        </button>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="flex items-center gap-4 mb-6">
+                        <div className="flex-1 h-px bg-gray-300"></div>
+                        <span className="text-sm text-gray-500">Or</span>
+                        <div className="flex-1 h-px bg-gray-300"></div>
+                    </div>
+
+                    {/* Login Form */}
+                    <form onSubmit={handleSubmit} className="space-y-5" style={{ fontFamily: "var(--font-poppins)" }}>
+                        {/* Email Address */}
+                        <div>
+                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Email Address
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                value={formData.email}
+                                onChange={handleChange}
+                                placeholder="example@gmail.com"
+                                required
+                                className="w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400"
+                            />
+                        </div>
+
+                        {/* Password */}
+                        <div>
+                            <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Password
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    id="password"
+                                    name="password"
+                                    value={formData.password}
+                                    onChange={handleChange}
+                                    placeholder="••••••••"
+                                    required
+                                    className="w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                                >
+                                    {showPassword ? (
+                                        <FaEyeSlash className="w-5 h-5" />
+                                    ) : (
+                                        <FaEye className="w-5 h-5" />
+                                    )}
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Remember Me & Reset Password */}
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <input
+                                    type="checkbox"
+                                    id="rememberMe"
+                                    checked={rememberMe}
+                                    onChange={(e) => setRememberMe(e.target.checked)}
+                                    className="w-4 h-4 text-[#1CB3C2] border-gray-300 rounded focus:ring-[#1CB3C2]"
+                                />
+                                <label htmlFor="rememberMe" className="text-sm text-gray-600">
+                                    Remember me
+                                </label>
+                            </div>
+                            <Link
+                                href="/reset-password"
+                                className="text-sm text-[#03A4C7] hover:underline"
+                            >
+                                Reset Password?
+                            </Link>
+                        </div>
+
+                        {/* Submit Button */}
+                        <div className='max-w-xs mx-auto items-center'>
+                            <button
+                                type="submit"
+                                disabled={isLoading}
+                                className="w-full py-3 bg-[#03A4C7] text-white font-semibold rounded-lg hover:bg-[#03A4C7] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {isLoading ? (
+                                    <span className="flex items-center justify-center gap-2">
+                                        <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24">
+                                            <circle
+                                                className="opacity-25"
+                                                cx="12"
+                                                cy="12"
+                                                r="10"
+                                                stroke="currentColor"
+                                                strokeWidth="4"
+                                                fill="none"
+                                            />
+                                            <path
+                                                className="opacity-75"
+                                                fill="currentColor"
+                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                            />
+                                        </svg>
+                                        Logging in...
+                                    </span>
+                                ) : (
+                                    'Log in'
+                                )}
+                            </button>
+                        </div>
+                    </form>
+
+                    {/* Sign Up Link */}
+                    <p className="text-center text-sm text-gray-600 mt-6">
+                        Don't have account yet?{' '}
+                        <Link href="/Sign-up" className="text-[#03A4C7] font-medium hover:underline">
+                            New Account
+                        </Link>
+                    </p>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default LoginPage;

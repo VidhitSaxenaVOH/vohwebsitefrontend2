@@ -306,15 +306,15 @@ const LeadersVoices: React.FC<LeadersVoicesProps> = ({
     }, [scrollSpeed])
 
     return (
-        <section className='container bg-[#EBF2F3]'>
+        <section className='container max-w-full bg-[#EBF2F3]'>
             <div className="py-6 md:py-0 md:pb-6 bg-linear-to-b from-[#00A7B5] to-[#00BCC9] overflow-hidden rounded-[20px] sm:rounded-[40px]">
                 <div className="container mx-auto">
                     {/* Header */}
                     <div className="text-center mb-4 md:mb-6 pt-0" style={{ fontFamily: "var(--font-poppins)" }}>
-                        <h2 className="text-white text-[28px] sm:text-[36px] md:text-[44px] lg:text-[56px] font-extrabold tracking-wide mb-0">
+                        <h2 className="text-white text-[28px] sm:text-[36px] md:text-[44px] lg:text-[52px] font-extrabold tracking-wide mb-0">
                             {title}
                         </h2>
-                        <p className="text-base px-10 sm:px-0 md:text-xl text-white/90 max-w-xl md:max-w-4xl mx-auto">
+                        <p className="text-base px-10 sm:px-0 md:text-lg text-white/90 max-w-xl md:max-w-4xl mx-auto">
                             {subtitle}
                         </p>
                     </div>

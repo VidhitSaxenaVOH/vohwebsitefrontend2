@@ -381,35 +381,35 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
       title: "12 Apollo Experts Featured in Stanford's 2025 Global Top 2% Scientists List",
       timestamp: 'Just now',
       url: '/news/apollo-stanford-2025',
-      image: '/images/news1.jpg'
+      image: '/rsna.png'
     },
     {
       id: 2,
       title: "12 Apollo Experts Featured in Stanford's 2025 Global Top 2% Scientists List",
       timestamp: 'Just now',
       url: '/news/apollo-stanford-2025-2',
-      image: '/images/news2.jpg'
+      image: '/rsna.png'
     },
     {
       id: 3,
       title: "12 Apollo Experts Featured in Stanford's 2025 Global Top 2% Scientists List",
       timestamp: 'Just now',
       url: '/news/apollo-stanford-2025-3',
-      image: '/images/news3.jpg'
+      image: '/rsna.png'
     },
     {
       id: 4,
       title: "12 Apollo Experts Featured in Stanford's 2025 Global Top 2% Scientists List",
       timestamp: 'Just now',
       url: '/news/apollo-stanford-2025-4',
-      image: '/images/news4.jpg'
+      image: '/rsna.png'
     },
     {
       id: 5,
       title: "12 Apollo Experts Featured in Stanford's 2025 Global Top 2% Scientists List",
       timestamp: 'Just now',
       url: '/news/apollo-stanford-2025-5',
-      image: '/images/news5.jpg'
+      image: '/rsna.png'
     }
   ]
 
@@ -511,7 +511,7 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
                               alt={item.title}
                               width={80}
                               height={64}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full"
                             />
                           </div>
                         )}
@@ -577,7 +577,7 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
                               alt={item.title}
                               width={80}
                               height={64}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full"
                             />
                           </div>
                         )}
