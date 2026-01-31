@@ -23,35 +23,35 @@ const Podcast = () => {
       title: 'Pioneering the IVF Revolution in India',
       date: '22 June, 2025',
       image: '/poadcast1.png',
-      url: '/Podcast/ivf-revolution'
+      url: '/podcast/ivf-revolution'
     },
     {
       id: 2,
       title: 'Episode 3 Featuring: Dr. Sanjeev Singh, Medical Director, Amrita Institute of Medical Sciences',
       date: '22 June, 2025',
       image: '/aaaaaa.png',
-      url: '/Podcast/dr-sanjeev-singh'
+      url: '/podcast/dr-sanjeev-singh'
     },
     {
       id: 3,
       title: 'Management Diaries: Lessons and Pivots',
       date: '22 June, 2025',
       image: '/poadcast1.png',
-      url: '/Podcast/management-diaries'
+      url: '/podcast/management-diaries'
     },
     {
       id: 4,
       title: 'Healthcare Innovation Summit 2025',
       date: '22 June, 2025',
       image: '/aaaaaa.png',
-      url: '/Podcast/healthcare-summit'
+      url: '/podcast/healthcare-summit'
     },
     {
       id: 5,
       title: 'Future of Telemedicine',
       date: '22 June, 2025',
       image: '/poadcast1.png',
-      url: '/Podcast/telemedicine'
+      url: '/podcast/telemedicine'
     }
   ]
 

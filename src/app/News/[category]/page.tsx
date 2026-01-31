@@ -72,10 +72,10 @@ import { newsData } from "../data/newsData";
 import CategoryHero from "../components/CategoryHero";
 import RelatedNews from "../components/RelatedNews";
 import NewsGrid from "../components/NewsGrid";
-import PartnershipOpportunities from "@/app/Home/components/PartnershipOpportunities";
-import NewsTicker from "@/app/Home/components/NewsTicker";
+// import PartnershipOpportunities from "@/app/home/components/PartnershipOpportunities";
+import NewsTicker from "@/app/home/components/NewsTicker";
 import NewsletterSubscription from "../components/NewsletterSubscription";
-import WhyChooseUs from "@/app/Home/components/WhyChooseUs";
+import WhyChooseUs from "@/app/home/components/WhyChooseUs";
 
 export default async function CategoryPage({ params }: { params: { category: string } }) {
   // const category = params.category;

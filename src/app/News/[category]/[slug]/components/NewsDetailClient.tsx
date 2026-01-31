@@ -1,6 +1,6 @@
 "use client";
 
-import WhyChooseUs from "@/app/Home/components/WhyChooseUs";
+import WhyChooseUs from "@/app/home/components/WhyChooseUs";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -170,7 +170,7 @@ const PromotionBanner = ({ banner }: { banner: { image: string; alt: string; lin
 // Related News Item Component
 const RelatedNewsItem = ({ item }: { item: { title: string; image: string; category: string; slug: string } }) => (
   <Link 
-    href={`/News/${item.slug}`}
+    href={`/news/${item.slug}`}
     className="flex gap-3 group cursor-pointer"
   >
     <div className="relative w-24 h-16 shrink-0 overflow-hidden ">

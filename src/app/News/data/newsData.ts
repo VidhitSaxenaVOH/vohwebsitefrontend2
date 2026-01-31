@@ -134,7 +134,7 @@ export const newsData: Record<string, NewsItem[]> = {
     {
       id: 1,
       image: "/pharma-1.jpg",
-      category: "Pharma",
+      category: "pharma",
       slug: "indigenous-car-t-cancer",
       date: "06 Nov 2025",
       title: "PM Modi Unveils India's First Indigenous CAR-T Cancer Therapy",
@@ -142,7 +142,7 @@ export const newsData: Record<string, NewsItem[]> = {
     {
       id: 2,
       image: "/pharma-1.jpg",
-      category: "Pharma",
+      category: "pharma",
       slug: "car-t-cancer-breakthrough",
       date: "06 Nov 2025",
       title: "India Achieves Milestone in Cancer Treatment With CAR-T Cell Progress",
@@ -150,7 +150,7 @@ export const newsData: Record<string, NewsItem[]> = {
     {
       id: 3,
       image: "/pharma-1.jpg",
-      category: "Pharma",
+      category: "pharma",
       slug: "pharma-innovation-2025",
       date: "06 Nov 2025",
       title: "Major Pharma Innovation Announced for Drug Delivery Systems",
@@ -158,7 +158,7 @@ export const newsData: Record<string, NewsItem[]> = {
     {
       id: 4,
       image: "/pharma-1.jpg",
-      category: "Pharma",
+      category: "pharma",
       slug: "drug-discovery-update",
       date: "06 Nov 2025",
       title: "New Breakthrough in Drug Discovery Expected to Transform R&D",
@@ -166,7 +166,7 @@ export const newsData: Record<string, NewsItem[]> = {
     {
       id: 5,
       image: "/pharma-1.jpg",
-      category: "Pharma",
+      category: "pharma",
       slug: "drug-discovery-update",
       date: "06 Nov 2025",
       title: "New Breakthrough in Drug Discovery Expected to Transform R&D",
@@ -174,7 +174,7 @@ export const newsData: Record<string, NewsItem[]> = {
     {
       id: 6,
       image: "/pharma-1.jpg",
-      category: "Pharma",
+      category: "pharma",
       slug: "drug-discovery-update",
       date: "06 Nov 2025",
       title: "New Breakthrough in Drug Discovery Expected to Transform R&D",
@@ -182,7 +182,7 @@ export const newsData: Record<string, NewsItem[]> = {
     {
       id: 7,
       image: "/pharma-1.jpg",
-      category: "Pharma",
+      category: "pharma",
       slug: "drug-discovery-update",
       date: "06 Nov 2025",
       title: "New Breakthrough in Drug Discovery Expected to Transform R&D",

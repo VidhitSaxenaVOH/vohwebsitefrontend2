@@ -45,11 +45,11 @@
 import React from "react";
 import NewsSection from "./components/NewsSection";
 import { newsData } from "./data/newsData";
-import NewsTicker from "../Home/components/NewsTicker";
+import NewsTicker from "../home/components/NewsTicker";
 import NewsletterSubscription from "./components/NewsletterSubscription";
 import Heading from "./components/Heading";
 import LatestNews from "./components/LatestNews";
-import WhyChooseUs from "../Home/components/WhyChooseUs";
+import WhyChooseUs from "../home/components/WhyChooseUs";
 import OverlaySection from "./components/OverlaySection";
 
 const NewsPage = () => {

@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "src/app/components/EventsCarousel.tsx", "src/app/components/Footer.jsx", "src/app/components/Navbar.jsx", "src/app/News/[category]/[slug]/page.jsx"  ],
+, "src/app/components/EventsCarousel.tsx", "src/app/components/Footer.jsx", "src/app/components/Navbar.jsx", "src/app/news/[category]/[slug]/page.jsx"  ],
   "exclude": ["node_modules"]
 }

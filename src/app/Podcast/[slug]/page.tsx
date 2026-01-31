@@ -16,12 +16,12 @@
 
 
 
-import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities'
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities'
 import React from 'react'
 import RelatedPodcasts from './components/RelatedPodcasts'
 import Image from 'next/image'
 import Link from 'next/link'
-import Vohtv from '@/app/Home/components/Vohtv'
+import Vohtv from '@/app/home/components/Vohtv'
 
 interface PodcastData {
     tag: string

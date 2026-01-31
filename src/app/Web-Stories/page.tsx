@@ -1,6 +1,6 @@
 import React from 'react'
-import WhyChooseUs from '../Home/components/WhyChooseUs'
-import Heading from '../Podcast/components/Heading'
+import WhyChooseUs from '../home/components/WhyChooseUs'
+import Heading from '../podcast/components/Heading'
 import Stories from './components/Stories'
 
 const WebStoriesPage = () => {

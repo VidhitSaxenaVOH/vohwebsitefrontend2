@@ -1199,24 +1199,24 @@ import SearchPage from './SearchPage';
 // Dropdown data structure
 const dropdownData: Record<string, { name: string; href: string; description?: string; isExternal?: boolean }[]> = {
     'News': [
-        { name: 'Pharma', href: '/News/pharma', description: 'Breaking healthcare updates' },
-        { name: 'HealthTech', href: '/News/healthtech', description: 'Sector-wide developments' },
-        { name: 'Hospital & Provider', href: '/News/finance', description: 'Healthcare policy changes' },
-        { name: 'Finance', href: '/News/finance', description: 'Health tech innovations' },
+        { name: 'Pharma', href: '/news/pharma', description: 'Breaking healthcare updates' },
+        { name: 'HealthTech', href: '/news/healthtech', description: 'Sector-wide developments' },
+        { name: 'Hospital & Provider', href: '/news/finance', description: 'Healthcare policy changes' },
+        { name: 'Finance', href: '/news/finance', description: 'Health tech innovations' },
     ],
     'VOH Exclusive': [
-        { name: 'Listicles', href: '/Exclusives/Listicles', description: 'Expert conversations' },
-        { name: 'Brand In Focus', href: '/Exclusives/BrandInFocus', description: 'Thought leadership' },
+        { name: 'Listicles', href: '/exclusives/listicles', description: 'Expert conversations' },
+        { name: 'Brand In Focus', href: '/exclusives/brand-in-focus', description: 'Thought leadership' },
     ],
     'VOH TV': [
-        { name: 'Expert Speaks', href: '/Voh-Tv/expert-speaks', description: 'Expert conversations' },
-        { name: 'Daily Broadcast', href: '/Voh-Tv/daily-broadcast', description: 'Daily updates' },
+        { name: 'Expert Speaks', href: '/voh-tv/expert-speaks', description: 'Expert conversations' },
+        { name: 'Daily Broadcast', href: '/voh-tv/daily-broadcast', description: 'Daily updates' },
     ],
     'Events': [
         { name: 'Health Awareness', href: 'https://event.vohnetwork.com/events/publichealthawareness', description: 'Future conferences', isExternal: true },
         { name: 'Conference and Summits', href: 'https://event.vohnetwork.com/events/flagshipevent', description: 'Event archives', isExternal: true },
         { name: 'Brand Solutions', href: 'https://event.vohnetwork.com/events/brandsolutions', description: 'Online sessions', isExternal: true },
-        { name: 'Impact Reports', href: '/Impact-Reports', description: 'Online sessions', isExternal: false },
+        { name: 'Impact Reports', href: '/impact-reports', description: 'Online sessions', isExternal: false },
     ],
     'Impact Reports': [
         { name: 'IVF', href: '/impact-reports/annual', description: 'Yearly summaries' },
@@ -1225,14 +1225,14 @@ const dropdownData: Record<string, { name: string; href: string; description?: s
 
 // Nav items with external link flag
 const navItems = [
-    { name: 'News', href: '/News', hasDropdown: true, isExternal: false },
-    { name: 'Podcast', href: '/Podcast', hasDropdown: false, isExternal: false },
-    { name: 'Insights', href: '/Insights', hasDropdown: false, isExternal: false },
-    { name: 'VOH Exclusive', href: '/Exclusives', hasDropdown: true, isExternal: false },
-    { name: 'VOH TV', href: '/Voh-Tv', hasDropdown: true, isExternal: false },
+    { name: 'News', href: '/news', hasDropdown: true, isExternal: false },
+    { name: 'Podcast', href: '/podcast', hasDropdown: false, isExternal: false },
+    { name: 'Insights', href: '/insights', hasDropdown: false, isExternal: false },
+    { name: 'VOH Exclusive', href: '/exclusives', hasDropdown: true, isExternal: false },
+    { name: 'VOH TV', href: '/voh-tv', hasDropdown: true, isExternal: false },
     { name: 'Events', href: 'https://event.vohnetwork.com/events', hasDropdown: true, isExternal: true },
     // { name: 'Impact Reports', href: '/Impact-Reports', hasDropdown: true, isExternal: false },
-    { name: 'Collaborations', href: '/careers', hasDropdown: false, isExternal: false },
+    { name: 'Collaborations', href: '/career', hasDropdown: false, isExternal: false },
 ];
 
 const Navbar = () => {

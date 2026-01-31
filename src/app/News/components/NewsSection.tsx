@@ -136,7 +136,7 @@ const NewsSection: React.FC<Props> = ({
                     {/* Load More Button - Mobile */}
                     <div className="flex justify-center">
                         <button
-                            onClick={() => router.push(`/News/${categorySlug}`)}
+                            onClick={() => router.push(`/news/${categorySlug}`)}
                             className="px-4 sm:px-10 py-1.5 sm:py-2.5 bg-[#5D5D5D] hover:bg-gray-700 text-white text-sm sm:text-base font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg"
                             style={{ fontFamily: "var(--font-ibm)" }}
                         >
@@ -158,7 +158,7 @@ const NewsSection: React.FC<Props> = ({
 
                     <div className="flex justify-center">
                         <button
-                            onClick={() => router.push(`/News/${categorySlug}`)}
+                            onClick={() => router.push(`/news/${categorySlug}`)}
                             className="px-12 py-3 bg-[#5D5D5D] hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg"
                             style={{ fontFamily: "var(--font-ibm)" }}
                         >

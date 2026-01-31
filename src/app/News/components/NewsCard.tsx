@@ -20,7 +20,7 @@ const NewsCard: React.FC<Props> = ({ item }) => {
     const router = useRouter();
 
     const handleClick = () => {
-        router.push(`/News/${item.category}/${item.slug}`);
+        router.push(`/news/${item.category}/${item.slug}`);
     };
 
     return (

@@ -2,8 +2,8 @@ import Link from 'next/link'
 import React from 'react'
 import Image from 'next/image'
 import DailyBroadcasts from './components/DailyBroadcast'
-import Podcast from '@/app/News/[category]/[slug]/components/Podcast'
-import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities'
+import Podcast from '@/app/news/[category]/[slug]/components/Podcast'
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities'
 
 interface VohTvData {
     tag: string

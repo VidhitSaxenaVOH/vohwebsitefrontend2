@@ -286,7 +286,7 @@ const Insights = () => {
               return (
                 <Link
                   key={item.id}
-                  href={`/Insights/${item.slug}`}
+                  href={`/insights/${item.slug}`}
                   className={`flex flex-col group w-full
                     ${isCenter ? 'lg:w-[420px]' : 'lg:w-[340px]'}`}
                 >
