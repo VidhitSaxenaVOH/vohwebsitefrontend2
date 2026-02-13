@@ -1,6 +1,6 @@
 import Heading from "./components/heading";
-import Events from "./home/components/Events";
-import Exclusives from "./home/components/Exclusives";
+import Events from "./Home/components/Events";
+import Exclusives from "./Home/components/VohExclusives";
 import NewsGridSection from "./home/components/NewsGridSection";
 import NewsTicker from "./home/components/NewsTicker";
 import WhyChooseUs from "./home/components/WhyChooseUs";
@@ -11,7 +11,7 @@ import Insights from "./home/components/Insights";
 import TrustedLeaders from "./home/components/TrustedLeaders";
 import Vohtv from "./home/components/Vohtv";
 import PartnershipOpportunities from "./home/components/PartnershipOpportunities";
-import WebStories from "./home/components/WebStories";
+import WebStories from "./Home/components/WebStories";
 
 export default function Home() {
   return (

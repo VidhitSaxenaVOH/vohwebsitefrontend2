@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import NewsCard, { NewsItem } from "./NewsCard";
 
 export default function NewsGrid({ items }: { items: NewsItem[] }) {
-  const [visible, setVisible] = useState(8);
+  const [visible, setVisible] = useState(4);
 
   return (
     <div className="mt-4">

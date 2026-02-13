@@ -1,248 +1,6 @@
-// 'use client'
-// import React, { useState } from 'react';
-
-// interface NewsletterSubscriptionProps {
-//     onSubscribe?: (email: string) => void;
-//     className?: string;
-// }
-
-// const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
-//     onSubscribe,
-//     className = ''
-// }) => {
-//     const [email, setEmail] = useState('');
-//     const [isSubmitting, setIsSubmitting] = useState(false);
-
-//     const handleSubmit = async (e: React.FormEvent) => {
-//         e.preventDefault();
-//         if (!email || !email.includes('@')) {
-//             alert('Please enter a valid email address');
-//             return;
-//         }
-//         setIsSubmitting(true);
-//         try {
-//             if (onSubscribe) {
-//                 await onSubscribe(email);
-//             }
-//             setEmail('');
-//             alert('Successfully subscribed!');
-//         } catch (error) {
-//             console.error(error);
-//             alert('Error occurred. Try again.');
-//         } finally {
-//             setIsSubmitting(false);
-//         }
-//     };
-
-//     return (
-//         <div className={`w-full flex justify-center py-8 ${className}`}>
-//             <div className="max-w-3xl w-full px-0">
-//                 <div className="
-//             bg-linear-to-r from-[#C9E7E8] via-[#8AD2D8] to-[#2FA4D9]
-//             rounded-2xl shadow-md
-//             p-8
-//             flex flex-col items-center text-center
-//         ">
-
-//                     {/* Top heading */}
-//                     <h2 className="text-lg md:text-xl font-semibold text-gray-800 mb-4">
-//                         Join the community of <span className="font-bold">2M+ industry professionals</span>
-//                     </h2>
-
-//                     {/* Subscribe to — Our Newsletter */}
-//                     <div className='flex flex-row justify-end space-x-5'>
-//                         <div className="flex flex-col items-center justify-center mb-0">
-//                             <span className="text-lg font-medium text-gray-800">Subscribe to</span>
-//                             <span className="text-lg font-medium text-gray-800">— Our Newsletter</span>
-//                         </div>
-
-//                         {/* Email Input + Button */}
-//                         <form
-//                             onSubmit={handleSubmit}
-//                             className="w-full flex flex-col sm:flex-row items-center justify-center gap-3 max-w-xl"
-//                         >
-//                             <div className="relative w-full">
-//                                 <div className="absolute left-3 top-1/2 -translate-y-1/2">
-//                                     <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-//                                         <path
-//                                             strokeLinecap="round"
-//                                             strokeLinejoin="round"
-//                                             strokeWidth={2}
-//                                             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-//                                         />
-//                                     </svg>
-//                                 </div>
-
-//                                 <input
-//                                     type="email"
-//                                     value={email}
-//                                     onChange={(e) => setEmail(e.target.value)}
-//                                     placeholder="vivek.d@vohnetwork.com"
-//                                     className="
-//                   w-full pl-10 pr-4 py-3
-//                   rounded-lg border border-gray-300
-//                   focus:ring-2 focus:ring-blue-500 focus:outline-none
-//                   text-gray-700 placeholder-gray-500
-//                 "
-//                                 />
-//                             </div>
-
-//                             <button
-//                                 type="submit"
-//                                 disabled={isSubmitting}
-//                                 className="
-//                 bg-blue-600 hover:bg-blue-700 
-//                 text-white font-semibold
-//                 px-6 py-3 rounded-lg
-//                 whitespace-nowrap transition
-//                 disabled:opacity-50
-//               "
-//                             >
-//                                 {isSubmitting ? 'SUBSCRIBING...' : 'SUBSCRIBE'}
-//                             </button>
-//                         </form>
-//                     </div>
-
-
-//                     {/* Bottom small text */}
-//                     <p className="text-sm text-gray-700 mt-4">
-//                         Get weekly update about our product on your email, no spam guaranteed we promise
-//                     </p>
-//                 </div>
-//             </div>
-//         </div>
-//     );
-// };
-
-// export default NewsletterSubscription;
-
-
-
-// 'use client'
-// import React, { useState } from 'react';
-
-// interface NewsletterSubscriptionProps {
-//     onSubscribe?: (email: string) => void;
-//     className?: string;
-// }
-
-// const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
-//     onSubscribe,
-//     className = ''
-// }) => {
-//     const [email, setEmail] = useState('');
-//     const [isSubmitting, setIsSubmitting] = useState(false);
-
-//     const handleSubmit = async (e: React.FormEvent) => {
-//         e.preventDefault();
-//         if (!email || !email.includes('@')) {
-//             alert('Please enter a valid email address');
-//             return;
-//         }
-//         setIsSubmitting(true);
-//         try {
-//             if (onSubscribe) {
-//                 await onSubscribe(email);
-//             }
-//             setEmail('');
-//             alert('Successfully subscribed!');
-//         } catch (error) {
-//             console.error(error);
-//             alert('Error occurred. Try again.');
-//         } finally {
-//             setIsSubmitting(false);
-//         }
-//     };
-
-//     return (
-//         <div className={`w-full flex justify-center py-8 ${className}`}>
-//             <div className="max-w-5xl w-full px-4">
-//                 <div className="
-//                     bg-gradient-to-r from-[#C9E7E8] via-[#8AD2D8] to-[#2FA4D9]
-//                     rounded-2xl shadow-md
-//                     p-8
-//                     flex flex-col items-center text-center
-//                 ">
-//                     {/* Top heading */}
-//                     <h2 className="text-lg md:text-xl font-semibold text-gray-800 mb-6">
-//                         Join the community of <span className="font-bold">2M+ industry professionals</span>
-//                     </h2>
-
-//                     {/* Subscribe Section with Input */}
-//                     <div className='flex flex-col md:flex-row items-center justify-center gap-6 w-full max-w-4xl'>
-//                         {/* Subscribe to — Our Newsletter */}
-//                         <div className="flex flex-col items-start justify-center">
-//                             <span className="text-2xl md:text-3xl font-bold text-[#0B8AC6]">Subscribe to</span>
-//                             <div className="flex items-center gap-2">
-//                                 <div className="w-12 h-1 bg-[#0B8AC6]"></div>
-//                                 <span className="text-2xl md:text-3xl font-bold text-[#0B8AC6]">Our Newsletter</span>
-//                             </div>
-//                         </div>
-
-//                         {/* Email Input + Button */}
-//                         <form
-//                             onSubmit={handleSubmit}
-//                             className="flex-1 flex flex-col sm:flex-row items-center gap-3 w-full"
-//                         >
-//                             <div className="relative flex-1 w-full">
-//                                 <div className="absolute left-3 top-1/2 -translate-y-1/2">
-//                                     <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-//                                         <path
-//                                             strokeLinecap="round"
-//                                             strokeLinejoin="round"
-//                                             strokeWidth={2}
-//                                             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-//                                         />
-//                                     </svg>
-//                                 </div>
-
-//                                 <input
-//                                     type="email"
-//                                     value={email}
-//                                     onChange={(e) => setEmail(e.target.value)}
-//                                     placeholder="vivek.d@vohnetwork.com"
-//                                     className="
-//                                         w-full pl-10 pr-4 py-3
-//                                         rounded-lg border border-gray-300
-//                                         focus:ring-2 focus:ring-blue-500 focus:outline-none
-//                                         text-gray-700 placeholder-gray-500
-//                                         bg-white
-//                                     "
-//                                 />
-//                             </div>
-
-//                             <button
-//                                 type="submit"
-//                                 disabled={isSubmitting}
-//                                 className="
-//                                     bg-[#0B8AC6] hover:bg-[#0977A8] 
-//                                     text-white font-bold
-//                                     px-8 py-3 rounded-lg
-//                                     whitespace-nowrap transition
-//                                     disabled:opacity-50
-//                                     uppercase tracking-wide
-//                                 "
-//                             >
-//                                 {isSubmitting ? 'SUBSCRIBING...' : 'SUBSCRIBE'}
-//                             </button>
-//                         </form>
-//                     </div>
-
-//                     {/* Bottom small text */}
-//                     <p className="text-sm text-gray-700 mt-6">
-//                         Get weekly update about our product on your email, no spam guaranteed we promise
-//                     </p>
-//                 </div>
-//             </div>
-//         </div>
-//     );
-// };
-
-// export default NewsletterSubscription;
-
-
 'use client'
 import React, { useState } from 'react';
+import { newsletterApi } from '@/services/api/newsletter.api';
 
 interface NewsletterSubscriptionProps {
     onSubscribe?: (email: string) => void;
@@ -255,23 +13,59 @@ const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
 }) => {
     const [email, setEmail] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        
+        // Clear previous messages
+        setMessage(null);
+
+        // Basic validation
         if (!email || !email.includes('@')) {
-            alert('Please enter a valid email address');
+            setMessage({ type: 'error', text: 'Please enter a valid email address' });
             return;
         }
+
         setIsSubmitting(true);
+
         try {
+            // Call API
+            const response = await newsletterApi.subscribe(email);
+            
+            // Show success message
+            setMessage({ 
+                type: 'success', 
+                text: response.message || 'Successfully subscribed!' 
+            });
+
+            // Clear email field
+            setEmail('');
+
+            // Call custom onSubscribe if provided
             if (onSubscribe) {
                 await onSubscribe(email);
             }
-            setEmail('');
-            alert('Successfully subscribed!');
-        } catch (error) {
-            console.error(error);
-            alert('Error occurred. Try again.');
+
+            // Auto-hide success message after 5 seconds
+            setTimeout(() => {
+                setMessage(null);
+            }, 5000);
+
+        } catch (error: any) {
+            console.error('Newsletter subscription error:', error);
+            
+            // Show error message
+            setMessage({ 
+                type: 'error', 
+                text: error.message || 'Failed to subscribe. Please try again.' 
+            });
+
+            // Auto-hide error message after 5 seconds
+            setTimeout(() => {
+                setMessage(null);
+            }, 5000);
+
         } finally {
             setIsSubmitting(false);
         }
@@ -324,12 +118,14 @@ const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     placeholder="example@gmail.com"
+                                    disabled={isSubmitting}
                                     className="
                                         w-full pl-10 pr-40 py-3
                                         rounded-lg border border-gray-300
                                         focus:ring-2 focus:ring-blue-500 focus:outline-none
                                         text-gray-700 placeholder-gray-500
                                         bg-white
+                                        disabled:opacity-50 disabled:cursor-not-allowed
                                     "
                                 />
 
@@ -342,16 +138,53 @@ const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
                                         text-white font-bold
                                         px-4 py-2.5 rounded-b-lg
                                         whitespace-nowrap transition
-                                        disabled:opacity-50
+                                        disabled:opacity-50 disabled:cursor-not-allowed
                                         uppercase tracking-wide
                                         z-10
                                     "
                                 >
-                                    {isSubmitting ? 'SUBSCRIBING...' : 'SUBSCRIBE'}
+                                    {isSubmitting ? (
+                                        <span className="flex items-center gap-2">
+                                            <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                                            </svg>
+                                            SUBSCRIBING...
+                                        </span>
+                                    ) : (
+                                        'SUBSCRIBE'
+                                    )}
                                 </button>
                             </div>
                         </form>
                     </div>
+
+                    {/* Success/Error Message */}
+                    {message && (
+                        <div className={`
+                            mt-4 px-4 py-3 rounded-lg w-full max-w-2xl
+                            ${message.type === 'success' 
+                                ? 'bg-green-50 border border-green-200 text-green-800' 
+                                : 'bg-red-50 border border-red-200 text-red-800'
+                            }
+                            animate-[slideDown_0.3s_ease-out]
+                        `}>
+                            <div className="flex items-center gap-2">
+                                {message.type === 'success' ? (
+                                    <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                    </svg>
+                                ) : (
+                                    <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                                    </svg>
+                                )}
+                                <p className="font-semibold text-sm">
+                                    {message.text}
+                                </p>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Bottom small text */}
                     <p className="text-sm text-gray-700 mt-8 font-semibold">

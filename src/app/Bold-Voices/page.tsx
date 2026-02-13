@@ -1,7 +1,7 @@
 import React from 'react'
 import PartnershipOpportunities from '../home/components/PartnershipOpportunities'
 import Heading from '../podcast/components/Heading'
-import RelatedPodcasts from '../podcast/[slug]/components/RelatedPodcasts'
+// import RelatedPodcasts from '../podcast/[slug]/components/RelatedPodcasts'
 import Episodes from './components/Episodes'
 import Topics from './components/Topics'
 import OurGuests from './components/OurGuest'
@@ -14,7 +14,7 @@ const page = () => {
     <Episodes />
     <Topics />
     <OurGuests />
-    <RelatedPodcasts />
+    {/* <RelatedPodcasts /> */}
     <Gallery />
     <PartnershipOpportunities />
     </>

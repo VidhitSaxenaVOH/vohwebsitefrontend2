@@ -1,13 +1,4 @@
-// import Heading from '@/app/components/heading'
-// import React from 'react'
 
-// const BigIdea = () => {
-//   return (
-//     <Heading title="BIG IDEA" linkText="EXPLORE ALL" linkHref="/big-idea" />
-//   )
-// }
-
-// export default BigIdea
 
 
 

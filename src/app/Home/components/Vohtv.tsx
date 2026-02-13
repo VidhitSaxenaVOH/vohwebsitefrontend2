@@ -1,60 +1,118 @@
-// import Heading from '@/app/components/heading'
-// import React from 'react'
-
-// const Vohtv = () => {
-//   return (
-//     <>
-//             <Heading
-//                 title="VOH TV"
-//                 linkText="ALL CONTENT"
-//                 linkHref="/vohtv"
-//             />
-//         </>
-//   )
-// }
-
-// export default Vohtv
-
+'use client'
 
 import Heading from '@/app/components/heading'
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useNewsBySection } from '@/hooks/useNews'
+
+// Section ID for VOH TV
+const VOHTV_SECTION_ID = 10;
+
+// Format API date to "06, Nov 2025"
+const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = date.toLocaleString('en-US', { month: 'short' });
+  const year = date.getFullYear();
+  return `${day}, ${month} ${year}`;
+};
 
 const Vohtv = () => {
-  // Sample video data - replace with your actual data
-  const featuredVideo = {
+  // Fetch VOH TV videos from API
+  const { news, loading } = useNewsBySection(VOHTV_SECTION_ID);
+
+  // Fallback video data (used if API returns no data)
+  const fallbackFeatured = {
     id: 1,
-    thumbnail: '/vohtv-featured.jpg', // Replace with actual image path
+    thumbnail: '/vohtv-featured.jpg',
     title: 'Educating for Tomorrow: Building the Future Dental Workforce | Dr. Rekha Gupta | MAIDS',
     category: 'Expert Speaks',
     author: 'VOH Team',
-    date: '06, Nov 2025'
-  }
+    date: '06, Nov 2025',
+    url: '/vohtv/1'
+  };
 
-  const videoList = [
+  const fallbackVideoList = [
     {
       id: 2,
       thumbnail: '/vohtv-featured.jpg',
       title: 'Educating for Tomorrow: Building the Future Dental Workforce | Dr. Rekha Gupta | MAIDS',
       category: 'Expert Speaks',
-      date: '06, Nov 2025'
+      date: '06, Nov 2025',
+      url: '/vohtv/2'
     },
     {
       id: 3,
       thumbnail: '/vohtv-featured.jpg',
       title: 'Educating for Tomorrow: Building the Future Dental Workforce | Dr. Rekha Gupta | MAIDS',
       category: 'Expert Speaks',
-      date: '06, Nov 2025'
+      date: '06, Nov 2025',
+      url: '/vohtv/3'
     },
     {
       id: 4,
       thumbnail: '/vohtv-featured.jpg',
       title: 'Educating for Tomorrow: Building the Future Dental Workforce | Dr. Rekha Gupta | MAIDS',
       category: 'Expert Speaks',
-      date: '06, Nov 2025'
+      date: '06, Nov 2025',
+      url: '/vohtv/4'
     }
-  ]
+  ];
+
+  // Transform API data to video format
+  const apiVideos = news.map((item) => ({
+    id: item.id,
+    thumbnail: item.hero_image || '/vohtv-featured.jpg',
+    title: item.title,
+    category: item.sections[0]?.name || 'VOH TV',
+    author: item.author_name || 'VOH Team',
+    date: formatDate(item.date),
+    url: item.url
+  }));
+
+  // Use API data if available, split into featured + list
+  const featuredVideo = apiVideos.length > 0 ? apiVideos[0] : fallbackFeatured;
+  const videoList = apiVideos.length > 1 ? apiVideos.slice(1, 4) : fallbackVideoList;
+
+  // Loading state
+  if (loading) {
+    return (
+      <section className='bg-[#EBF2F3]'>
+        <div className="py-0 pb-4 sm:pb-0 md:py-8 rounded-b-[20px] sm:rounded-b-[40px] bg-white">
+          <Heading
+            title="VOH TV"
+            linkText="ALL CONTENT"
+            linkHref="/voh-tv"
+          />
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8 max-w-6xl mx-auto animate-pulse">
+              {/* Featured skeleton */}
+              <div>
+                <div className="aspect-video bg-gray-200 rounded-lg mb-4" />
+                <div className="h-6 bg-gray-200 rounded w-1/4 mb-3" />
+                <div className="h-8 bg-gray-200 rounded w-3/4 mb-2" />
+                <div className="h-4 bg-gray-200 rounded w-1/2" />
+              </div>
+              {/* List skeleton */}
+              <div className="space-y-4">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="flex gap-4">
+                    <div className="w-48 aspect-video bg-gray-200 rounded" />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-4 bg-gray-200 rounded w-1/4" />
+                      <div className="h-6 bg-gray-200 rounded w-full" />
+                      <div className="h-3 bg-gray-200 rounded w-1/3" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className='bg-[#EBF2F3] '>
@@ -62,19 +120,19 @@ const Vohtv = () => {
         <Heading
           title="VOH TV"
           linkText="ALL CONTENT"
-          linkHref="/Voh-Tv"
+          linkHref="/voh-tv"
         />
         <div className="container mx-auto px-4">
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-6 mt-8 max-w-6xl mx-auto" style={{ fontFamily: "var(--font-ibm)" }}>
             {/* Featured Video - Left Side */}
-            <Link href={`/vohtv/${featuredVideo.id}`} className="group">
+            <Link href={featuredVideo.url} className="group">
               <div className="relative aspect-video overflow-hidden mb-4">
                 <Image
                   src={featuredVideo.thumbnail}
                   alt={featuredVideo.title}
                   fill
-                  className="transition-transform duration-300 group-hover:scale-105"
+                  className="transition-transform duration-300 group-hover:scale-105 object-cover"
                 />
                 {/* Play Button Overlay */}
                 <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -107,15 +165,15 @@ const Vohtv = () => {
               {videoList.map((video) => (
                 <Link
                   key={video.id}
-                  href={`/vohtv/${video.id}`}
+                  href={video.url}
                   className="group flex gap-2 py-3 sm:p-3 rounded-lg hover:bg-gray-50 transition-colors"
                 >
-                  <div className="relative w-40 md:w-48 aspect-video rounded-xs overflow-hidden hrink-0">
+                  <div className="relative w-40 md:w-48 aspect-video rounded-xs overflow-hidden shrink-0">
                     <Image
                       src={video.thumbnail}
                       alt={video.title}
                       fill
-                      className="transition-transform duration-300 group-hover:scale-105"
+                      className="transition-transform duration-300 group-hover:scale-105 object-cover"
                     />
                     {/* Small Play Button */}
                     <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -146,7 +204,7 @@ const Vohtv = () => {
           {/* View More Button */}
           <div className="flex justify-center mt-4">
             <Link
-              href="/vohtv"
+              href="/Voh-Tv"
               className="px-5 py-1 sm:px-10 sm:py-2 bg-gray-800 text-white font-medium rounded-full hover:bg-gray-700 transition-colors"
             >
               View More

@@ -3,9 +3,13 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { authApi } from '@/services/api/auth.api';
 
 const LoginPage = () => {
+    const router = useRouter();
+
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -13,6 +17,7 @@ const LoginPage = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -20,23 +25,53 @@ const LoginPage = () => {
             ...prev,
             [name]: value
         }));
+        // Clear error when user starts typing
+        if (error) setError(null);
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        // Clear previous errors
+        setError(null);
+
+        // Basic validation
+        if (!formData.email || !formData.password) {
+            setError('Please enter both email and password');
+            return;
+        }
+
         setIsLoading(true);
 
         try {
-            // Add your login API call here
-            console.log('Form submitted:', formData, 'Remember me:', rememberMe);
+            // Call login API
+            const response = await authApi.login({
+                email: formData.email,
+                password: formData.password,
+            });
 
-            // Simulate API call
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            console.log('✅ Login successful:', response);
 
-            // Redirect to dashboard after successful login
-            // router.push('/dashboard');
-        } catch (error) {
-            console.error('Login error:', error);
+            // Handle remember me
+            if (rememberMe) {
+                localStorage.setItem('remember_me', 'true');
+            } else {
+                localStorage.removeItem('remember_me');
+            }
+
+            // Show success message
+            alert(`Welcome back, ${response.user.name}!`);
+
+            // Redirect based on user role
+            if (response.user.role_name === 'admin') {
+                router.push('/admin/dashboard');
+            } else {
+                router.push('/');
+            }
+
+        } catch (err: any) {
+            console.error('❌ Login error:', err);
+            setError(err.message || 'Invalid email or password. Please try again.');
         } finally {
             setIsLoading(false);
         }
@@ -45,11 +80,13 @@ const LoginPage = () => {
     const handleGoogleLogin = () => {
         // Implement Google OAuth login
         console.log('Google login clicked');
+        alert('Google login coming soon!');
     };
 
     const handleFacebookLogin = () => {
         // Implement Facebook OAuth login
         console.log('Facebook login clicked');
+        alert('Facebook login coming soon!');
     };
 
     return (
@@ -67,7 +104,7 @@ const LoginPage = () => {
                         <button
                             type="button"
                             onClick={handleGoogleLogin}
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] transition-colors"
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors"
                         >
                             <FaGoogle className="w-4 h-4 text-[#4285F4]" />
                             <span className="text-sm font-medium text-gray-700">Google</span>
@@ -76,7 +113,7 @@ const LoginPage = () => {
                         <button
                             type="button"
                             onClick={handleFacebookLogin}
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 l bg-[#F7F7F8] hover:bg-[#CECECE] transition-colors"
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors"
                         >
                             <FaFacebook className="w-4 h-4 text-[#1877F2]" />
                             <span className="text-sm font-medium text-gray-700">Facebook</span>
@@ -89,6 +126,18 @@ const LoginPage = () => {
                         <span className="text-sm text-gray-500">Or</span>
                         <div className="flex-1 h-px bg-gray-300"></div>
                     </div>
+
+                    {/* Error Message */}
+                    {error && (
+                        <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
+                            <div className="flex items-start gap-2">
+                                <svg className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                                </svg>
+                                <p className="text-sm text-red-700 font-medium">{error}</p>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Login Form */}
                     <form onSubmit={handleSubmit} className="space-y-5" style={{ fontFamily: "var(--font-poppins)" }}>
@@ -105,7 +154,8 @@ const LoginPage = () => {
                                 onChange={handleChange}
                                 placeholder="example@gmail.com"
                                 required
-                                className="w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400"
+                                disabled={isLoading}
+                                className="w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
                             />
                         </div>
 
@@ -123,12 +173,14 @@ const LoginPage = () => {
                                     onChange={handleChange}
                                     placeholder="••••••••"
                                     required
-                                    className="w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400"
+                                    disabled={isLoading}
+                                    className="w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                                    disabled={isLoading}
                                 >
                                     {showPassword ? (
                                         <FaEyeSlash className="w-5 h-5" />
@@ -147,7 +199,8 @@ const LoginPage = () => {
                                     id="rememberMe"
                                     checked={rememberMe}
                                     onChange={(e) => setRememberMe(e.target.checked)}
-                                    className="w-4 h-4 text-[#1CB3C2] border-gray-300 rounded focus:ring-[#1CB3C2]"
+                                    disabled={isLoading}
+                                    className="w-4 h-4 text-[#1CB3C2] border-gray-300 rounded focus:ring-[#1CB3C2] disabled:opacity-50"
                                 />
                                 <label htmlFor="rememberMe" className="text-sm text-gray-600">
                                     Remember me
@@ -166,7 +219,7 @@ const LoginPage = () => {
                             <button
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full py-3 bg-[#03A4C7] text-white font-semibold rounded-lg hover:bg-[#03A4C7] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-full py-3 bg-[#03A4C7] text-white font-semibold rounded-lg hover:bg-[#028a9d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {isLoading ? (
                                     <span className="flex items-center justify-center gap-2">
@@ -197,7 +250,7 @@ const LoginPage = () => {
 
                     {/* Sign Up Link */}
                     <p className="text-center text-sm text-gray-600 mt-6">
-                        Don't have account yet?{' '}
+                        Don&apos;t have account yet?{' '}
                         <Link href="/Sign-up" className="text-[#03A4C7] font-medium hover:underline">
                             New Account
                         </Link>

@@ -1,182 +1,3 @@
-// import Heading from '@/app/components/heading'
-// import React from 'react'
-
-// const Insights = () => {
-//   return (
-//     <>
-//             <Heading
-//                 title="INSIGHTS"
-//                 linkText="ALL INSIGHTS"
-//                 linkHref="/insights"
-//             />
-//         </>
-//   )
-// }
-
-// export default Insights
-
-// 'use client'
-
-// import Heading from '@/app/components/heading'
-// import React, { useCallback, useEffect } from 'react'
-// import Image from 'next/image'
-// import Link from 'next/link'
-// import useEmblaCarousel from 'embla-carousel-react'
-// import Autoplay from 'embla-carousel-autoplay'
-
-// const Insights = () => {
-//   // Sample insights data - replace with your actual data
-//   const insights = [
-//     {
-//       id: 1,
-//       image: '/images/insight-1.jpg', // Replace with actual image path
-//       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
-//       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
-//       date: '06, Nov 2025',
-//       author: 'Dr. Indu Khosla'
-//     },
-//     {
-//       id: 2,
-//       image: '/images/insight-2.jpg',
-//       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
-//       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
-//       date: '06, Nov 2025',
-//       author: 'Dr. Indu Khosla'
-//     },
-//     {
-//       id: 3,
-//       image: '/images/insight-3.jpg',
-//       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
-//       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
-//       date: '06, Nov 2025',
-//       author: 'Dr. Indu Khosla'
-//     },
-//     {
-//       id: 4,
-//       image: '/images/insight-4.jpg',
-//       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
-//       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
-//       date: '06, Nov 2025',
-//       author: 'Dr. Indu Khosla'
-//     },
-//     {
-//       id: 5,
-//       image: '/images/insight-5.jpg',
-//       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
-//       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
-//       date: '06, Nov 2025',
-//       author: 'Dr. Indu Khosla'
-//     }
-//   ]
-
-//   const [emblaRef, emblaApi] = useEmblaCarousel(
-//     { 
-//       loop: true,
-//       align: 'start',
-//       slidesToScroll: 1
-//     },
-//     [Autoplay({ delay: 3000, stopOnInteraction: false })]
-//   )
-
-//   const scrollPrev = useCallback(() => {
-//     if (emblaApi) emblaApi.scrollPrev()
-//   }, [emblaApi])
-
-//   const scrollNext = useCallback(() => {
-//     if (emblaApi) emblaApi.scrollNext()
-//   }, [emblaApi])
-
-//   return (
-//     <section className="py-8 md:py-0 md:pb-12 bg-[#ECF2F3]">
-//         <Heading
-//                 title="INSIGHTS"
-//                 linkText="ALL INSIGHTS"
-//                 linkHref="/insights"
-//             />
-//       <div className="container mx-auto px-4 max-w-7xl">
-//         <div className="relative mt-8 flex items-center gap-4">
-//           {/* Left Navigation Arrow */}
-//           <button
-//             onClick={scrollPrev}
-//             className="shrink-0 w-8 h-8 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-gray-700 transition-colors shadow-lg z-10"
-//             aria-label="Previous slide"
-//           >
-//             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-//               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-//             </svg>
-//           </button>
-
-//           {/* Carousel Container */}
-//           <div className="flex-1 overflow-hidden" ref={emblaRef}>
-//             <div className="flex gap-6">
-//               {insights.map((insight) => (
-//                 <div
-//                   key={insight.id}
-//                   className="flex-[0_0_100%] min-w-0 sm:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(33.333%-16px)] xl:flex-[0_0_calc(25%-18px)]"
-//                 >
-//                   <Link href={`/insights/${insight.id}`} className="group block">
-//                     <div className="bg-transparent  overflow-hidden transition-shadow duration-300">
-//                       {/* Image */}
-//                       <div className="rounded-lg shadow-md relative aspect-video overflow-hidden">
-//                         <Image
-//                           src={insight.image}
-//                           alt={insight.title}
-//                           fill
-//                           className="object-cover transition-transform duration-300 group-hover:scale-105"
-//                         />
-//                       </div>
-
-//                       {/* Content */}
-//                       <div className="py-4">
-//                         <div className="flex items-center gap-2 text-sm text-gray-600 mb-0">
-//                           <span className="font-medium">Date</span>
-//                           <span>{insight.date}</span>
-//                         </div>
-
-//                         <h3 className="text-lg font-bold text-gray-900 mb-3 line-clamp-3 group-hover:text-[#00A7B5] transition-colors">
-//                           {insight.title}
-//                         </h3>
-
-//                         <p className="text-sm text-gray-600 line-clamp-4">
-//                           {insight.description}
-//                         </p>
-//                       </div>
-//                     </div>
-//                   </Link>
-//                 </div>
-//               ))}
-//             </div>
-//           </div>
-
-//           {/* Right Navigation Arrow */}
-//           <button
-//             onClick={scrollNext}
-//             className="shrink-0 w-8 h-8 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-gray-700 transition-colors shadow-lg z-10"
-//             aria-label="Next slide"
-//           >
-//             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-//               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-//             </svg>
-//           </button>
-//         </div>
-
-//         {/* See More Button */}
-//         {/* <div className="flex justify-center mt-8">
-//           <Link 
-//             href="/insights"
-//             className="px-8 py-3 bg-gray-800 text-white font-medium rounded-full hover:bg-gray-700 transition-colors"
-//           >
-//             See More
-//           </Link>
-//         </div> */}
-//       </div>
-//     </section>
-//   )
-// }
-
-// export default Insights
-
-
 'use client'
 
 import Heading from '@/app/components/heading'
@@ -185,17 +6,34 @@ import Image from 'next/image'
 import Link from 'next/link'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
+import { useNewsBySection } from '@/hooks/useNews'
+
+// Section ID for Insights
+const INSIGHTS_SECTION_ID = 9;
+
+// Format API date to "06, Nov 2025"
+const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  const day = date.getDate().toString().padStart(2, '0');
+  const month = date.toLocaleString('en-US', { month: 'short' });
+  const year = date.getFullYear();
+  return `${day}, ${month} ${year}`;
+};
 
 const Insights = () => {
-  // Sample insights data
-  const insights = [
+  // Fetch insights from API
+  const { news, loading } = useNewsBySection(INSIGHTS_SECTION_ID);
+
+  // Fallback insights data (used if API returns no data)
+  const fallbackInsights = [
     {
       id: 1,
       image: '/insight2.jpg',
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
-      author: 'Dr. Indu Khosla'
+      author: 'Dr. Indu Khosla',
+      url: '/insights/1'
     },
     {
       id: 2,
@@ -203,7 +41,8 @@ const Insights = () => {
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
-      author: 'Dr. Indu Khosla'
+      author: 'Dr. Indu Khosla',
+      url: '/insights/2'
     },
     {
       id: 3,
@@ -211,7 +50,8 @@ const Insights = () => {
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
-      author: 'Dr. Indu Khosla'
+      author: 'Dr. Indu Khosla',
+      url: '/insights/3'
     },
     {
       id: 4,
@@ -219,7 +59,8 @@ const Insights = () => {
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
-      author: 'Dr. Indu Khosla'
+      author: 'Dr. Indu Khosla',
+      url: '/insights/4'
     },
     {
       id: 5,
@@ -227,9 +68,30 @@ const Insights = () => {
       title: 'Protecting Young Lungs: Understanding and Preventing Childhood Pneumonia',
       description: 'Pneumonia continues to be a very serious respiratory infection that severely affects children around the world.',
       date: '06, Nov 2025',
-      author: 'Dr. Indu Khosla'
+      author: 'Dr. Indu Khosla',
+      url: '/insights/5'
     }
-  ]
+  ];
+
+  // Transform API data to insights format
+  const apiInsights = news.map((item) => ({
+  id: item.id,
+  image: item.hero_image || '/insight2.jpg',
+  title: item.title,
+  description:
+    item.subtitle ||
+    item.seo_description ||
+    'Discover the latest insights and analysis.',
+  date: formatDate(item.date),
+  author: item.author_name || 'VOH Network',
+
+  // ✅ ALWAYS prefer backend canonical URL
+  url: item.url ,
+}));
+
+
+  // Use API data if available, otherwise use fallback
+  const insights = apiInsights.length > 0 ? apiInsights : fallbackInsights;
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
@@ -248,12 +110,37 @@ const Insights = () => {
     if (emblaApi) emblaApi.scrollNext()
   }, [emblaApi])
 
+  // Loading state
+  if (loading) {
+    return (
+      <section className="py-6 md:py-8 lg:py-0 lg:pb-12 bg-[#ECF2F3]">
+        <Heading
+          title="INSIGHTS"
+          linkText="EXPLORE ALL"
+          linkHref="/insights"
+        />
+        <div className="container mx-auto px-4 max-w-7xl">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-4 animate-pulse">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="space-y-3">
+                <div className="aspect-video bg-gray-200 rounded-lg" />
+                <div className="h-4 bg-gray-200 rounded w-1/3" />
+                <div className="h-6 bg-gray-200 rounded" />
+                <div className="h-4 bg-gray-200 rounded w-2/3" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="py-6 md:py-8 lg:py-0 lg:pb-12 bg-[#ECF2F3]">
       <Heading
         title="INSIGHTS"
         linkText="EXPLORE ALL"
-        linkHref="/Insights"
+        linkHref="/insights"
       />
 
       <div className="container mx-auto px-4 max-w-7xl" style={{ fontFamily: "var(--font-ibm)" }}>
@@ -264,7 +151,7 @@ const Insights = () => {
             {insights.slice(0, 4).map((insight) => (
               <Link
                 key={`mobile-${insight.id}`}
-                href={`/insights/${insight.id}`}
+                href={insight.url}
                 className="group block"
               >
                 <div className="bg-transparent overflow-hidden">
@@ -274,7 +161,7 @@ const Insights = () => {
                       src={insight.image}
                       alt={insight.title}
                       fill
-                      className="transition-transform duration-300 group-hover:scale-105"
+                      className="transition-transform duration-300 group-hover:scale-105 object-cover"
                     />
                   </div>
 
@@ -301,7 +188,7 @@ const Insights = () => {
           {/* See More Button - Mobile/Tablet Only */}
           <div className="flex justify-center mt-6 md:mt-8">
             <Link
-              href="/insights"
+              href="/Insights"
               className="px-8 sm:px-10 py-2.5 sm:py-3 bg-gray-800 text-white text-sm sm:text-base font-semibold rounded-full hover:bg-gray-700 transition-colors shadow-md"
             >
               See More
@@ -331,7 +218,7 @@ const Insights = () => {
                     key={`desktop-${insight.id}`}
                     className="flex-[0_0_calc(25%-18px)] min-w-0"
                   >
-                    <Link href={`/insights/${insight.id}`} className="group block">
+                    <Link href={insight.url} className="group block">
                       <div className="bg-transparent overflow-hidden transition-shadow duration-300">
                         {/* Image */}
                         <div className="rounded-lg shadow-md relative aspect-video overflow-hidden">
@@ -339,7 +226,7 @@ const Insights = () => {
                             src={insight.image}
                             alt={insight.title}
                             fill
-                            className="transition-transform duration-300 group-hover:scale-105"
+                            className="transition-transform duration-300 group-hover:scale-105 object-cover"
                           />
                         </div>
 

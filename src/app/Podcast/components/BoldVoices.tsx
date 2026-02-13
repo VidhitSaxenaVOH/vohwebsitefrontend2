@@ -1,15 +1,3 @@
-// import Heading from '@/app/components/heading'
-// import React from 'react'
-
-// const BoldVoices = () => {
-//   return (
-//     <section>
-//         <Heading title="BOLD VOICES" linkText="EXPLORE ALL" linkHref="/bold-voices" />
-//     </section>
-//     )
-// }
-
-// export default BoldVoices
 
 
 import Heading from '@/app/components/heading'

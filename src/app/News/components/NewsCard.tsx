@@ -8,8 +8,8 @@ export interface NewsItem {
     image: string;
     title: string;
     date: string;
-    category: string; // category slug
-    slug: string;     // post slug
+    category: string; // Display name (for badge)
+    url: string;      // ✅ Full URL from backend
 }
 
 interface Props {
@@ -19,28 +19,36 @@ interface Props {
 const NewsCard: React.FC<Props> = ({ item }) => {
     const router = useRouter();
 
+    console.log(item.url);
     const handleClick = () => {
-        router.push(`/news/${item.category}/${item.slug}`);
-    };
+  if (!item.url) {
+    console.error("❌ Missing URL for news item:", item);
+    return;
+  }
+
+  router.push(item.url);
+};
+
 
     return (
         <article
             onClick={handleClick}
             className="group cursor-pointer"
         >
-            <div className="relative w-full aspect-4/3 mb-4 rounded-lg overflow-hidden shadow-md group-hover:shadow-xl transition-shadow duration-300">
+            <div className="relative aspect-video overflow-hidden rounded-lg">
                 <Image
                     src={item.image}
                     alt={item.title}
                     fill
                     loading="lazy"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
             </div>
 
             <div className="mt-2">
                 <div className="flex flex-wrap justify-between gap-2 mb-3">
+                    {/* Display name (can be capitalized) */}
                     <span className="inline-block px-2 py-1 bg-white border-2 border-[#00A7B5]/50 text-[#00A7B5] text-xs font-bold rounded">
                         {item.category}
                     </span>
