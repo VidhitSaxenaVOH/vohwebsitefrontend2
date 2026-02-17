@@ -69,7 +69,7 @@ const BrandInFocus = ({ articles }: BrandInFocusProps) => {
             {brandInFocusData.map((item) => (
               <Link key={item.id} href={item.url} className="flex flex-col group">
                 {/* Thumbnail */}
-                <div className="relative w-full aspect-4/3 rounded-lg md:rounded-xl overflow-hidden shadow-sm">
+                <div className="relative w-full aspect-video rounded-lg md:rounded-xl overflow-hidden shadow-sm">
                   <Image
                     src={item.image}
                     alt={item.title}

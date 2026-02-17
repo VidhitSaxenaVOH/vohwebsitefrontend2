@@ -379,7 +379,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
                                             className="shrink-0 w-[250px] group"
                                         >
                                             <div className="flex gap-3">
-                                                <div className="relative w-24 h-20 rounded-lg overflow-hidden shrink-0">
+                                                <div className="relative w-24 aspect-video rounded-lg overflow-hidden shrink-0">
                                                     <Image
                                                         src={item.hero_image || '/placeholder.jpg'}
                                                         alt={item.title}
@@ -449,7 +449,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
                                             onClick={onClose}
                                             className="group w-[150px]"
                                         >
-                                            <div className="relative aspect-[4/5] rounded-lg overflow-hidden mb-2">
+                                            <div className="relative aspect-video rounded-lg overflow-hidden mb-2">
                                                 <Image
                                                     src={item.hero_image || '/placeholder.jpg'}
                                                     alt={item.title}

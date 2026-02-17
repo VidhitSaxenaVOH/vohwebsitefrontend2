@@ -222,7 +222,7 @@ export default function EventsCarousel() {
       {/* --- MOBILE SLIDER --- */}
       <div className="md:hidden">
         <div
-          className="relative h-[280px] w-full flex justify-center select-none overflow-hidden"
+          className="relative h-[200px] w-full flex justify-center select-none overflow-hidden"
           onMouseEnter={stop}
           onMouseLeave={start}
         >
@@ -234,13 +234,13 @@ export default function EventsCarousel() {
               <div
                 key={`mobile-${ev.id}`}
                 style={style}
-                className="absolute left-1/2 top-1/2 transition-all duration-500 ease-out"
+                className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[220px] h-40 rounded-2xl overflow-hidden shadow-xl bg-white">
-                  <Image 
-                    src={ev.image} 
-                    alt={ev.title} 
-                    fill 
+                <div className="relative w-[220px] aspect-video rounded-2xl overflow-hidden shadow-xl bg-white">
+                  <Image
+                    src={ev.image}
+                    alt={ev.title}
+                    fill
                     className="object-cover"
                     sizes="220px"
                   />
@@ -300,7 +300,7 @@ export default function EventsCarousel() {
       {/* --- TABLET SLIDER --- */}
       <div className="hidden md:block lg:hidden">
         <div
-          className="relative h-[350px] w-full flex justify-center select-none overflow-hidden"
+          className="relative h-[270px] w-full flex justify-center select-none overflow-hidden"
           onMouseEnter={stop}
           onMouseLeave={start}
         >
@@ -312,13 +312,13 @@ export default function EventsCarousel() {
               <div
                 key={`tablet-${ev.id}`}
                 style={style}
-                className="absolute left-1/2 top-1/2 transition-all duration-500 ease-out"
+                className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[320px] h-[220px] rounded-3xl overflow-hidden shadow-xl bg-white">
-                  <Image 
-                    src={ev.image} 
-                    alt={ev.title} 
-                    fill 
+                <div className="relative w-[320px] aspect-video rounded-3xl overflow-hidden shadow-xl bg-white">
+                  <Image
+                    src={ev.image}
+                    alt={ev.title}
+                    fill
                     className="object-cover"
                     sizes="320px"
                   />
@@ -404,7 +404,7 @@ export default function EventsCarousel() {
       {/* --- DESKTOP SLIDER --- */}
       <div className="hidden lg:block">
         <div
-          className="relative h-[65vw] max-h-[500px] w-full flex justify-center select-none"
+          className="relative h-[45vw] max-h-[400px] w-full flex justify-center select-none"
           onMouseEnter={stop}
           onMouseLeave={start}
         >
@@ -416,13 +416,13 @@ export default function EventsCarousel() {
               <div
                 key={`desktop-${ev.id}`}
                 style={style}
-                className="absolute left-1/2 top-1/2 transition-all duration-500 ease-out"
+                className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[70vw] h-[45vw] md:w-[600px] md:h-[360px] rounded-4xl overflow-hidden shadow-2xl bg-white">
-                  <Image 
-                    src={ev.image} 
-                    alt={ev.title} 
-                    fill 
+                <div className="relative w-[70vw] md:w-[600px] aspect-video rounded-4xl overflow-hidden shadow-2xl bg-white">
+                  <Image
+                    src={ev.image}
+                    alt={ev.title}
+                    fill
                     className="object-cover"
                     sizes="(max-width: 768px) 70vw, 600px"
                   />

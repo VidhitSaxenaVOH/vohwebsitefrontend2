@@ -19,7 +19,7 @@ export default function CategoryHero({ item }: { item: NewsItem }) {
       {/* ✅ Use URL directly - no manual building */}
       <div className="w-full">
         {/* Image */}
-        <div className="relative w-full h-80 md:h-80 rounded-lg overflow-hidden">
+        <div className="relative w-full aspect-video rounded-lg overflow-hidden">
           <Image
             src={item.image}
             alt={item.title}

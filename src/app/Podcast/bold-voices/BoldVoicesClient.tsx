@@ -18,19 +18,19 @@ interface BoldVoicesClientProps {
 }
 
 export default function BoldVoicesClient({ episodes }: BoldVoicesClientProps) {
-  const [displayCount, setDisplayCount] = useState(6); // Initially show 6
+  const [displayCount, setDisplayCount] = useState(6);
 
   if (!episodes || episodes.length === 0) {
     return (
       <section className="bg-[#EBF2F3]">
         <div className="max-w-full bg-white rounded-b-[20px] md:rounded-b-[40px]">
           <div className="py-8 md:py-12 max-w-7xl mx-auto px-4">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center mb-8 uppercase tracking-wide"
-              style={{ fontFamily: 'var(--font-poppins)' }}
-            >
-              Bold Voices
-            </h2>
+            <div className="flex items-center justify-center gap-3 mb-8">
+              <div className="w-1.5 h-8 bg-[#00A7B5] rounded-full" />
+              <h2 className="text-2xl md:text-3xl font-bold text-[#363030] tracking-tight" style={{ fontFamily: 'var(--font-ibm)' }}>
+                BOLD VOICES
+              </h2>
+            </div>
             <p className="text-center text-gray-500 text-xl">No episodes available yet.</p>
           </div>
         </div>
@@ -43,62 +43,74 @@ export default function BoldVoicesClient({ episodes }: BoldVoicesClientProps) {
   const remainingCount = episodes.length - displayCount;
 
   const handleLoadMore = () => {
-    setDisplayCount((prev) => Math.min(prev + 6, episodes.length)); // Load 6 more at a time
+    setDisplayCount((prev) => Math.min(prev + 3, episodes.length));
   };
 
   return (
-    <section className="bg-[#EBF2F3]">
+    <section className="bg-[#EBF2F3]" style={{ fontFamily: 'var(--font-ibm)' }}>
       <div className="max-w-full bg-white rounded-b-[20px] md:rounded-b-[40px]">
-        <div className="py-8 md:py-12 max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+        <div className="py-8 md:py-12 max-w-6xl mx-auto px-4 md:px-8">
           {/* Heading */}
-          <h2
-            className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center mb-8 md:mb-12 uppercase tracking-wide"
-            style={{ fontFamily: 'var(--font-poppins)' }}
-          >
-            Bold Voices
-          </h2>
+          <div className="flex items-center gap-3 mb-8 md:mb-10">
+            <div className="w-1.5 h-8 bg-[#00A7B5] rounded-full" />
+            <h2 className="text-2xl md:text-3xl font-bold text-[#363030] tracking-tight">
+              BOLD VOICES
+            </h2>
+          </div>
 
-          {/* Grid Layout - 2 columns */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+          {/* Grid — 3 columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
             {displayedEpisodes.map((episode) => (
-              <div key={episode.id} className="flex flex-row gap-2 bg-white rounded-lg overflow-hidden shadow-sm">
-                {/* Thumbnail */}
-                <div className="relative w-[180px] sm:w-[200px] md:w-[280px] h-[140px] sm:h-[130px] md:h-[180px] shrink-0 rounded-lg overflow-hidden">
-                  <Image src={episode.image} alt={episode.title} fill className="object-cover" />
+              <Link key={episode.id} href={episode.url} className="group block">
+                <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100">
+                  {/* Image — 16:9 */}
+                  <div className="relative w-full aspect-video overflow-hidden">
+                    <Image
+                      src={episode.image}
+                      alt={episode.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    {/* Play button on hover */}
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <div className="w-12 h-12 rounded-full bg-[#00A7B5] flex items-center justify-center shadow-lg scale-75 group-hover:scale-100 transition-transform duration-300">
+                        <svg className="w-6 h-6 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="px-2.5 py-0.5 text-[10px] font-bold text-[#00A7B5] border border-[#00A7B5]/30 rounded-full tracking-wider uppercase">
+                        {episode.category}
+                      </span>
+                      <span className="text-xs text-gray-400">{episode.date}</span>
+                    </div>
+                    <h3 className="text-sm md:text-base font-bold text-[#363030] line-clamp-2 leading-snug group-hover:text-[#00A7B5] transition-colors duration-300">
+                      {episode.title}
+                    </h3>
+                    <div className="flex items-center gap-2 mt-3 text-[#00A7B5] font-semibold text-xs group-hover:gap-3 transition-all duration-300">
+                      <span>WATCH NOW</span>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </div>
+                  </div>
                 </div>
-
-                {/* Content */}
-                <div className="flex flex-col justify-between py-1">
-                  {/* Category Badge */}
-                  <span className="inline-block w-fit px-2 py-0.5 text-[10px] font-semibold text-[#03A8BF] border border-[#03A8BF]/50">
-                    {episode.category}
-                  </span>
-
-                  {/* Title */}
-                  <p className="text-xs sm:text-sm md:text-base text-[#5D5D5D] font-bold leading-snug line-clamp-3">{episode.title}</p>
-
-                  {/* Date */}
-                  <p className="text-xs sm:text-sm text-[#5D5D5D]">{episode.date}</p>
-
-                  {/* Watch Button */}
-                  <Link
-                    href={episode.url}
-                    className="inline-flex items-center justify-center w-fit px-3 py-1 bg-[#363030] text-white text-xs sm:text-sm font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
-                  >
-                    Watch now
-                  </Link>
-                </div>
-              </div>
+              </Link>
             ))}
           </div>
 
-          {/* Load More Button */}
+          {/* Load More */}
           {hasMore && (
-            <div className="flex justify-center mt-10 md:mt-14">
+            <div className="flex justify-center mt-10">
               <button
                 onClick={handleLoadMore}
-                className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
-                style={{ fontFamily: 'var(--font-poppins)' }}
+                className="px-8 py-2.5 bg-[#363030] text-white text-sm font-semibold rounded-full hover:bg-[#00A7B5] transition-colors shadow-md"
               >
                 Load More ({remainingCount} more)
               </button>

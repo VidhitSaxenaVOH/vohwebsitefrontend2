@@ -73,7 +73,7 @@ const Editorials = ({ articles }: EditorialsProps) => {
               {sideEditorials.map((editorial) => (
                 <Link key={editorial.id} href={editorial.url} className="flex items-start gap-4 group">
                   {/* Thumbnail */}
-                  <div className="relative w-[120px] sm:w-[140px] md:w-40 h-20 sm:h-[90px] md:h-[100px] rounded-lg md:rounded-xl overflow-hidden shrink-0 shadow-sm aspect-video">
+                  <div className="relative w-[120px] sm:w-[140px] md:w-40 aspect-video rounded-lg md:rounded-xl overflow-hidden shrink-0 shadow-sm">
                     <Image
                       src={editorial.image}
                       alt={editorial.title}

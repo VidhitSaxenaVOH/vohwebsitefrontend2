@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { authApi } from '@/services/api/auth.api';
+import { signInWithGoogle } from '@/lib/firebase';
 
 const SignUpPage = () => {
     const router = useRouter();
@@ -73,16 +74,35 @@ const SignUpPage = () => {
         }
     };
 
-    const handleGoogleSignUp = () => {
-        // Implement Google OAuth signup
-        console.log('Google signup clicked');
-        alert('Google signup coming soon!');
-    };
+    const handleGoogleSignUp = async () => {
+        setError(null);
+        setIsLoading(true);
 
-    const handleFacebookSignUp = () => {
-        // Implement Facebook OAuth signup
-        console.log('Facebook signup clicked');
-        alert('Facebook signup coming soon!');
+        try {
+            // Step 1: Firebase Google popup
+            const { idToken, user } = await signInWithGoogle();
+
+            // Step 2: Send token to backend
+            const response = await authApi.googleAuth({
+                id_token: idToken,
+                name: user.name,
+                email: user.email,
+                photo: user.photo,
+            });
+
+            console.log('✅ Google signup successful:', response);
+            router.push('/');
+        } catch (err: unknown) {
+            console.error('❌ Google signup error:', err);
+            const firebaseErr = err as { code?: string; message?: string };
+            if (firebaseErr.code === 'auth/popup-closed-by-user') {
+                setError('Sign-in popup was closed. Please try again.');
+            } else {
+                setError(firebaseErr.message || 'Google sign-in failed. Please try again.');
+            }
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -107,14 +127,7 @@ const SignUpPage = () => {
                             <span className="text-sm font-medium text-gray-700">Google</span>
                         </button>
 
-                        <button
-                            type="button"
-                            onClick={handleFacebookSignUp}
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors"
-                        >
-                            <FaFacebook className="w-5 h-5 text-[#1877F2]" />
-                            <span className="text-sm font-medium text-gray-700">Facebook</span>
-                        </button>
+                        
                     </div>
 
                     {/* Divider */}

@@ -127,16 +127,20 @@ export default function Exclusives() {
                     height={isCenter ? 220 : 180}
                     className="object-cover rounded-md"
                   /> */}
-                  <Image
-                    src={slide.img}
-                    alt={slide.title}
-                    // Line 451
-width={typeof window !== 'undefined' && window.innerWidth < 640 ? (isCenter ? 260 : 200) : (isCenter ? 400 : 260)}
-
-// Line 452 (same pattern)
-height={typeof window !== 'undefined' && window.innerWidth < 640 ? (isCenter ? 170 : 140) : (isCenter ? 260 : 180)}
-                    className="rounded-md m-2"
-                  />
+                  <div
+                    className={`relative m-2 rounded-md overflow-hidden ${
+                      typeof window !== 'undefined' && window.innerWidth < 640
+                        ? (isCenter ? 'w-[260px]' : 'w-[200px]')
+                        : (isCenter ? 'w-[400px]' : 'w-[260px]')
+                    } aspect-video`}
+                  >
+                    <Image
+                      src={slide.img}
+                      alt={slide.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
 
                 </div>
               </div>

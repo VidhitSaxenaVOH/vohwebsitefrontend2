@@ -32,6 +32,13 @@ export interface AuthResponse {
   token: string;
 }
 
+export interface GoogleAuthData {
+  id_token: string;
+  name: string;
+  email: string;
+  photo?: string;
+}
+
 export interface AuthErrorResponse {
   error: string;
   details?: string;
@@ -125,6 +132,51 @@ export class AuthApiService {
 
     } catch (error) {
       console.error('❌ Login error:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Google Sign-In — sends Firebase ID token to backend
+   */
+  async googleAuth(data: GoogleAuthData): Promise<AuthResponse> {
+    const url = getApiUrl(`${this.endpoint}/google`);
+
+    console.log('🔐 Google auth for:', data.email);
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          id_token: data.id_token,
+          name: data.name,
+          email: data.email.toLowerCase().trim(),
+          photo: data.photo || null,
+        }),
+      });
+
+      const responseData = await response.json();
+
+      if (!response.ok) {
+        console.error('❌ Google auth failed:', responseData.error);
+        throw new Error(responseData.error || 'Google sign-in failed');
+      }
+
+      console.log('✅ Google auth successful:', responseData.user.email);
+
+      // Store token in localStorage
+      if (responseData.token) {
+        localStorage.setItem('auth_token', responseData.token);
+        localStorage.setItem('user', JSON.stringify(responseData.user));
+      }
+
+      return responseData;
+
+    } catch (error) {
+      console.error('❌ Google auth error:', error);
       throw error;
     }
   }

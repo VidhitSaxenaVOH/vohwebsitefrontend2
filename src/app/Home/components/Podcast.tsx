@@ -156,54 +156,54 @@ const Podcast = () => {
 
   return (
     <section className=''>
-      <div className="py-4 md:py-6 md:pt-4 bg-white">
+      <div className="py-6 md:py-8 bg-white">
         {/* Heading */}
         <Heading
           title="PODCAST"
           linkText="EXPLORE ALL"
           linkHref="/podcast"
         />
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 md:px-6">
 
-          <div className="mt-0" style={{ fontFamily: "var(--font-ibm)" }}>
+          <div className="mt-6 md:mt-8" style={{ fontFamily: "var(--font-ibm)" }}>
 
 
 
             {/* Mobile Carousel */}
             <div className="lg:hidden w-full">
               {/* 3D Carousel Container */}
-              <div className="relative h-[280px] sm:h-80 md:h-[360px] flex items-center justify-center mb-4">
+              <div className="relative h-[220px] sm:h-[260px] md:h-[300px] flex items-center justify-center mb-6">
 
                 {/* Previous Slide (Left) */}
                 <div
-                  className="absolute -left-8 cursor-pointer transition-all duration-500 z-10"
+                  className="absolute -left-6 sm:-left-8 cursor-pointer transition-all duration-700 ease-in-out z-10"
                   onClick={goToPrevious}
                   style={{
                     transform: 'perspective(1000px) rotateY(35deg) scale(0.75)',
                     transformOrigin: 'left center',
-                    opacity: 1
+                    opacity: 0.8
                   }}
                 >
-                  <div className="relative w-28 sm:w-36 md:w-44 h-40 sm:h-44 md:h-56 rounded-xl overflow-hidden shadow-sm aspect-video">
+                  <div className="relative w-24 sm:w-32 md:w-40 aspect-video rounded-xl overflow-hidden shadow-lg">
                     <Image
                       src={episodes[getPreviousIndex()].image}
                       alt={episodes[getPreviousIndex()].title}
                       fill
                       quality={100}
-                      className=""
+                      className="object-cover"
                     />
                   </div>
                 </div>
 
                 {/* Active Slide (Center) */}
-                <div className="relative z-20 transition-all duration-500">
-                  <div className="relative w-72 sm:w-56 md:w-72 h-56 sm:h-72 md:h-80 rounded-2xl overflow-hidden shadow-sm ring-2 ring-white/50 aspect-video">
+                <div className="relative z-20 transition-all duration-700 ease-in-out">
+                  <div className="relative w-52 sm:w-64 md:w-80 aspect-video rounded-2xl overflow-hidden shadow-2xl ring-2 ring-[#00A7B5]/30">
                     <Image
                       src={episodes[activeIndex].image}
                       alt={episodes[activeIndex].title}
                       fill
                       quality={100}
-                      className=""
+                      className="object-cover"
                       priority
                     />
                   </div>
@@ -211,39 +211,39 @@ const Podcast = () => {
 
                 {/* Next Slide (Right) */}
                 <div
-                  className="absolute -right-8 cursor-pointer transition-all duration-500 z-10"
+                  className="absolute -right-6 sm:-right-8 cursor-pointer transition-all duration-700 ease-in-out z-10"
                   onClick={goToNext}
                   style={{
                     transform: 'perspective(1000px) rotateY(-35deg) scale(0.75)',
                     transformOrigin: 'right center',
-                    opacity: 1,
+                    opacity: 0.8,
                   }}
                 >
-                  <div className="relative w-28 sm:w-36 md:w-44 h-40 sm:h-44 md:h-56 rounded-xl overflow-hidden shadow-xl aspect-video">
+                  <div className="relative w-24 sm:w-32 md:w-40 aspect-video rounded-xl overflow-hidden shadow-lg">
                     <Image
                       src={episodes[getNextIndex()].image}
                       alt={episodes[getNextIndex()].title}
                       fill
                       quality={100}
-                      className=""
+                      className="object-cover"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Mobile Episode Info Card */}
-              <div className="mx-2 sm:mx-4">
-                <div className="bg-linear-to-r from-[#00A7B5] to-[#00BCC9] rounded-2xl sm:rounded-3xl px-3 sm:px-4 py-3 sm:py-4 shadow-lg">
-                  <div className="flex items-center gap-3 sm:gap-4">
+              <div className="mx-0 sm:mx-2">
+                <div className="bg-gradient-to-r from-[#00A7B5] to-[#00BCC9] rounded-2xl sm:rounded-3xl px-4 sm:px-6 py-4 sm:py-5 shadow-xl">
+                  <div className="flex items-center gap-4 sm:gap-5">
                     {/* Date - Left */}
-                    <div className="shrink-0 text-white text-center border-r border-white/30 pr-3 sm:pr-4">
-                      <div className="text-lg sm:text-xl font-bold leading-tight">{activeDateFormatted.day}</div>
-                      <div className="text-[10px] sm:text-xs text-white/90 leading-tight">{activeDateFormatted.monthYear}</div>
+                    <div className="shrink-0 text-white text-center border-r border-white/30 pr-4 sm:pr-5">
+                      <div className="text-xl sm:text-2xl font-bold leading-tight">{activeDateFormatted.day}</div>
+                      <div className="text-[10px] sm:text-xs text-white/90 leading-tight mt-0.5">{activeDateFormatted.monthYear}</div>
                     </div>
 
                     {/* Title - Center */}
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-xs sm:text-sm font-semibold text-white line-clamp-3 leading-snug">
+                      <h3 className="text-sm sm:text-base font-semibold text-white line-clamp-2 leading-relaxed">
                         {episodes[activeIndex].title}
                       </h3>
                     </div>
@@ -251,10 +251,9 @@ const Podcast = () => {
                     {/* Watch Now - Right */}
                     <Link
                       href={episodes[activeIndex].url}
-                      className="shrink-0 flex items-center gap-1 sm:gap-2 text-white font-bold text-[10px] sm:text-xs whitespace-nowrap"
+                      className="shrink-0 flex items-center gap-1.5 sm:gap-2 text-white font-bold text-xs sm:text-sm whitespace-nowrap hover:opacity-90 transition-opacity"
                     >
-                      <span className="hidden sm:inline">WATCH NOW</span>
-                      <span className="sm:hidden">WATCH NOW</span>
+                      <span>WATCH NOW</span>
                       <svg
                         className="w-4 h-4 sm:w-5 sm:h-5"
                         fill="none"
@@ -277,35 +276,35 @@ const Podcast = () => {
             {/* Desktop Carousel */}
             <div className="hidden lg:block">
               {/* Carousel Container */}
-              <div className="relative h-[400px] flex items-center justify-center mb-0">
+              <div className="relative h-[380px] flex items-center justify-center mb-8">
                 {/* Previous Slide (Left) */}
                 <div
-                  className="absolute left-[3%] cursor-pointer transition-all duration-500 transform hover:scale-105 z-10"
+                  className="absolute left-[5%] cursor-pointer transition-all duration-700 ease-in-out transform hover:scale-110 z-10"
                   onClick={goToPrevious}
                   style={{
                     transform: 'perspective(1000px) rotateY(25deg) scale(1.05)',
-                    opacity: 1
+                    opacity: 0.85
                   }}
                 >
-                  <div className="relative w-[400px] h-64 rounded-lg overflow-hidden shadow-2xl aspect-video">
+                  <div className="relative w-[360px] aspect-video rounded-xl overflow-hidden shadow-2xl">
                     <Image
                       src={episodes[getPreviousIndex()].image}
                       alt={episodes[getPreviousIndex()].title}
                       fill
                       quality={100}
-                      className=""
+                      className="object-cover"
                     />
                   </div>
                 </div>
 
                 {/* Active Slide (Center) */}
-                <div className="relative z-20 transition-all duration-500">
-                  <div className="relative w-xl h-[330px] rounded-lg overflow-hidden shadow-2xl aspect-video">
+                <div className="relative z-20 transition-all duration-700 ease-in-out">
+                  <div className="relative w-[560px] aspect-video rounded-2xl overflow-hidden shadow-2xl ring-2 ring-[#00A7B5]/30">
                     <Image
                       src={episodes[activeIndex].image}
                       alt={episodes[activeIndex].title}
                       fill
-                      className=""
+                      className="object-cover"
                       priority
                     />
                   </div>
@@ -313,19 +312,19 @@ const Podcast = () => {
 
                 {/* Next Slide (Right) */}
                 <div
-                  className="absolute right-[3%] cursor-pointer transition-all duration-500 transform hover:scale-105 z-10"
+                  className="absolute right-[5%] cursor-pointer transition-all duration-700 ease-in-out transform hover:scale-110 z-10"
                   onClick={goToNext}
                   style={{
                     transform: 'perspective(1000px) rotateY(-25deg) scale(1.05)',
-                    opacity: 1
+                    opacity: 0.85
                   }}
                 >
-                  <div className="relative w-[400px] h-64 rounded-lg overflow-hidden shadow-2xl aspect-video">
+                  <div className="relative w-[360px] aspect-video rounded-xl overflow-hidden shadow-2xl">
                     <Image
                       src={episodes[getNextIndex()].image}
                       alt={episodes[getNextIndex()].title}
                       fill
-                      className=""
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -347,20 +346,20 @@ const Podcast = () => {
               </div>
 
               {/* Desktop Episode Info Card */}
-              <div className="max-w-4xl mx-auto">
-                <div className="bg-linear-to-r from-[#00A7B5] to-[#00BCC9] 
-                  rounded-3xl px-6 py-2 shadow-lg 
-                  transition-all duration-500 
-                  h-28 flex items-center">
+              <div className="max-w-5xl mx-auto">
+                <div className="bg-gradient-to-r from-[#00A7B5] to-[#00BCC9]
+                  rounded-3xl px-8 py-6 shadow-xl
+                  transition-all duration-500
+                  min-h-[120px] flex items-center">
 
-                  <div className="flex w-full items-center justify-between gap-4">
+                  <div className="flex w-full items-center justify-between gap-6">
 
                     {/* Text Section */}
                     <div className="flex-1 text-white">
-                      <h3 className="text-xl font-bold mb-1 line-clamp-2">
+                      <h3 className="text-2xl font-bold mb-2 line-clamp-2 leading-tight">
                         {episodes[activeIndex].title}
                       </h3>
-                      <p className="text-sm text-white/90">
+                      <p className="text-base text-white/90 font-medium">
                         {episodes[activeIndex].date}
                       </p>
                     </div>
@@ -368,9 +367,10 @@ const Podcast = () => {
                     {/* Button */}
                     <Link
                       href={episodes[activeIndex].url}
-                      className="inline-flex items-center gap-3 
-                   px-6 py-3 
-                   bg-transparent text-white font-bold 
+                      className="inline-flex items-center gap-3
+                   px-8 py-3
+                   bg-white/10 hover:bg-white/20 text-white font-bold
+                   rounded-xl transition-all
                    whitespace-nowrap"
                     >
                       WATCH NOW

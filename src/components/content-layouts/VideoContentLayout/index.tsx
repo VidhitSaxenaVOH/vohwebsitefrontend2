@@ -117,18 +117,18 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
         {content.title}
       </h1>
 
-      {/* Subtitle/Description */}
-      {content.subtitle && (
-        <p 
+      {/* Description */}
+      {content.description && (
+        <p
           className="text-sm md:text-lg text-[#5D5D5D] leading-tight mb-6 md:mb-8"
           style={{ fontFamily: "var(--font-ibm)" }}
         >
-          {content.subtitle}
+          {content.description}
         </p>
       )}
 
       {/* Video Embed Section */}
-      <div className="relative w-full md:h-[500px] aspect-video rounded-lg overflow-hidden mb-6 md:mb-8 group">
+      <div className="relative w-full aspect-video rounded-lg overflow-hidden mb-6 md:mb-8 group">
         {!showVideo ? (
           <>
             {/* Thumbnail with Play Button */}
@@ -172,6 +172,16 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
           )
         )}
       </div>
+
+      {/* Subtitle — below video */}
+      {content.subtitle && (
+        <p
+          className="text-sm md:text-base text-[#363030] font-medium leading-snug mb-6 md:mb-8"
+          style={{ fontFamily: "var(--font-ibm)" }}
+        >
+          {content.subtitle}
+        </p>
+      )}
 
       {/* Meta Info Row */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-gray-200">

@@ -8,6 +8,7 @@
  */
 
 import React from "react";
+import Image from "next/image";
 import CategoryHero from "../components/CategoryHero";
 import NewsGrid from "../components/NewsGrid";
 import NewsTicker from "@/app/home/components/NewsTicker";
@@ -179,17 +180,18 @@ const trendingNews = trendingResponse.news
                   <div className="bg-white rounded-b-lg shadow-lg">
                     {transformedTrending.length > 0 ? (
                       <div className="divide-y divide-gray-200">
-                        {transformedTrending.map((item: { id: React.Key | null | undefined; url: string | undefined; image: string | Blob | undefined; title: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined; category: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined; }) => (
+                        {transformedTrending.map((item) => (
                           <a
                             key={item.id}
                             href={item.url}
                             className="flex gap-3 p-4 hover:bg-gray-50 transition-colors group"
                           >
-                            <div className="relative w-28 h-20 shrink-0 overflow-hidden rounded bg-gray-100">
-                              <img
-                                src={item.image}
-                                alt={item.title}
-                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                            <div className="relative w-28 aspect-video shrink-0 overflow-hidden rounded bg-gray-100">
+                              <Image
+                                src={item.image || '/placeholder.jpg'}
+                                alt={typeof item.title === 'string' ? item.title : 'News image'}
+                                fill
+                                className="object-cover transition-transform duration-300 group-hover:scale-110"
                               />
                             </div>
                             <div className="flex-1 min-w-0 flex flex-col justify-center">

@@ -156,12 +156,12 @@ const Insights = () => {
               >
                 <div className="bg-transparent overflow-hidden">
                   {/* Image */}
-                  <div className="rounded-lg shadow-md relative aspect-4/3 overflow-hidden bg-gray-100">
+                  <div className="rounded-lg shadow-md relative aspect-video overflow-hidden bg-gray-100">
                     <Image
                       src={insight.image}
                       alt={insight.title}
                       fill
-                      className="transition-transform duration-300 group-hover:scale-105 object-cover"
+                      className="transition-transform duration-300 group-hover:scale-105 object-contain"
                     />
                   </div>
 
@@ -221,12 +221,12 @@ const Insights = () => {
                     <Link href={insight.url} className="group block">
                       <div className="bg-transparent overflow-hidden transition-shadow duration-300">
                         {/* Image */}
-                        <div className="rounded-lg shadow-md relative aspect-video overflow-hidden">
+                        <div className="rounded-lg shadow-md relative aspect-video overflow-hidden bg-gray-100">
                           <Image
                             src={insight.image}
                             alt={insight.title}
                             fill
-                            className="transition-transform duration-300 group-hover:scale-105 object-cover"
+                            className="transition-transform duration-300 group-hover:scale-105 object-contain"
                           />
                         </div>
 

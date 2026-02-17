@@ -15,7 +15,7 @@ export default function ContactUsForm() {
     mobile: "",
     company: "",
     designation: "",
-    collaborationType: "",
+   collaborationTypes: [] as number[],
     otherDetails: "",
   });
 
@@ -42,6 +42,10 @@ export default function ContactUsForm() {
       setError("Please enter a valid 10-digit mobile number");
       return;
     }
+    if (formData.collaborationTypes.length === 0) {
+  setError("Please select at least one collaboration type");
+  return;
+}
 
     try {
       setSubmitting(true);
@@ -53,7 +57,7 @@ export default function ContactUsForm() {
         phone: formData.mobile,
         company_name: formData.company,
         designation: formData.designation,
-        collaboration_type_id: Number(formData.collaborationType),
+        collaboration_type_ids: formData.collaborationTypes,
         other_details: formData.otherDetails || "",
       });
 
@@ -67,7 +71,7 @@ export default function ContactUsForm() {
         mobile: "",
         company: "",
         designation: "",
-        collaborationType: "",
+        collaborationTypes: [],
         otherDetails: "",
       });
     } catch (err: any) {
@@ -76,6 +80,21 @@ export default function ContactUsForm() {
       setSubmitting(false);
     }
   };
+
+  const toggleCollaborationType = (id: number) => {
+  setFormData((prev) => {
+    const exists = prev.collaborationTypes.includes(id);
+
+    return {
+      ...prev,
+      collaborationTypes: exists
+        ? prev.collaborationTypes.filter((t) => t !== id)
+        : [...prev.collaborationTypes, id],
+    };
+  });
+
+  if (error) setError("");
+};
 
   return (
     <>
@@ -153,63 +172,63 @@ export default function ContactUsForm() {
             placeholder="Your Role"
           />
 
-          {/* Collaboration Type Dropdown */}
-          <div className="relative group">
-            <label
-              className="block text-sm font-semibold text-gray-700 mb-2"
-              style={{ fontFamily: "var(--font-poppins)" }}
-            >
-              Collaboration Type
-            </label>
+          <div>
+  <label
+    className="block text-sm font-semibold text-gray-700 mb-3"
+    style={{ fontFamily: "var(--font-poppins)" }}
+  >
+    Collaboration Type
+  </label>
 
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#00A7B5] transition-colors z-10">
-                <Handshake size={18} />
-              </span>
+  <div className="flex flex-wrap gap-2">
+    {types.map((type) => {
+      const selected = formData.collaborationTypes.includes(type.id);
 
-              <select
-                name="collaborationType"
-                value={formData.collaborationType}
-                onChange={handleChange}
-                required
-                className="w-full pl-12 pr-12 py-3.5 rounded-xl bg-gray-50 
-                focus:bg-white border-2 border-gray-200 
-                focus:border-[#00A7B5] 
-                focus:ring-4 focus:ring-[#00A7B5]/10 
-                outline-none transition-all duration-300 appearance-none cursor-pointer
-                text-gray-700 font-medium"
-              >
-                <option value="">
-                  {loading ? "Loading..." : "Select Collaboration Type"}
-                </option>
+      return (
+        <button
+          type="button"
+          key={type.id}
+          onClick={() => toggleCollaborationType(type.id)}
+          className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border
+            ${
+              selected
+                ? "bg-gradient-to-r from-[#00A7B5] to-[#1BC0A8] text-white border-transparent shadow-md scale-105"
+                : "bg-gray-50 text-gray-700 border-gray-200 hover:border-[#00A7B5] hover:text-[#00A7B5]"
+            }`}
+        >
+          {type.name}
+        </button>
+      );
+    })}
+  </div>
 
-                {types.map((type) => (
-                  <option key={type.id} value={type.id}>
-                    {type.name}
-                  </option>
-                ))}
-              </select>
+  {formData.collaborationTypes.length === 0 && (
+    <p className="text-xs text-red-500 mt-2">
+      Please select at least one collaboration type
+    </p>
+  )}
+</div>
+             
 
-              <ChevronDown
-                size={18}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
-              />
-            </div>
-          </div>
+
+
 
           {/* Show Other Details If Selected */}
-          {types.find(t => t.id === Number(formData.collaborationType))?.name === "Other" && (
-            <div className="animate-[slideDown_0.3s_ease-out]">
-              <InputField
-                icon={<Sparkles size={18} />}
-                label="Please Specify"
-                name="otherDetails"
-                value={formData.otherDetails}
-                onChange={handleChange}
-                placeholder="Tell us more..."
-              />
-            </div>
-          )}
+          {types
+  .filter(t => formData.collaborationTypes.includes(t.id))
+  .some(t => t.name === "Other") && (
+    <div className="animate-[slideDown_0.3s_ease-out]">
+      <InputField
+        icon={<Sparkles size={18} />}
+        label="Please Specify"
+        name="otherDetails"
+        value={formData.otherDetails}
+        onChange={handleChange}
+        placeholder="Tell us more..."
+      />
+    </div>
+)}
+
 
           {/* Terms */}
           <div className="flex items-start gap-3 text-sm text-gray-600 bg-gray-50 p-4 rounded-xl">

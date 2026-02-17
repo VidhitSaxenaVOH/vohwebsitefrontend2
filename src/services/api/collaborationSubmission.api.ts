@@ -6,7 +6,7 @@ export interface CreateCollaborationPayload {
   phone: string;
   company_name: string;
   designation?: string;
-  collaboration_type_id: number;
+  collaboration_type_ids: number[];
   other_details?: string;
 }
 
@@ -19,23 +19,24 @@ export class CollaborationSubmissionApiService {
   private endpoint = "/api/collaborations";
 
   async createCollaboration(
-    payload: CreateCollaborationPayload
-  ): Promise<CreateCollaborationResponse> {
-    const response = await fetch(getApiUrl(this.endpoint), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
+  payload: CreateCollaborationPayload
+): Promise<CreateCollaborationResponse> {
+  const response = await fetch(getApiUrl(this.endpoint), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error || "Failed to submit collaboration");
-    }
-
-    return response.json();
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Failed to submit collaboration");
   }
+
+  return response.json();
+}
+
 }
 
 export const collaborationSubmissionApi =

@@ -12,13 +12,17 @@ import type {
 /**
  * Format date to readable string
  */
-export const formatNewsDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  const day = date.getDate().toString().padStart(2, '0');
-  const month = date.toLocaleString('en-US', { month: 'short' });
-  const year = date.getFullYear();
-  return `${day}, ${month} ${year}`;
+export const formatNewsDateTime = (dateString: string): string => {
+  return new Date(dateString).toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 };
+
 
 /**
  * Resolve category name + slug
@@ -64,7 +68,7 @@ export const transformToNewsArticle = (news: News): NewsArticle => {
     id: news.id,
     title: news.title,
     category: categoryData.name,
-    date: formatNewsDate(news.date),
+    date: formatNewsDateTime(news.date),
     image: news.hero_image || '/placeholder-news.png',
     url: news.url,
   };
@@ -170,8 +174,16 @@ export const prepareNewsForGrid = (newsList: News[]) => {
 
   // Transform
   const trendingItems = transformNewsListToTrending(trending).slice(0, 5);
-  const leftColumn = transformNewsListToArticles(allNews.slice(0, 2));
-  const middleColumn = transformNewsListToArticles(allNews.slice(2, 4));
+
+  // Rearranged layout:
+  // - Latest (index 0) → Middle column center (large card)
+  // - 2nd latest (index 1) → Left column top
+  // - 3rd latest (index 2) → Left column bottom
+  // - 4th latest (index 3) → Middle column small card
+  const leftColumn = transformNewsListToArticles(allNews.slice(1, 3)); // 2nd & 3rd latest
+  const middleColumn = allNews.length >= 4
+    ? [transformToNewsArticle(allNews[0]), transformToNewsArticle(allNews[3])] // 1st & 4th latest
+    : transformNewsListToArticles(allNews.slice(0, 2)); // fallback if less than 4 articles
   const allFeatured = transformNewsListToArticles(allNews.slice(0, 6));
 
   return {

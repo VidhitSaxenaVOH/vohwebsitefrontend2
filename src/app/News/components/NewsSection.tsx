@@ -62,7 +62,7 @@ const NewsSection: React.FC<Props> = ({
                         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
                             {[1, 2, 3, 4].map((i) => (
                                 <div key={i} className="animate-pulse">
-                                    <div className="aspect-4/3 bg-gray-200 rounded mb-2" />
+                                    <div className="aspect-video bg-gray-200 rounded mb-2" />
                                     <div className="h-3 bg-gray-200 rounded w-1/4 mb-1" />
                                     <div className="h-4 bg-gray-200 rounded mb-1" />
                                     <div className="h-4 bg-gray-200 rounded w-2/3" />
@@ -112,14 +112,14 @@ const NewsSection: React.FC<Props> = ({
                         style={{ fontFamily: "var(--font-ibm)" }}
                     >
                         {newsItems.slice(0, limit).map((item) => (
-                            <Link 
-                                key={`mobile-${item.id}`} 
+                            <Link
+                                key={`mobile-${item.id}`}
                                 href={`/news/${categorySlug}/${item.slug}`}
                                 className="group block"
                             >
                                 <div className="bg-white overflow-hidden">
                                     {/* Image */}
-                                    <div className="relative aspect-4/3 overflow-hidden mb-2">
+                                    <div className="relative aspect-video overflow-hidden mb-2 rounded-lg">
                                         <Image
                                             src={item.hero_image || '/placeholder.jpg'}
                                             alt={item.title}

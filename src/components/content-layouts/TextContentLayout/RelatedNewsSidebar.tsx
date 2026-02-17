@@ -77,7 +77,7 @@ export default function RelatedNewsSidebar({
             {[1, 2, 3].map((i) => (
               <div key={i} className="animate-pulse">
                 <div className="flex gap-3">
-                  <div className="w-24 h-16 bg-gray-200 rounded shrink-0" />
+                  <div className="w-24 aspect-video bg-gray-200 rounded shrink-0" />
                   <div className="flex-1 space-y-2">
                     <div className="h-3 bg-gray-200 rounded w-16" />
                     <div className="h-4 bg-gray-200 rounded" />
@@ -103,7 +103,7 @@ export default function RelatedNewsSidebar({
       style={{ fontFamily: "var(--font-poppins)" }}
     >
       {/* Thumbnail */}
-      <div className="relative w-28 h-20 shrink-0 overflow-hidden rounded">
+      <div className="relative w-28 aspect-video shrink-0 overflow-hidden rounded">
         <Image
           src={item.hero_image || '/placeholder-news.png'}
           alt={item.title}

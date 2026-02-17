@@ -13,11 +13,11 @@ interface NewsItem {
   url: string;
 }
 
-interface DailyBroadcastClientProps {
+interface ExpertSpeaksClientProps {
   videos: NewsItem[];
 }
 
-export default function DailyBroadcastClient({ videos }: DailyBroadcastClientProps) {
+export default function ExpertSpeaksClient({ videos }: ExpertSpeaksClientProps) {
   const [displayCount, setDisplayCount] = useState(12); // Initially show 12 videos
 
   if (!videos || videos.length === 0) {
@@ -29,7 +29,7 @@ export default function DailyBroadcastClient({ videos }: DailyBroadcastClientPro
               className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center mb-8 uppercase tracking-wide"
               style={{ fontFamily: 'var(--font-poppins)' }}
             >
-              Daily Broadcast
+              Expert Speaks
             </h2>
             <p className="text-center text-gray-500 text-xl">No videos available yet.</p>
           </div>
@@ -55,7 +55,7 @@ export default function DailyBroadcastClient({ videos }: DailyBroadcastClientPro
             className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center mb-8 md:mb-12 uppercase tracking-wide"
             style={{ fontFamily: 'var(--font-poppins)' }}
           >
-            Daily Broadcast
+            Expert Speaks
           </h2>
 
           {/* Video Grid - 3 columns on desktop, 2 on tablet, 1 on mobile */}
@@ -103,7 +103,7 @@ export default function DailyBroadcastClient({ videos }: DailyBroadcastClientPro
                 className="px-8 py-2 bg-[#363030] text-white text-sm md:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 style={{ fontFamily: 'var(--font-poppins)' }}
               >
-                Load More 
+                Load More ({remainingCount} more)
               </button>
             </div>
           )}

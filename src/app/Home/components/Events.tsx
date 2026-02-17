@@ -1,33 +1,4 @@
-// 'use client'
-// import Button from '@/app/components/Button'
-// import Heading from '@/app/components/heading'
-// import React from 'react'
-// import EventsCarousel from '@/app/components/EventsCarousel'
-// const Events = () => {
-//     return (
-//         <section className='bg-[#EBF2F3]'>
-//             <div className='bg-white rounded-b-[40px]'>
-//                 <Heading
-//                 title="EVENTS"
-//                 linkText="ALL EVENTS"
-//                 linkHref="/events"
-//             />
-//             <div className='my-0 -mt-16 pb-8'>
-//                 <EventsCarousel />
-//             </div>
-//             <div className='text-center'>
-//                 {/* <Button 
-//         text="Submit My Story"
-//         onClick={() => alert("Button clicked!")}
-//         className='mb-8'
-//       /> */}
-//             </div>
-//             </div>
-//         </section>
-//     )
-// }
 
-// export default Events
 
 
 

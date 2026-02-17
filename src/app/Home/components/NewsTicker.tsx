@@ -127,15 +127,15 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
                   <div key={item.id} className="flex-[0_0_85%] pl-4">
                     <Link href={item.url} className="flex gap-3 group">
                       {item.hero_image && (
-                        <div className="relative w-28 aspect-video rounded-lg overflow-hidden shrink-0">
-  <Image
-    src={item.hero_image}
-    alt={item.title}
-    fill
-    className="object-cover"
-    sizes="96px"
-  />
-</div>
+                        <div className="relative w-28 aspect-video rounded-lg overflow-hidden shrink-0 bg-gray-100">
+                          <Image
+                            src={item.hero_image}
+                            alt={item.title}
+                            fill
+                            className="object-contain"
+                            sizes="112px"
+                          />
+                        </div>
 
                       )}
                       <div>
@@ -164,15 +164,15 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
                 <div key={item.id} className="flex-[0_0_33.33%] pl-4">
                   <Link href={item.url} className="flex gap-3 group">
                     {item.hero_image && (
-                      <div className="relative w-24 aspect-video rounded-md overflow-hidden shrink-0">
-  <Image
-    src={item.hero_image}
-    alt={item.title}
-    fill
-    className="object-cover"
-    sizes="96px"
-  />
-</div>
+                      <div className="relative w-24 aspect-video rounded-md overflow-hidden shrink-0 bg-gray-100">
+                        <Image
+                          src={item.hero_image}
+                          alt={item.title}
+                          fill
+                          className="object-contain"
+                          sizes="96px"
+                        />
+                      </div>
 
                     )}
                     <div>

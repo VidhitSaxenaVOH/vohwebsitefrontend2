@@ -14,6 +14,28 @@ export interface Tag {
   seo_keywords?: string | null;
 }
 
+export interface NewsSection {
+  name: string;
+  slug: string;
+}
+
+export interface NewsArticle {
+  id: number;
+  title: string;
+  category: string;
+  date: string;
+  image: string;
+  url: string | null;
+}
+
+export interface TrendingNewsItem {
+  id: number;
+  title: string;
+  category: string;
+  image: string;
+  url: string | null;
+}
+
 export interface ContentBlock {
   id: number;
   news_id: number;
@@ -29,6 +51,7 @@ export interface News {
   id: number;
   title: string;
   subtitle?: string | null;
+  description?: string | null;
   author_id?: string | null;
   author_name: string;
   date: string;

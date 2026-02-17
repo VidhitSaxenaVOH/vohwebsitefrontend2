@@ -171,7 +171,7 @@ export default function Exclusives() {
                     src={slide.img}
                     alt={slide.title}
                     width={typeof window !== 'undefined' && window.innerWidth < 640 ? (isCenter ? 260 : 200) : (isCenter ? 400 : 260)}
-                    height={typeof window !== 'undefined' && window.innerWidth < 640 ? (isCenter ? 170 : 140) : (isCenter ? 260 : 180)}
+                    height={typeof window !== 'undefined' && window.innerWidth < 640 ? (isCenter ? 146 : 113) : (isCenter ? 225 : 146)}
                     className="rounded-md m-2 object-cover"
                   />
                 </div>

@@ -8,13 +8,13 @@ import { prepareNewsForGrid } from '@/lib/utils/newsUtils';
 import type { NewsArticle, TrendingNewsItem } from '@/types/news.types';
 
 interface NewsGridSectionProps {
-  sectionId: number;  // ← Add this
+  sectionId: number;
   showReadMore?: boolean;
   readMoreUrl?: string;
 }
 
 const NewsGridSection: React.FC<NewsGridSectionProps> = ({
-  sectionId = 5,  // ← Add this
+  sectionId = 5,
   showReadMore = true,
   readMoreUrl = '/news'
 }) => {
@@ -115,12 +115,12 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
         <div className="container mx-auto px-4 max-w-7xl" style={{ fontFamily: "var(--font-ibm)" }}>
 
           {/* Mobile Layout */}
-          <div className="lg:hidden">
+          <div className="md:hidden">
             {/* Hero Featured Article */}
-            {allFeaturedNews[0] && (
+            {allFeaturedNews[0] && allFeaturedNews[0].url && (
               <Link href={allFeaturedNews[0].url} className="group block mb-4">
                 <div className="bg-white overflow-hidden">
-                  <div className="relative aspect-16/10 overflow-hidden rounded-lg">
+                  <div className="relative aspect-video overflow-hidden rounded-lg">
                     <Image
                       src={allFeaturedNews[0].image}
                       alt={allFeaturedNews[0].title}
@@ -148,10 +148,49 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
             {/* Two Column Grid - Small Cards */}
             {allFeaturedNews.slice(1, 3).length > 0 && (
               <div className="grid grid-cols-2 gap-3 mb-4">
-                {allFeaturedNews.slice(1, 3).map((article, index) => (
-                  <Link key={`mobile-grid-${index}-${article.id}`} href={article.url} className="group block">
-                    <div className="bg-white overflow-hidden">
-                      <div className="relative aspect-video overflow-hidden rounded-lg">
+                {allFeaturedNews.slice(1, 3).map((article, index) => 
+                  article.url ? (
+                    <Link key={`mobile-grid-${index}-${article.id}`} href={article.url} className="group block">
+                      <div className="bg-white overflow-hidden">
+                        <div className="relative aspect-video overflow-hidden rounded-lg">
+                          <Image
+                            src={article.image}
+                            alt={article.title}
+                            fill
+                            className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          />
+                        </div>
+                        <div className="py-2">
+                          <div className="flex flex-wrap justify-between items-center gap-1 mb-1">
+                            <span className="px-1.5 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[8px] font-semibold rounded">
+                              {article.category}
+                            </span>
+                            <span className="text-[8px] text-gray-500">
+                              <span className="font-medium">Date</span> {article.date}
+                            </span>
+                          </div>
+                          <h3 className="text-sm font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
+                            {article.title}
+                          </h3>
+                        </div>
+                      </div>
+                    </Link>
+                  ) : null
+                )}
+              </div>
+            )}
+
+            {/* List Style News Items */}
+            {allFeaturedNews.slice(3).length > 0 && (
+              <div className="space-y-4 mb-6">
+                {allFeaturedNews.slice(3).map((article, index) => 
+                  article.url ? (
+                    <Link
+                      key={`mobile-list-${index}-${article.id}`}
+                      href={article.url}
+                      className="group flex items-start gap-3"
+                    >
+                      <div className="relative w-28 aspect-video overflow-hidden rounded-md shrink-0">
                         <Image
                           src={article.image}
                           alt={article.title}
@@ -159,52 +198,17 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
-                      <div className="py-2">
-                        <div className="flex flex-wrap justify-between items-center gap-1 mb-1">
-                          <span className="px-1.5 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[8px] font-semibold rounded">
-                            {article.category}
-                          </span>
-                          <span className="text-[8px] text-gray-500">
-                            <span className="font-medium">Date</span> {article.date}
-                          </span>
-                        </div>
-                        <h3 className="text-sm font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
+                      <div className="flex flex-col">
+                        <span className="text-[8px] font-medium text-[#00A7B5] border border-[#00A7B5] px-1.5 py-0.5 rounded w-fit mb-1 pr-1">
+                          {article.category}
+                        </span>
+                        <h3 className="text-sm font-bold text-gray-900 leading-tighter group-hover:text-[#00A7B5] transition-colors">
                           {article.title}
                         </h3>
                       </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-
-            {/* List Style News Items */}
-            {allFeaturedNews.slice(3).length > 0 && (
-              <div className="space-y-4 mb-6">
-                {allFeaturedNews.slice(3).map((article, index) => (
-                  <Link
-                    key={`mobile-list-${index}-${article.id}`}
-                    href={article.url}
-                    className="group flex items-start gap-3"
-                  >
-                    <div className="relative w-28 h-20 overflow-hidden rounded-md shrink-0">
-                      <Image
-                        src={article.image}
-                        alt={article.title}
-                        fill
-                        className="object-fit transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-[8px] font-medium text-[#00A7B5] border border-[#00A7B5] px-1.5 py-0.5 rounded w-fit mb-1 pr-1">
-                        {article.category}
-                      </span>
-                      <h3 className="text-sm font-bold text-gray-900 leading-tighter group-hover:text-[#00A7B5] transition-colors">
-                        {article.title}
-                      </h3>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  ) : null
+                )}
               </div>
             )}
 
@@ -218,30 +222,32 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                 </div>
                 <div className="bg-gray-50 rounded-b-lg">
                   <div className="divide-y divide-gray-200">
-                    {trendingNews.map((item, index) => (
-                      <Link
-                        key={`mobile-trending-${index}-${item.id}`}
-                        href={item.url}
-                        className="flex gap-3 p-3 hover:bg-gray-100 transition-colors group"
-                      >
-                        <div className="relative w-26 h-16 shrink-0 overflow-hidden rounded">
-                          <Image
-                            src={item.image}
-                            alt={item.title}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-110"
-                          />
-                        </div>
-                        <div className="flex-1 min-w-0 flex flex-col justify-center">
-                          <span className="inline-block px-1.5 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[8px] font-semibold rounded mb-1 w-fit">
-                            {item.category}
-                          </span>
-                          <h4 className="text-base font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
-                            {item.title}
-                          </h4>
-                        </div>
-                      </Link>
-                    ))}
+                    {trendingNews.map((item, index) => 
+                      item.url ? (
+                        <Link
+                          key={`mobile-trending-${index}-${item.id}`}
+                          href={item.url}
+                          className="flex gap-3 p-3 hover:bg-gray-100 transition-colors group"
+                        >
+                          <div className="relative w-24 aspect-video shrink-0 overflow-hidden rounded">
+                            <Image
+                              src={item.image}
+                              alt={item.title}
+                              fill
+                              className="object-cover transition-transform duration-300 group-hover:scale-110"
+                            />
+                          </div>
+                          <div className="flex-1 min-w-0 flex flex-col justify-center">
+                            <span className="inline-block px-1.5 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[8px] font-semibold rounded mb-1 w-fit">
+                              {item.category}
+                            </span>
+                            <h4 className="text-base font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
+                              {item.title}
+                            </h4>
+                          </div>
+                        </Link>
+                      ) : null
+                    )}
                   </div>
                 </div>
               </div>
@@ -263,10 +269,10 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
           {/* Tablet Layout (md) */}
           <div className="hidden md:block lg:hidden">
             {/* Hero Featured Article */}
-            {allFeaturedNews[0] && (
+            {allFeaturedNews[0] && allFeaturedNews[0].url && (
               <Link href={allFeaturedNews[0].url} className="group block mb-6">
                 <div className="bg-white overflow-hidden">
-                  <div className="relative aspect-21/9 overflow-hidden rounded-xl">
+                  <div className="relative aspect-video overflow-hidden rounded-xl">
                     <Image
                       src={allFeaturedNews[0].image}
                       alt={allFeaturedNews[0].title}
@@ -296,33 +302,35 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               {/* Left Column - News Cards */}
               {allFeaturedNews.slice(1, 5).length > 0 && (
                 <div className="space-y-4">
-                  {allFeaturedNews.slice(1, 5).map((article, index) => (
-                    <Link key={`tablet-left-${index}-${article.id}`} href={article.url} className="group block">
-                      <div className="bg-white overflow-hidden hover:shadow-lg transition-shadow duration-300 rounded-lg">
-                        <div className="relative aspect-video overflow-hidden rounded-t-lg">
-                          <Image
-                            src={article.image}
-                            alt={article.title}
-                            fill
-                            className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
-                        <div className="p-3">
-                          <div className="flex flex-wrap items-center gap-2 mb-2">
-                            <span className="px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
-                              {article.category}
-                            </span>
-                            <span className="text-xs text-gray-500">
-                              <span className="font-medium">Date</span> {article.date}
-                            </span>
+                  {allFeaturedNews.slice(1, 5).map((article, index) => 
+                    article.url ? (
+                      <Link key={`tablet-left-${index}-${article.id}`} href={article.url} className="group block">
+                        <div className="bg-white overflow-hidden hover:shadow-lg transition-shadow duration-300 rounded-lg">
+                          <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                            <Image
+                              src={article.image}
+                              alt={article.title}
+                              fill
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
                           </div>
-                          <h3 className="text-base font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
-                            {article.title}
-                          </h3>
+                          <div className="p-3">
+                            <div className="flex flex-wrap items-center gap-2 mb-2">
+                              <span className="px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
+                                {article.category}
+                              </span>
+                              <span className="text-xs text-gray-500">
+                                <span className="font-medium">Date</span> {article.date}
+                              </span>
+                            </div>
+                            <h3 className="text-base font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
+                              {article.title}
+                            </h3>
+                          </div>
                         </div>
-                      </div>
-                    </Link>
-                  ))}
+                      </Link>
+                    ) : null
+                  )}
                 </div>
               )}
 
@@ -336,30 +344,32 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                   </div>
                   <div className="bg-gray-50 rounded-b-lg">
                     <div className="divide-y divide-gray-200">
-                      {trendingNews.map((item, index) => (
-                        <Link
-                          key={`tablet-trending-${index}-${item.id}`}
-                          href={item.url}
-                          className="flex gap-3 p-3 hover:bg-gray-100 transition-colors group"
-                        >
-                          <div className="relative w-20 h-16 shrink-0 overflow-hidden rounded">
-                            <Image
-                              src={item.image}
-                              alt={item.title}
-                              fill
-                              className="object-cover transition-transform duration-300 group-hover:scale-110"
-                            />
-                          </div>
-                          <div className="flex-1 min-w-0 flex flex-col justify-center">
-                            <span className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded mb-1 w-fit">
-                              {item.category}
-                            </span>
-                            <h4 className="text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
-                              {item.title}
-                            </h4>
-                          </div>
-                        </Link>
-                      ))}
+                      {trendingNews.map((item, index) => 
+                        item.url ? (
+                          <Link
+                            key={`tablet-trending-${index}-${item.id}`}
+                            href={item.url}
+                            className="flex gap-3 p-3 hover:bg-gray-100 transition-colors group"
+                          >
+                            <div className="relative w-20 aspect-video shrink-0 overflow-hidden rounded">
+                              <Image
+                                src={item.image}
+                                alt={item.title}
+                                fill
+                                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                              />
+                            </div>
+                            <div className="flex-1 min-w-0 flex flex-col justify-center">
+                              <span className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded mb-1 w-fit">
+                                {item.category}
+                              </span>
+                              <h4 className="text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
+                                {item.title}
+                              </h4>
+                            </div>
+                          </Link>
+                        ) : null
+                      )}
                     </div>
                   </div>
                 </div>
@@ -386,35 +396,37 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               <div className="col-span-3">
                 {leftColumnNews.length > 0 && (
                   <div className="space-y-6">
-                    {leftColumnNews.map((article, index) => (
-                      <Link key={`desktop-left-${index}-${article.id}`} href={article.url} className="group block">
-                        <div className="bg-white overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                          <div className="relative aspect-video overflow-hidden">
-                            <Image
-                              src={article.image}
-                              alt={article.title}
-                              fill
-                              className="transition-transform duration-300 group-hover:scale-105"
-                            />
-                          </div>
-                          <div className="py-1">
-                            <div className="flex flex-col gap-2 mb-1">
-                              <div className="flex items-center justify-between w-full mb-1">
-                                <span className="px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
-                                  {article.category}
-                                </span>
-                                <span className="text-xs text-gray-500">
-                                  <span className="font-medium mr-1">Date</span> {article.date}
-                                </span>
-                              </div>
+                    {leftColumnNews.map((article, index) => 
+                      article.url ? (
+                        <Link key={`desktop-left-${index}-${article.id}`} href={article.url} className="group block">
+                          <div className="bg-white overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                            <div className="relative aspect-video overflow-hidden">
+                              <Image
+                                src={article.image}
+                                alt={article.title}
+                                fill
+                                className="transition-transform duration-300 group-hover:scale-105"
+                              />
                             </div>
-                            <h3 className="text-xl font-bold text-gray-700 group-hover:text-[#00A7B5] transition-colors line-clamp-3">
-                              {article.title}
-                            </h3>
+                            <div className="py-1">
+                              <div className="flex flex-col gap-2 mb-1">
+                                <div className="flex items-center justify-between w-full mb-1">
+                                  <span className="px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
+                                    {article.category}
+                                  </span>
+                                  <span className="text-xs text-gray-500">
+                                    <span className="font-medium mr-1">Date</span> {article.date}
+                                  </span>
+                                </div>
+                              </div>
+                              <h3 className="text-xl font-bold text-gray-700 group-hover:text-[#00A7B5] transition-colors line-clamp-3">
+                                {article.title}
+                              </h3>
+                            </div>
                           </div>
-                        </div>
-                      </Link>
-                    ))}
+                        </Link>
+                      ) : null
+                    )}
                   </div>
                 )}
               </div>
@@ -423,7 +435,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               <div className="col-span-6">
                 <div className="space-y-2">
                   {/* First Featured Article - Large Image */}
-                  {middleColumnNews[0] && (
+                  {middleColumnNews[0] && middleColumnNews[0].url && (
                     <Link href={middleColumnNews[0].url} className="group block">
                       <div className="bg-white overflow-hidden hover:shadow-xl transition-shadow duration-300">
                         <div className="relative aspect-video overflow-hidden">
@@ -452,16 +464,16 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                   )}
 
                   {/* Second Featured Article - Small Thumbnail with Text */}
-                  {middleColumnNews[1] && (
+                  {middleColumnNews[1] && middleColumnNews[1].url && (
                     <Link href={middleColumnNews[1].url} className="group block">
                       <div className="bg-white overflow-hidden hover:shadow-xl transition-shadow duration-300">
                         <div className="p-2 flex gap-4 items-start">
-                          <div className="relative w-32 h-20 shrink-0 overflow-hidden">
+                          <div className="relative w-32 aspect-video shrink-0 overflow-hidden">
                             <Image
                               src={middleColumnNews[1].image}
                               alt={middleColumnNews[1].title}
                               fill
-                              className="transition-transform duration-300 group-hover:scale-105"
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                           </div>
                           <div className="flex-1">
@@ -494,30 +506,32 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                   </div>
                   {trendingNews.length > 0 ? (
                     <div className="space-y-3">
-                      {trendingNews.map((item, index) => (
-                        <Link
-                          key={`desktop-trending-${index}-${item.id}`}
-                          href={item.url}
-                          className="flex gap-3 bg-white rounded-lg px-1 py-2 hover:shadow-lg transition-shadow duration-300 group"
-                        >
-                          <div className="relative w-26 h-[70px] shrink-0 overflow-hidden aspect-video">
-                            <Image
-                              src={item.image}
-                              alt={item.title}
-                              fill
-                              className="transition-transform duration-300 group-hover:scale-110"
-                            />
-                          </div>
-                          <div className="flex-1 min-w-0 flex flex-col justify-center">
-                            <span className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded mb-1 w-fit">
-                              {item.category}
-                            </span>
-                            <h4 className="text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
-                              {item.title}
-                            </h4>
-                          </div>
-                        </Link>
-                      ))}
+                      {trendingNews.map((item, index) => 
+                        item.url ? (
+                          <Link
+                            key={`desktop-trending-${index}-${item.id}`}
+                            href={item.url}
+                            className="flex gap-3 bg-white rounded-lg px-1 py-2 hover:shadow-lg transition-shadow duration-300 group"
+                          >
+                            <div className="relative w-24 aspect-video shrink-0 overflow-hidden">
+                              <Image
+                                src={item.image}
+                                alt={item.title}
+                                fill
+                                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                              />
+                            </div>
+                            <div className="flex-1 min-w-0 flex flex-col justify-center">
+                              <span className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded mb-1 w-fit">
+                                {item.category}
+                              </span>
+                              <h4 className="text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
+                                {item.title}
+                              </h4>
+                            </div>
+                          </Link>
+                        ) : null
+                      )}
                     </div>
                   ) : (
                     <div className="p-4 text-center text-gray-500">

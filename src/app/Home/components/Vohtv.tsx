@@ -65,7 +65,7 @@ const Vohtv = () => {
     id: item.id,
     thumbnail: item.hero_image || '/vohtv-featured.jpg',
     title: item.title,
-    category: item.sections[0]?.name || 'VOH TV',
+    category: item.subsections?.[0]?.name || 'VOH TV',
     author: item.author_name || 'VOH Team',
     date: formatDate(item.date),
     url: item.url
@@ -202,14 +202,14 @@ const Vohtv = () => {
           </div>
 
           {/* View More Button */}
-          <div className="flex justify-center mt-4">
+          {/* <div className="flex justify-center mt-4">
             <Link
               href="/Voh-Tv"
               className="px-5 py-1 sm:px-10 sm:py-2 bg-gray-800 text-white font-medium rounded-full hover:bg-gray-700 transition-colors"
             >
               View More
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

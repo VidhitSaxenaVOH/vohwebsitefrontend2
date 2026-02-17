@@ -2,22 +2,21 @@
 'use client'
 
 import React from 'react'
-import Image from 'next/image'
 
 const TrustedLeaders = () => {
-  // Logo data - replace with your actual logo paths
+  // Logo data — use external image URLs
   const logosRow1 = [
-    { id: 1, src: '/img 05.png', alt: 'Narayana Health' },
-    { id: 2, src: '/img 05.png', alt: 'Network India' },
-    { id: 3, src: '/img 05.png', alt: 'UN Global Compact' },
-    { id: 4, src: '/img 05.png', alt: 'DY PA University' },
+    { id: 1, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Narayana Health' },
+    { id: 2, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Global Compact Network India' },
+    { id: 3, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'UN Global Compact' },
+    { id: 4, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'DY Patil University' },
   ]
 
   const logosRow2 = [
-    { id: 5, src: '/img 05.png', alt: 'Global Compact Network India' },
-    { id: 6, src: '/img 05.png', alt: 'DY Patil University' },
-    { id: 7, src: '/img 05.png', alt: 'Apollo Hospitals' },
-    { id: 8, src: '/img 05.png', alt: 'SP Medifort' },
+    { id: 5, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Apollo Hospitals' },
+    { id: 6, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'DY Patil University' },
+    { id: 7, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Narayana Health' },
+    { id: 8, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Apollo Hospitals' },
   ]
 
   const allLogos = [...logosRow1, ...logosRow2]
@@ -43,11 +42,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-[25vw] sm:w-[20vw] md:w-[18vw] px-2 sm:px-3 flex items-center justify-center"
                   >
                     <div className="relative w-full h-12 sm:h-14 md:h-16">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -59,11 +58,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-[25vw] sm:w-[20vw] md:w-[18vw] px-2 sm:px-3 flex items-center justify-center"
                   >
                     <div className="relative w-full h-12 sm:h-14 md:h-16">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -75,11 +74,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-[25vw] sm:w-[20vw] md:w-[18vw] px-2 sm:px-3 flex items-center justify-center"
                   >
                     <div className="relative w-full h-12 sm:h-14 md:h-16">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -97,11 +96,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-[25vw] sm:w-[20vw] md:w-[18vw] px-2 sm:px-3 flex items-center justify-center"
                   >
                     <div className="relative w-full h-12 sm:h-14 md:h-16">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -113,11 +112,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-[25vw] sm:w-[20vw] md:w-[18vw] px-2 sm:px-3 flex items-center justify-center"
                   >
                     <div className="relative w-full h-12 sm:h-14 md:h-16">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -129,11 +128,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-[25vw] sm:w-[20vw] md:w-[18vw] px-2 sm:px-3 flex items-center justify-center"
                   >
                     <div className="relative w-full h-12 sm:h-14 md:h-16">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -153,11 +152,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-48 px-6 flex items-center justify-center"
                   >
                     <div className="relative w-full h-20 transition-all duration-300">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -169,11 +168,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-48 px-6 flex items-center justify-center"
                   >
                     <div className="relative w-full h-20 transition-all duration-300">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -190,11 +189,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-48 px-6 flex items-center justify-center"
                   >
                     <div className="relative w-full h-20 transition-all duration-300">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>
@@ -206,11 +205,11 @@ const TrustedLeaders = () => {
                     className="shrink-0 w-48 px-6 flex items-center justify-center"
                   >
                     <div className="relative w-full h-20 transition-all duration-300">
-                      <Image
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
                         src={logo.src}
                         alt={logo.alt}
-                        fill
-                        className="object-contain"
+                        className="absolute inset-0 w-full h-full object-contain"
                       />
                     </div>
                   </div>

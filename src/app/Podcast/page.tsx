@@ -66,21 +66,21 @@ export default async function PodcastPage() {
   // Step 3: Fetch articles for each subsection separately (in parallel)
   const [bigIdeaData, boldVoicesData, voiceOfChangeData] = await Promise.all([
     bigIdeaSubsection
-      ? newsApi.getNewsBySubsection(bigIdeaSubsection.id, { 
-          limit: 6, 
-          status: 'published' 
+      ? newsApi.getNewsBySubsection(bigIdeaSubsection.id, {
+          limit: 3,
+          status: 'published'
         })
       : Promise.resolve({ news: [] }),
     boldVoicesSubsection
-      ? newsApi.getNewsBySubsection(boldVoicesSubsection.id, { 
-          limit: 6, 
-          status: 'published' 
+      ? newsApi.getNewsBySubsection(boldVoicesSubsection.id, {
+          limit: 3,
+          status: 'published'
         })
       : Promise.resolve({ news: [] }),
     voiceOfChangeSubsection
-      ? newsApi.getNewsBySubsection(voiceOfChangeSubsection.id, { 
-          limit: 6, 
-          status: 'published' 
+      ? newsApi.getNewsBySubsection(voiceOfChangeSubsection.id, {
+          limit: 3,
+          status: 'published'
         })
       : Promise.resolve({ news: [] })
   ]);

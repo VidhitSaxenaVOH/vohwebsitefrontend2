@@ -18,8 +18,8 @@ import { notFound } from 'next/navigation';
 // Import components
 import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 import Tv from '@/app/home/components/Vohtv';
-import DailyBroadcastPreview from './daily-broadcast/page';
-import ExpertSpeaksPreview from './expert-speaks/page';
+import DailyBroadcastPreview from './expert-speaks/page';
+import ExpertSpeaksPreview from './daily-broadcast/page';
 
 export default async function VOHTVPage() {
   console.log('📊 Loading VOH-TV page...');

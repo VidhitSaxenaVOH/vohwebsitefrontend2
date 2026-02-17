@@ -119,14 +119,16 @@ const getCategory = (item: News): string => {
         const trendingTransformed = trendingItems.slice(0, 5).map(transformToTrendingItem)
         setTrendingNews(trendingTransformed)
 
-        // Left column: first 2 non-trending items
-        const leftItems = latestNews.slice(0, 2)
-const middleItems = latestNews.slice(2, 4)
-const allFeatured = latestNews.slice(0, 6)
+        // Rearranged layout:
+        // Left column: 2nd latest (top), 3rd latest (bottom)
+        // Middle column: 1st latest (top), 4th latest (bottom)
+        const leftItems = [latestNews[1], latestNews[2]].filter(Boolean)
+        const middleItems = [latestNews[0], latestNews[3]].filter(Boolean)
+        const allFeatured = latestNews.slice(0, 6)
 
-setLeftColumnNews(leftItems.map(transformToNewsArticle))
-setMiddleColumnNews(middleItems.map(transformToNewsArticle))
-setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
+        setLeftColumnNews(leftItems.map(transformToNewsArticle))
+        setMiddleColumnNews(middleItems.map(transformToNewsArticle))
+        setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
 
 
 
@@ -215,7 +217,7 @@ setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
             {allFeaturedNews[0] && (
               <Link href={allFeaturedNews[0].url} className="group block mb-4">
                 <div className="bg-white overflow-hidden">
-                  <div className="relative aspect-16/10 overflow-hidden rounded-lg">
+                  <div className="relative aspect-video overflow-hidden rounded-lg">
                     <Image
                       src={allFeaturedNews[0].image}
                       alt={allFeaturedNews[0].title}
@@ -278,7 +280,7 @@ setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
               <div className="space-y-4 mb-6">
                 {allFeaturedNews.slice(3).map((article) => (
                   <Link key={`mobile-list-${article.id}`} href={article.url} className="group flex items-start gap-3">
-                    <div className="relative w-28 h-20 overflow-hidden rounded-md shrink-0">
+                    <div className="relative w-28 aspect-video overflow-hidden rounded-md shrink-0">
                       <Image
                         src={article.image}
                         alt={article.title}
@@ -315,7 +317,7 @@ setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
                         href={item.url}
                         className="flex gap-3 p-3 hover:bg-gray-100 transition-colors group"
                       >
-                        <div className="relative w-26 h-16 shrink-0 overflow-hidden rounded">
+                        <div className="relative w-26 aspect-video shrink-0 overflow-hidden rounded">
                           <Image
                             src={item.image}
                             alt={item.title}
@@ -357,7 +359,7 @@ setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
             {allFeaturedNews[0] && (
               <Link href={allFeaturedNews[0].url} className="group block mb-6">
                 <div className="bg-white overflow-hidden">
-                  <div className="relative aspect-21/9 overflow-hidden rounded-xl">
+                  <div className="relative aspect-video overflow-hidden rounded-xl">
                     <Image
                       src={allFeaturedNews[0].image}
                       alt={allFeaturedNews[0].title}
@@ -433,7 +435,7 @@ setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
                           href={item.url}
                           className="flex gap-3 p-3 hover:bg-gray-100 transition-colors group"
                         >
-                          <div className="relative w-20 h-16 shrink-0 overflow-hidden rounded">
+                          <div className="relative w-20 aspect-video shrink-0 overflow-hidden rounded">
                             <Image
                               src={item.image}
                               alt={item.title}
@@ -545,7 +547,7 @@ setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
                     <Link href={middleColumnNews[1].url} className="group block">
                       <div className="bg-white overflow-hidden hover:shadow-xl transition-shadow duration-300">
                         <div className="p-2 flex gap-4 items-start">
-                          <div className="relative w-32 h-20 shrink-0 overflow-hidden">
+                          <div className="relative w-32 aspect-video shrink-0 overflow-hidden">
                             <Image
                               src={middleColumnNews[1].image}
                               alt={middleColumnNews[1].title}
@@ -589,7 +591,7 @@ setAllFeaturedNews(allFeatured.map(transformToNewsArticle))
                           href={item.url}
                           className="flex gap-3 bg-white rounded-lg px-1 py-2 hover:shadow-lg transition-shadow duration-300 group"
                         >
-                          <div className="relative w-26 h-[70px] shrink-0 overflow-hidden">
+                          <div className="relative w-26 aspect-video shrink-0 overflow-hidden">
                             <Image
                               src={item.image}
                               alt={item.title}

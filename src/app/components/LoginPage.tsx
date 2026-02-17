@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { authApi } from '@/services/api/auth.api';
+import { signInWithGoogle } from '@/lib/firebase';
 
 const LoginPage = () => {
     const router = useRouter();
@@ -77,14 +78,41 @@ const LoginPage = () => {
         }
     };
 
-    const handleGoogleLogin = () => {
-        // Implement Google OAuth login
-        console.log('Google login clicked');
-        alert('Google login coming soon!');
+    const handleGoogleLogin = async () => {
+        setError(null);
+        setIsLoading(true);
+
+        try {
+            const { idToken, user } = await signInWithGoogle();
+
+            const response = await authApi.googleAuth({
+                id_token: idToken,
+                name: user.name,
+                email: user.email,
+                photo: user.photo,
+            });
+
+            console.log('✅ Google login successful:', response);
+
+            if (response.user.role_name === 'admin') {
+                router.push('/admin/dashboard');
+            } else {
+                router.push('/');
+            }
+        } catch (err: unknown) {
+            console.error('❌ Google login error:', err);
+            const firebaseErr = err as { code?: string; message?: string };
+            if (firebaseErr.code === 'auth/popup-closed-by-user') {
+                setError('Sign-in popup was closed. Please try again.');
+            } else {
+                setError(firebaseErr.message || 'Google sign-in failed. Please try again.');
+            }
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const handleFacebookLogin = () => {
-        // Implement Facebook OAuth login
         console.log('Facebook login clicked');
         alert('Facebook login coming soon!');
     };
