@@ -23,22 +23,13 @@ interface VOHExclusiveArticlePageProps {
 export default async function VOHExclusiveArticlePage({ params }: VOHExclusiveArticlePageProps) {
   const { subsection, slug } = await params;
 
-  console.log('📊 Loading VOH Exclusive article:', { subsection, slug });
 
   // Fetch article by slug
   const article = await newsApi.getNewsBySlug(slug);
 
-  console.log('✅ Article loaded:', {
-    id: article.id,
-    title: article.title,
-    type: article.news_type,
-    sections: article.sections.map(s => s.slug),
-    subsections: article.subsections?.map(ss => ss.slug)
-  });
 
   // Verify article is published
   if (article.status !== 'published') {
-    console.log('❌ Article not published');
     notFound();
   }
 
@@ -48,7 +39,6 @@ export default async function VOHExclusiveArticlePage({ params }: VOHExclusiveAr
   );
 
   if (!isVOHExclusive) {
-    console.log('❌ Article does not belong to VOH Exclusives section');
     notFound();
   }
 
@@ -59,12 +49,9 @@ export default async function VOHExclusiveArticlePage({ params }: VOHExclusiveAr
   );
 
   if (!belongsToSubsection) {
-    console.log('❌ Article does not belong to subsection:', subsection);
-    console.log('   Article subsections:', article.subsections?.map(ss => ss.slug));
     notFound();
   }
 
-  console.log('✅ Rendering VOH Exclusive article');
 
   // All VOH Exclusives use TextContentLayout (text-based)
   return <TextContentLayout content={article} />;

@@ -10,22 +10,21 @@ import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import IdeaLeaderClient from './IdeaLeaderClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function IdeaLeaderPage() {
-  console.log('📊 Loading Idea Leader page...');
 
   // Step 1: Get VOH Exclusives section and find Idea Leader subsection
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  const vohExclusivesSection = sectionsResponse.sections.find(
+  const vohExclusivesSection = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === 'voh-exclusives'
   );
 
   if (!vohExclusivesSection) {
-    console.error('❌ VOH Exclusives section not found');
     notFound();
   }
 
   if (!vohExclusivesSection.subsections || vohExclusivesSection.subsections.length === 0) {
-    console.error('❌ VOH Exclusives has no subsections!');
     notFound();
   }
 
@@ -35,12 +34,9 @@ export default async function IdeaLeaderPage() {
   );
 
   if (!ideaLeaderSubsection) {
-    console.error('❌ Idea Leader subsection not found');
-    console.error('   Available subsections:', vohExclusivesSection.subsections?.map(ss => ss.slug));
     notFound();
   }
 
-  console.log('✅ Idea Leader subsection found:', ideaLeaderSubsection.name, '(id:', ideaLeaderSubsection.id + ')');
 
   // Step 2: Fetch all Idea Leader articles
   const articlesResponse = await newsApi.getNewsBySubsection(ideaLeaderSubsection.id, {
@@ -48,13 +44,11 @@ export default async function IdeaLeaderPage() {
     status: 'published'
   });
 
-  const allArticles = articlesResponse.news;
-  console.log('✅ Fetched', allArticles.length, 'Idea Leader articles');
+  const allArticles = articlesResponse.news ?? [];
 
   // Step 3: Transform data
   const transformedArticles = transformNewsArray(allArticles, 'Idea Leader');
 
-  console.log('📊 Total articles:', transformedArticles.length);
 
   // Pass all articles to client component
   return <IdeaLeaderClient articles={transformedArticles} />;

@@ -1,4 +1,4 @@
-import WhyChooseUs from '@/app/home/components/WhyChooseUs'
+import WhyChooseUs from '@/app/Home/components/WhyChooseUs'
 import React from 'react'
 import BrnadInFocus from './components/BrandInFocus'
 

@@ -2,13 +2,19 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from "next/image";
+import SafeDate from '@/app/components/SafeDate'
+
+interface BlockMetadata {
+  url?: string;
+  title?: string;
+  button_text?: string;
+}
 
 interface ContentBlock {
   id: number;
   block_type: string;
   content: string | null;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  metadata: any;
+  metadata: BlockMetadata | null;
   display_order: number;
 }
 
@@ -18,11 +24,7 @@ interface ContentRendererProps {
 
 export default function ContentRenderer({ blocks }: ContentRendererProps) {
   if (!blocks || blocks.length === 0) {
-    return (
-      <p className="text-gray-500 text-center py-8">
-        No content available.
-      </p>
-    );
+    return null;
   }
 
   return (
@@ -59,9 +61,17 @@ export default function ContentRenderer({ blocks }: ContentRendererProps) {
 
 
           case 'image':
-            const imageData = typeof block.content === 'string' 
-              ? JSON.parse(block.content) 
-              : block.content;
+            let imageData;
+
+try {
+  imageData =
+    typeof block.content === "string"
+      ? JSON.parse(block.content)
+      : block.content;
+} catch {
+  return null;
+}
+
             
             return (
               <figure key={block.id} className="my-10">
@@ -165,34 +175,44 @@ export default function ContentRenderer({ blocks }: ContentRendererProps) {
   );
 }
 
+interface AlsoReadArticle {
+  title: string;
+  date: string;
+  hero_image?: string | null;
+  subsections?: Array<{ name: string }>;
+  sections?: Array<{ name: string }>;
+}
+
 // AlsoReadBlock Component
-function AlsoReadBlock({ url, title }: { url: string; title: string }) {
-  const [articleData, setArticleData] = useState<any>(null);
+function AlsoReadBlock({ url, title }: { url?: string; title?: string }) {
+  const [articleData, setArticleData] = useState<AlsoReadArticle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
     // Fetch article data from URL
     async function fetchArticle() {
+      if (!url) return;
       try {
         // Extract slug from URL
         const urlParts = url.split('/');
         const slug = urlParts[urlParts.length - 1];
         
-        console.log('🔍 Fetching Also Read article:', slug);
         
-        const response = await fetch(`http://localhost:5000/api/news/slug/${slug}`);
+        const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
+const response = await fetch(
+  `${API_URL}/api/news/slug/${slug}`
+);
+
         
         if (response.ok) {
-          const data = await response.json();
-          console.log('✅ Also Read article fetched:', data.title);
+          const data = await response.json(); 
           setArticleData(data);
         } else {
-          console.error('❌ Failed to fetch article:', response.status);
           setError(true);
         }
       } catch (error) {
-        console.error('❌ Error fetching also read article:', error);
         setError(true);
       } finally {
         setLoading(false);
@@ -207,17 +227,11 @@ function AlsoReadBlock({ url, title }: { url: string; title: string }) {
     }
   }, [url]);
 
-  // Format date
-  const formatDate = (dateString: string): string => {
-    const date = new Date(dateString);
-    const day = date.getDate().toString().padStart(2, '0');
-    const month = date.toLocaleString('en-US', { month: 'short' });
-    const year = date.getFullYear();
-    return `${day} ${month}, ${year}`;
-  };
+ 
+
 
   // Get category
-  const getCategory = (article: any): string => {
+  const getCategory = (article: AlsoReadArticle): string => {
     if (article.subsections && article.subsections.length > 0) {
       return article.subsections[0].name;
     }
@@ -285,13 +299,15 @@ function AlsoReadBlock({ url, title }: { url: string; title: string }) {
       <div className="flex-1 min-w-0">
         {/* Category + Date */}
         <div className="flex items-center gap-3 mb-1 text-xs">
-          <span className="px-2 py-0.5 bg-[#E6F7F9] text-[#00A7B5] font-semibold rounded">
-            {getCategory(articleData)}
-          </span>
-          <span className="text-gray-500">
-            {formatDate(articleData.date)}
-          </span>
-        </div>
+  <span className="px-2 py-0.5 bg-[#E6F7F9] text-[#00A7B5] font-semibold rounded">
+    {getCategory(articleData)}
+  </span>
+
+  <span className="text-gray-500">
+    <SafeDate dateString={articleData.date} />
+  </span>
+</div>
+
 
         {/* Title */}
         <h3 className="font-bold text-gray-900 leading-snug line-clamp-2 

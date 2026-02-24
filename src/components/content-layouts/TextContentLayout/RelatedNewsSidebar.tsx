@@ -51,7 +51,6 @@ export default function RelatedNewsSidebar({
           }
         }
       } catch (error) {
-        console.error('Error fetching related news:', error);
       } finally {
         setLoading(false);
       }
@@ -73,16 +72,14 @@ export default function RelatedNewsSidebar({
       {/* Content */}
       <div className="bg-white shadow-lg rounded-b">
         {loading ? (
-          <div className="p-6 space-y-4">
+          <div className="divide-y divide-gray-100">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="animate-pulse">
-                <div className="flex gap-3">
-                  <div className="w-24 aspect-video bg-gray-200 rounded shrink-0" />
-                  <div className="flex-1 space-y-2">
-                    <div className="h-3 bg-gray-200 rounded w-16" />
-                    <div className="h-4 bg-gray-200 rounded" />
-                    <div className="h-4 bg-gray-200 rounded w-3/4" />
-                  </div>
+              <div key={i} className="flex gap-3 p-3 animate-pulse">
+                <div className="w-[100px] h-[56px] bg-gray-200 rounded shrink-0" />
+                <div className="flex-1 space-y-2 pt-1">
+                  <div className="h-3 bg-gray-200 rounded w-16" />
+                  <div className="h-3 bg-gray-200 rounded" />
+                  <div className="h-3 bg-gray-200 rounded w-3/4" />
                 </div>
               </div>
             ))}
@@ -90,42 +87,41 @@ export default function RelatedNewsSidebar({
         ) : relatedNews.length > 0 ? (
           <div className="divide-y divide-gray-100">
             {relatedNews.slice(0, 5).map((item) => {
-  const category =
-    item.subsections && item.subsections.length > 0
-      ? item.subsections[0].name
-      : item.sections[0]?.name || 'News';
+              const category =
+                item.subsections && item.subsections.length > 0
+                  ? item.subsections[0].name
+                  : item.sections[0]?.name || 'News';
 
-  return (
-    <Link
-      key={item.id}
-      href={item.url || `/news/${item.slug}`}
-      className="flex gap-3 p-4 hover:bg-gray-50 transition-colors group"
-      style={{ fontFamily: "var(--font-poppins)" }}
-    >
-      {/* Thumbnail */}
-      <div className="relative w-28 aspect-video shrink-0 overflow-hidden rounded">
-        <Image
-          src={item.hero_image || '/placeholder-news.png'}
-          alt={item.title}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-300"
-        />
-      </div>
+              return (
+                <Link
+                  key={item.id}
+                  href={item.url || `/news/${item.slug}`}
+                  className="flex gap-3 p-3 hover:bg-gray-50 transition-colors group"
+                  style={{ fontFamily: "var(--font-poppins)" }}
+                >
+                  {/* Thumbnail — explicit 16:9 (100×56) */}
+                  <div className="relative w-[100px] h-[56px] shrink-0 rounded overflow-hidden">
+                    <Image
+                      src={item.hero_image || '/placeholder-news.png'}
+                      alt={item.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      unoptimized={!!item.hero_image && item.hero_image.startsWith('http')}
+                    />
+                  </div>
 
-      {/* Content */}
-      <div className="flex-1 min-w-0 flex flex-col justify-center">
-        <span className="inline-block w-fit px-2 py-0.5 bg-[#00A7B5] text-white text-[10px] font-bold rounded mb-2">
-          {category}
-        </span>
-
-        <h4 className="text-sm font-bold text-gray-900 leading-tight line-clamp-3 group-hover:text-[#00A7B5] transition-colors">
-          {item.title}
-        </h4>
-      </div>
-    </Link>
-  );
-})}
-
+                  {/* Content */}
+                  <div className="flex-1 min-w-0 flex flex-col justify-center gap-1">
+                    <span className="inline-block w-fit px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded">
+                      {category}
+                    </span>
+                    <h4 className="text-xs font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
+                      {item.title}
+                    </h4>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         ) : (
           <div className="p-8 text-center">

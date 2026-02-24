@@ -98,7 +98,7 @@ export default function ContactUsForm() {
 
   return (
     <>
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 relative overflow-hidden">
+      <div className="w-full max-w-md md:max-w-2xl bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 relative overflow-hidden">
         {/* Decorative Elements */}
         <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#00A7B5] via-[#1BC0A8] to-[#00A7B5]" />
         
@@ -122,47 +122,52 @@ export default function ContactUsForm() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          <InputField
-            icon={<User size={18} />}
-            label="Full Name"
-            name="fullName"
-            value={formData.fullName}
-            onChange={handleChange}
-            placeholder="John Doe"
-          />
+          {/* Row 1: Full Name + Email */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <InputField
+              icon={<User size={18} />}
+              label="Full Name"
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleChange}
+              placeholder="John Doe"
+            />
+            <InputField
+              icon={<Mail size={18} />}
+              label="Email Address"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="john@example.com"
+            />
+          </div>
 
-          <InputField
-            icon={<Mail size={18} />}
-            label="Email Address"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            placeholder="john@example.com"
-          />
+          {/* Row 2: Mobile + Company */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <InputField
+              icon={<Phone size={18} />}
+              label="Mobile Number"
+              name="mobile"
+              type="tel"
+              value={formData.mobile}
+              onChange={handleChange}
+              pattern="[0-9]{10}"
+              maxLength={10}
+              inputMode="numeric"
+              placeholder="9876543210"
+            />
+            <InputField
+              icon={<Building2 size={18} />}
+              label="Company Name"
+              name="company"
+              value={formData.company}
+              onChange={handleChange}
+              placeholder="Your Company"
+            />
+          </div>
 
-          <InputField
-            icon={<Phone size={18} />}
-            label="Mobile Number"
-            name="mobile"
-            type="tel"
-            value={formData.mobile}
-            onChange={handleChange}
-            pattern="[0-9]{10}"
-            maxLength={10}
-            inputMode="numeric"
-            placeholder="9876543210"
-          />
-
-          <InputField
-            icon={<Building2 size={18} />}
-            label="Company Name"
-            name="company"
-            value={formData.company}
-            onChange={handleChange}
-            placeholder="Your Company"
-          />
-
+          {/* Row 3: Designation full width */}
           <InputField
             icon={<Briefcase size={18} />}
             label="Designation"

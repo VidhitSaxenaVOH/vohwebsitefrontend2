@@ -37,16 +37,13 @@ export const useSubsections = (sectionId: number | null): UseSubsectionsReturn =
       setLoading(true);
       setError(null);
 
-      console.log('🔄 Fetching subsections for section:', sectionId);
       const response = await subsectionsApi.getSubsectionsBySection(sectionId);
       
-      console.log('📦 Received subsections:', response.subsections.length);
       
-      setSubsections(response.subsections);
+      setSubsections(response.subsections ?? []);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch subsections';
       setError(errorMessage);
-      console.error('❌ Error fetching subsections:', err);
     } finally {
       setLoading(false);
     }
@@ -85,16 +82,13 @@ export const useSubsection = (subsectionId: number | null) => {
         setLoading(true);
         setError(null);
 
-        console.log('🔄 Fetching subsection:', subsectionId);
         const response = await subsectionsApi.getSubsectionById(subsectionId);
         
-        console.log('📦 Received subsection:', response.name);
         
         setSubsection(response);
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to fetch subsection';
         setError(errorMessage);
-        console.error('❌ Error fetching subsection:', err);
       } finally {
         setLoading(false);
       }

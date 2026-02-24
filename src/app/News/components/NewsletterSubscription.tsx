@@ -53,7 +53,6 @@ const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
             }, 5000);
 
         } catch (error: any) {
-            console.error('Newsletter subscription error:', error);
             
             // Show error message
             setMessage({ 

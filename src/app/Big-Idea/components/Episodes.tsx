@@ -92,7 +92,7 @@ const Episodes = () => {
                             {/* Content */}
                             <div className="flex flex-col justify-center gap-2 py-2">
                                 {/* Category Tag */}
-                                <span className="inline-block w-fit px-3 py-1 text-xs font-semibold text-[#03A8BF] border border-[#03A8BF]/50">
+                                <span className="inline-block w-fit px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
                                     {item.category}
                                 </span>
 

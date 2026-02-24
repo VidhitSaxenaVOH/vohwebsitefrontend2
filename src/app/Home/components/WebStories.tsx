@@ -1,12 +1,10 @@
 /**
- * Web Stories Section - Server Component FIXED
- * Fetches web stories from API WITH content_blocks
- * No subsections - direct links to external CTAs
+ * Web Stories Section - Server Component
+ * Fetches web stories directly from /api/news/web-stories
  */
 
 import React from 'react';
 import { newsApi } from '@/services/api/news.api';
-import { sectionsApi } from '@/services/api/sections.api';
 import WebStoriesCarousel from '@/components/webstories/WebStoriesCarousel';
 
 interface WebStory {
@@ -18,74 +16,43 @@ interface WebStory {
 }
 
 export default async function WebStories() {
-  console.log('📊 Loading Web Stories section...');
 
-  // Step 1: Get Web Stories section
-  const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: false });
-  const webStoriesSection = sectionsResponse.sections.find(
-    (s) => s.slug.toLowerCase() === 'web-stories'
-  );
+  // Fetch web stories directly from the dedicated endpoint
+  const webStoriesData = await newsApi.getWebStories({ status: 'published', limit: 10 });
+  const allStories = webStoriesData.web_stories;
 
-  if (!webStoriesSection) {
-    console.error('❌ Web Stories section not found');
-    return null; // Don't show section if not found
-  }
 
-  console.log('✅ Web Stories section found:', webStoriesSection.name, '(id:', webStoriesSection.id + ')');
-
-  // Step 2: Fetch web stories WITH CONTENT BLOCKS
-  const webStoriesData = await newsApi.getNewsBySection(webStoriesSection.id, {
-    limit: 10, // Get up to 10 stories for carousel
-    status: 'published',
-    include_content_blocks: true // ← THIS IS THE FIX!
-  } as any); // Type cast if TypeScript complains
-
-  const allStories = webStoriesData.news;
-  console.log('✅ Fetched', allStories.length, 'web stories');
-
-  // Step 3: Transform data to extract CTA info
+  // Transform data to extract CTA info from content_blocks
   const transformedStories: WebStory[] = allStories
     .map((story) => {
-      console.log('\n🔍 Processing Story:', story.id, story.title);
-      console.log('Content Blocks:', story.content_blocks?.length || 0);
+      // Validate required data
+      if (!story.title || !story.hero_image) {
+        return null;
+      }
 
       // Find CTA block
       const ctaBlock = story.content_blocks?.find(
         (block) => block.block_type === 'cta'
       );
 
-      console.log('CTA Block Found:', !!ctaBlock);
-
       // Extract CTA URL and button text from metadata
-      // Cast metadata to any to access dynamic properties
-      const metadata = ctaBlock?.metadata as any;
-      console.log(metadata);
+      const metadata = ctaBlock?.metadata as { url?: string; button_text?: string } | undefined;
       const ctaUrl = metadata?.url || '#';
       const ctaText = metadata?.button_text || 'Read More';
-
-      console.log('✅ Extracted URL:', ctaUrl);
-      console.log('✅ Extracted Text:', ctaText);
-
-      // Validate that we have required data
-      if (!story.title || !story.hero_image) {
-        console.warn('⚠️ Skipping story with missing data:', story.id);
-        return null;
-      }
 
       return {
         id: story.id,
         title: story.title,
-        image: story.hero_image,
+        image: story.hero_image as string,
         ctaUrl,
-        ctaText
+        ctaText,
       };
     })
-    .filter((story): story is WebStory => story !== null); // Remove null entries
+    .filter((story): story is WebStory => story !== null);
 
-  console.log('📊 Transformed stories:', transformedStories.length);
 
   if (transformedStories.length === 0) {
-    return null; // Don't show section if no stories
+    return null;
   }
 
   return (

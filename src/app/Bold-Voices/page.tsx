@@ -1,5 +1,5 @@
 import React from 'react'
-import PartnershipOpportunities from '../home/components/PartnershipOpportunities'
+import PartnershipOpportunities from '../Home/components/PartnershipOpportunities'
 import Heading from '../podcast/components/Heading'
 // import RelatedPodcasts from '../podcast/[slug]/components/RelatedPodcasts'
 import Episodes from './components/Episodes'

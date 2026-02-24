@@ -40,8 +40,6 @@ export class SubsectionsApiService {
         ? `${getApiUrl(`${this.sectionsEndpoint}/${sectionId}/subsections`)}?${queryParams}` 
         : getApiUrl(`${this.sectionsEndpoint}/${sectionId}/subsections`);
 
-      console.log('🔍 Fetching subsections for section:', sectionId);
-      console.log('📍 URL:', url);
 
       const response = await fetch(url, {
         method: 'GET',
@@ -57,11 +55,9 @@ export class SubsectionsApiService {
 
       const data = await response.json();
       
-      console.log('✅ Subsections fetched:', data.count || data.subsections?.length || 0);
       
       return data;
     } catch (error) {
-      console.error('❌ Error fetching subsections:', error);
       throw error;
     }
   }
@@ -74,8 +70,6 @@ export class SubsectionsApiService {
     try {
       const url = getApiUrl(`${this.subsectionsEndpoint}/${subsectionId}`);
       
-      console.log('🔍 Fetching subsection:', subsectionId);
-      console.log('📍 URL:', url);
 
       const response = await fetch(url, {
         method: 'GET',
@@ -91,11 +85,9 @@ export class SubsectionsApiService {
 
       const data = await response.json();
       
-      console.log('✅ Subsection fetched:', data.name);
       
       return data;
     } catch (error) {
-      console.error('❌ Error fetching subsection:', error);
       throw error;
     }
   }
@@ -116,8 +108,6 @@ export class SubsectionsApiService {
         ? `${getApiUrl(this.subsectionsEndpoint)}?${queryParams}` 
         : getApiUrl(this.subsectionsEndpoint);
 
-      console.log('🔍 Fetching all subsections');
-      console.log('📍 URL:', url);
 
       const response = await fetch(url, {
         method: 'GET',
@@ -133,11 +123,9 @@ export class SubsectionsApiService {
 
       const data = await response.json();
       
-      console.log('✅ All subsections fetched:', data.count || data.subsections?.length || 0);
       
       return data;
     } catch (error) {
-      console.error('❌ Error fetching all subsections:', error);
       throw error;
     }
   }

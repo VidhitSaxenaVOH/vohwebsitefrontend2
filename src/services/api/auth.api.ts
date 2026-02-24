@@ -53,7 +53,6 @@ export class AuthApiService {
   async signup(data: SignupData): Promise<AuthResponse> {
     const url = getApiUrl(`${this.endpoint}/signup`);
 
-    console.log('🔐 Signing up user:', data.email);
 
     try {
       const response = await fetch(url, {
@@ -73,11 +72,9 @@ export class AuthApiService {
       const responseData = await response.json();
 
       if (!response.ok) {
-        console.error('❌ Signup failed:', responseData.error);
         throw new Error(responseData.error || 'Failed to create account');
       }
 
-      console.log('✅ Signup successful:', responseData.user.email);
 
       // Store token in localStorage
       if (responseData.token) {
@@ -88,7 +85,6 @@ export class AuthApiService {
       return responseData;
 
     } catch (error) {
-      console.error('❌ Signup error:', error);
       throw error;
     }
   }
@@ -99,7 +95,6 @@ export class AuthApiService {
   async login(data: LoginData): Promise<AuthResponse> {
     const url = getApiUrl(`${this.endpoint}/login`);
 
-    console.log('🔐 Logging in user:', data.email);
 
     try {
       const response = await fetch(url, {
@@ -116,11 +111,9 @@ export class AuthApiService {
       const responseData = await response.json();
 
       if (!response.ok) {
-        console.error('❌ Login failed:', responseData.error);
         throw new Error(responseData.error || 'Failed to login');
       }
 
-      console.log('✅ Login successful:', responseData.user.email);
 
       // Store token in localStorage
       if (responseData.token) {
@@ -131,7 +124,6 @@ export class AuthApiService {
       return responseData;
 
     } catch (error) {
-      console.error('❌ Login error:', error);
       throw error;
     }
   }
@@ -142,7 +134,6 @@ export class AuthApiService {
   async googleAuth(data: GoogleAuthData): Promise<AuthResponse> {
     const url = getApiUrl(`${this.endpoint}/google`);
 
-    console.log('🔐 Google auth for:', data.email);
 
     try {
       const response = await fetch(url, {
@@ -161,11 +152,9 @@ export class AuthApiService {
       const responseData = await response.json();
 
       if (!response.ok) {
-        console.error('❌ Google auth failed:', responseData.error);
         throw new Error(responseData.error || 'Google sign-in failed');
       }
 
-      console.log('✅ Google auth successful:', responseData.user.email);
 
       // Store token in localStorage
       if (responseData.token) {
@@ -176,7 +165,6 @@ export class AuthApiService {
       return responseData;
 
     } catch (error) {
-      console.error('❌ Google auth error:', error);
       throw error;
     }
   }
@@ -185,7 +173,6 @@ export class AuthApiService {
    * Logout user
    */
   logout(): void {
-    console.log('🔐 Logging out user');
     localStorage.removeItem('auth_token');
     localStorage.removeItem('user');
   }

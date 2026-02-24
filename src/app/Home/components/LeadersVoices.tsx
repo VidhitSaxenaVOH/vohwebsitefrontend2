@@ -49,7 +49,6 @@ const LeadersVoices: React.FC<LeadersVoicesProps> = ({
 
         setLeadersData(mappedLeaders)
       } catch (error) {
-        console.error("Failed to fetch leaders:", error)
       } finally {
         setLoading(false)
       }

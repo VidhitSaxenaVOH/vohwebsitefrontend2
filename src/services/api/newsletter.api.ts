@@ -30,7 +30,6 @@ export class NewsletterApiService {
   async subscribe(email: string): Promise<NewsletterSubscribeResponse> {
     const url = getApiUrl(`${this.endpoint}/subscribe`);
 
-    console.log('📧 Subscribing to newsletter:', email);
 
     try {
       const response = await fetch(url, {
@@ -44,15 +43,12 @@ export class NewsletterApiService {
       const data = await response.json();
 
       if (!response.ok) {
-        console.error('❌ Subscription failed:', data.message);
         throw new Error(data.message || 'Failed to subscribe');
       }
 
-      console.log('✅ Subscribed successfully:', data.message);
       return data;
 
     } catch (error) {
-      console.error('❌ Newsletter subscription error:', error);
       throw error;
     }
   }
@@ -63,7 +59,6 @@ export class NewsletterApiService {
   async unsubscribe(email: string): Promise<{ message: string }> {
     const url = getApiUrl(`${this.endpoint}/unsubscribe`);
 
-    console.log('📧 Unsubscribing from newsletter:', email);
 
     try {
       const response = await fetch(url, {
@@ -77,15 +72,12 @@ export class NewsletterApiService {
       const data = await response.json();
 
       if (!response.ok) {
-        console.error('❌ Unsubscribe failed:', data.message);
         throw new Error(data.message || 'Failed to unsubscribe');
       }
 
-      console.log('✅ Unsubscribed successfully');
       return data;
 
     } catch (error) {
-      console.error('❌ Newsletter unsubscribe error:', error);
       throw error;
     }
   }
@@ -119,7 +111,6 @@ export class NewsletterApiService {
       return await response.json();
 
     } catch (error) {
-      console.error('❌ Newsletter stats error:', error);
       throw error;
     }
   }

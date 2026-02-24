@@ -26,7 +26,7 @@ export default function RelatedNews({ items }: { items: NewsItem[] }) {
           {items.map((item) => (
             <div
               key={item.id}
-              onClick={() => router.push(`/news/${item.category}/${item.slug}`)}
+              onClick={() => item.url && router.push(item.url)}
               className="flex gap-3 p-3 cursor-pointer hover:bg-gray-100 transition-colors group"
             >
               {/* Image */}

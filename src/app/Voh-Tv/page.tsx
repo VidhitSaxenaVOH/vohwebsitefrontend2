@@ -9,39 +9,33 @@
  * Both use video content (VideoContentLayout)
  */
 
-import React from 'react';
 import { newsApi } from '@/services/api/news.api';
 import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
+import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities';
+import Tv from '@/app/Home/components/Vohtv';
+import DailyBroadcastPreview from './components/DailyBroadcastPreview';
+import ExpertSpeaksPreview from './components/ExpertSpeaksPreview';
 
-// Import components
-import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
-import Tv from '@/app/home/components/Vohtv';
-import DailyBroadcastPreview from './expert-speaks/page';
-import ExpertSpeaksPreview from './daily-broadcast/page';
+export const dynamic = 'force-dynamic';
 
 export default async function VOHTVPage() {
-  console.log('📊 Loading VOH-TV page...');
 
   // Step 1: Get VOH-TV section with subsections
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  const vohTVSection = sectionsResponse.sections.find(
+  const vohTVSection = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === 'voh-tv'
   );
 
   if (!vohTVSection) {
-    console.error('❌ VOH-TV section not found');
     notFound();
   }
 
   if (!vohTVSection.subsections || vohTVSection.subsections.length === 0) {
-    console.error('❌ VOH-TV has no subsections!');
     notFound();
   }
 
-  console.log('✅ VOH-TV section found:', vohTVSection.name, '(id:', vohTVSection.id + ')');
-  console.log('📋 Subsections available:', vohTVSection.subsections.map(ss => ss.slug));
 
   // Step 2: Find Daily Broadcast subsection
   const dailyBroadcastSubsection = vohTVSection.subsections.find(
@@ -54,38 +48,22 @@ export default async function VOHTVPage() {
   );
 
   if (!dailyBroadcastSubsection) {
-    console.error('❌ Daily Broadcast subsection not found');
   }
 
   if (!expertSpeaksSubsection) {
-    console.error('❌ Expert Speaks subsection not found');
   }
 
-  console.log('📋 Subsections found:', {
-    dailyBroadcast: dailyBroadcastSubsection?.name || 'Not found',
-    expertSpeaks: expertSpeaksSubsection?.name || 'Not found'
-  });
 
-  // Step 4: Fetch articles for each subsection separately (in parallel)
+  // Step 4: Fetch only 3 articles per subsection for landing page preview
   const [dailyBroadcastData, expertSpeaksData] = await Promise.all([
     dailyBroadcastSubsection
-      ? newsApi.getNewsBySubsection(dailyBroadcastSubsection.id, { 
-          limit: 5, 
-          status: 'published' 
-        })
+      ? newsApi.getNewsBySubsection(dailyBroadcastSubsection.id, { limit: 3, status: 'published' })
       : Promise.resolve({ news: [] }),
     expertSpeaksSubsection
-      ? newsApi.getNewsBySubsection(expertSpeaksSubsection.id, { 
-          limit: 6, 
-          status: 'published' 
-        })
-      : Promise.resolve({ news: [] })
+      ? newsApi.getNewsBySubsection(expertSpeaksSubsection.id, { limit: 3, status: 'published' })
+      : Promise.resolve({ news: [] }),
   ]);
 
-  console.log('✅ Fetched articles:', {
-    dailyBroadcast: dailyBroadcastData.news.length,
-    expertSpeaks: expertSpeaksData.news.length
-  });
 
   // Step 5: Transform data
   const dailyBroadcastArticles = transformNewsArray(dailyBroadcastData.news, 'Daily Broadcast');

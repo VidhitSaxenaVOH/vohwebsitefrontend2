@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useNewsBySection } from '@/hooks/useNews'
+import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for Podcast
 const PODCAST_SECTION_ID = 6;
@@ -17,14 +18,8 @@ interface PodcastEpisode {
   url: string
 }
 
-// Format API date (ISO string) to "22 June, 2025"
-const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  const day = date.getDate();
-  const month = date.toLocaleString('en-US', { month: 'long' });
-  const year = date.getFullYear();
-  return `${day} ${month}, ${year}`;
-};
+
+
 
 const Podcast = () => {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -75,9 +70,9 @@ const Podcast = () => {
   const apiEpisodes: PodcastEpisode[] = news.map((item) => ({
     id: item.id,
     title: item.title,
-    date: formatDate(item.date),
+    date: item.date,
     image: item.hero_image || '/podcast1.jpg',
-    url: item.url
+    url: item.url || '/news'
   }));
 
   // Use API data if available, otherwise use fallback
@@ -116,15 +111,15 @@ const Podcast = () => {
   const getNextIndex = () => (activeIndex + 1) % episodes.length
 
   // Format date for mobile display
-  const formatDateMobile = (dateStr: string) => {
-    const parts = dateStr.split(' ')
-    return {
-      day: parts[0],
-      monthYear: parts.slice(1).join(' ')
-    }
-  }
+  // const formatDateMobile = (dateStr: string) => {
+  //   const parts = dateStr.split(' ')
+  //   return {
+  //     day: parts[0],
+  //     monthYear: parts.slice(1).join(' ')
+  //   }
+  // }
 
-  const activeDateFormatted = formatDateMobile(episodes[activeIndex].date)
+  // const activeDateFormatted = formatDateMobile(episodes[activeIndex].date)
 
   // Loading state
   if (loading) {
@@ -138,14 +133,21 @@ const Podcast = () => {
           />
           <div className="container mx-auto px-6">
             <div className="mt-6 animate-pulse">
-              {/* Loading skeleton */}
-              <div className="flex items-center justify-center gap-4 h-64 lg:h-96">
-                <div className="w-36 h-44 bg-gray-200 rounded-xl lg:w-96 lg:h-64" />
-                <div className="w-72 h-56 bg-gray-200 rounded-2xl lg:w-xl lg:h-80" />
-                <div className="w-36 h-44 bg-gray-200 rounded-xl lg:w-96 lg:h-64" />
+              {/* Mobile loading skeleton */}
+              <div className="lg:hidden">
+                <div className="w-full aspect-video bg-gray-200 rounded-2xl mb-4" />
+                <div className="h-16 bg-gray-200 rounded-2xl" />
               </div>
-              <div className="max-w-4xl mx-auto mt-4">
-                <div className="h-28 bg-gray-200 rounded-3xl" />
+              {/* Desktop loading skeleton */}
+              <div className="hidden lg:block">
+                <div className="flex items-center justify-center gap-4 h-96">
+                  <div className="w-96 h-64 bg-gray-200 rounded-xl" />
+                  <div className="w-[560px] h-80 bg-gray-200 rounded-2xl" />
+                  <div className="w-96 h-64 bg-gray-200 rounded-xl" />
+                </div>
+                <div className="max-w-4xl mx-auto mt-4">
+                  <div className="h-28 bg-gray-200 rounded-3xl" />
+                </div>
               </div>
             </div>
           </div>
@@ -171,106 +173,84 @@ const Podcast = () => {
 
             {/* Mobile Carousel */}
             <div className="lg:hidden w-full">
-              {/* 3D Carousel Container */}
-              <div className="relative h-[220px] sm:h-[260px] md:h-[300px] flex items-center justify-center mb-6">
 
-                {/* Previous Slide (Left) */}
-                <div
-                  className="absolute -left-6 sm:-left-8 cursor-pointer transition-all duration-700 ease-in-out z-10"
+              {/* Slide Image */}
+              <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-xl mb-4">
+                <Image
+                  src={episodes[activeIndex].image}
+                  alt={episodes[activeIndex].title}
+                  fill
+                  loading="lazy"
+                  sizes="100vw"
+                  className="object-cover transition-opacity duration-500"
+                />
+
+                {/* Prev Arrow */}
+                <button
                   onClick={goToPrevious}
-                  style={{
-                    transform: 'perspective(1000px) rotateY(35deg) scale(0.75)',
-                    transformOrigin: 'left center',
-                    opacity: 0.8
-                  }}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 transition-colors"
+                  aria-label="Previous"
                 >
-                  <div className="relative w-24 sm:w-32 md:w-40 aspect-video rounded-xl overflow-hidden shadow-lg">
-                    <Image
-                      src={episodes[getPreviousIndex()].image}
-                      alt={episodes[getPreviousIndex()].title}
-                      fill
-                      quality={100}
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
 
-                {/* Active Slide (Center) */}
-                <div className="relative z-20 transition-all duration-700 ease-in-out">
-                  <div className="relative w-52 sm:w-64 md:w-80 aspect-video rounded-2xl overflow-hidden shadow-2xl ring-2 ring-[#00A7B5]/30">
-                    <Image
-                      src={episodes[activeIndex].image}
-                      alt={episodes[activeIndex].title}
-                      fill
-                      quality={100}
-                      className="object-cover"
-                      priority
-                    />
-                  </div>
-                </div>
-
-                {/* Next Slide (Right) */}
-                <div
-                  className="absolute -right-6 sm:-right-8 cursor-pointer transition-all duration-700 ease-in-out z-10"
+                {/* Next Arrow */}
+                <button
                   onClick={goToNext}
-                  style={{
-                    transform: 'perspective(1000px) rotateY(-35deg) scale(0.75)',
-                    transformOrigin: 'right center',
-                    opacity: 0.8,
-                  }}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 transition-colors"
+                  aria-label="Next"
                 >
-                  <div className="relative w-24 sm:w-32 md:w-40 aspect-video rounded-xl overflow-hidden shadow-lg">
-                    <Image
-                      src={episodes[getNextIndex()].image}
-                      alt={episodes[getNextIndex()].title}
-                      fill
-                      quality={100}
-                      className="object-cover"
-                    />
+                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Dots */}
+              <div className="flex justify-center gap-1.5 mb-4">
+                {episodes.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => goToSlide(index)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      index === activeIndex ? 'bg-[#00A7B5] w-6' : 'bg-gray-300 w-2'
+                    }`}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+
+              {/* Episode Info Card */}
+              <div className="bg-gradient-to-r from-[#00A7B5] to-[#00BCC9] rounded-2xl px-4 py-4 shadow-xl">
+                <div className="flex items-center gap-3">
+                  {/* Date */}
+                  <div className="shrink-0 text-white text-center border-r border-white/30 pr-3 text-sm font-semibold">
+  <SafeDate dateString={episodes[activeIndex].date} />
+</div>
+
+
+                  {/* Title */}
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-sm font-semibold text-white line-clamp-2 leading-relaxed">
+                      {episodes[activeIndex].title}
+                    </h3>
                   </div>
+
+                  {/* Watch Now */}
+                  <Link
+                    href={episodes[activeIndex].url}
+                    className="shrink-0 flex items-center gap-1 text-white font-bold text-xs whitespace-nowrap hover:opacity-90 transition-opacity"
+                  >
+                    <span>WATCH</span>
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-7-7l7 7-7 7" />
+                    </svg>
+                  </Link>
                 </div>
               </div>
 
-              {/* Mobile Episode Info Card */}
-              <div className="mx-0 sm:mx-2">
-                <div className="bg-gradient-to-r from-[#00A7B5] to-[#00BCC9] rounded-2xl sm:rounded-3xl px-4 sm:px-6 py-4 sm:py-5 shadow-xl">
-                  <div className="flex items-center gap-4 sm:gap-5">
-                    {/* Date - Left */}
-                    <div className="shrink-0 text-white text-center border-r border-white/30 pr-4 sm:pr-5">
-                      <div className="text-xl sm:text-2xl font-bold leading-tight">{activeDateFormatted.day}</div>
-                      <div className="text-[10px] sm:text-xs text-white/90 leading-tight mt-0.5">{activeDateFormatted.monthYear}</div>
-                    </div>
-
-                    {/* Title - Center */}
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-sm sm:text-base font-semibold text-white line-clamp-2 leading-relaxed">
-                        {episodes[activeIndex].title}
-                      </h3>
-                    </div>
-
-                    {/* Watch Now - Right */}
-                    <Link
-                      href={episodes[activeIndex].url}
-                      className="shrink-0 flex items-center gap-1.5 sm:gap-2 text-white font-bold text-xs sm:text-sm whitespace-nowrap hover:opacity-90 transition-opacity"
-                    >
-                      <span>WATCH NOW</span>
-                      <svg
-                        className="w-4 h-4 sm:w-5 sm:h-5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 12h14m-7-7l7 7-7 7"
-                        />
-                      </svg>
-                    </Link>
-                  </div>
-                </div>
-              </div>
             </div>
 
             {/* Desktop Carousel */}
@@ -291,7 +271,8 @@ const Podcast = () => {
                       src={episodes[getPreviousIndex()].image}
                       alt={episodes[getPreviousIndex()].title}
                       fill
-                      quality={100}
+                      loading="lazy"
+                      sizes="360px"
                       className="object-cover"
                     />
                   </div>
@@ -304,8 +285,9 @@ const Podcast = () => {
                       src={episodes[activeIndex].image}
                       alt={episodes[activeIndex].title}
                       fill
+                      loading="lazy"
+                      sizes="560px"
                       className="object-cover"
-                      priority
                     />
                   </div>
                 </div>
@@ -324,6 +306,8 @@ const Podcast = () => {
                       src={episodes[getNextIndex()].image}
                       alt={episodes[getNextIndex()].title}
                       fill
+                      loading="lazy"
+                      sizes="360px"
                       className="object-cover"
                     />
                   </div>
@@ -360,8 +344,9 @@ const Podcast = () => {
                         {episodes[activeIndex].title}
                       </h3>
                       <p className="text-base text-white/90 font-medium">
-                        {episodes[activeIndex].date}
-                      </p>
+  <SafeDate dateString={episodes[activeIndex].date} />
+</p>
+
                     </div>
 
                     {/* Button */}

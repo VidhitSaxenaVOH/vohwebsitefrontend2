@@ -1,5 +1,5 @@
 import React from 'react'
-import WhyChooseUs from '../home/components/WhyChooseUs'
+import WhyChooseUs from '../Home/components/WhyChooseUs'
 
 const ImpactReportPage = () => {
   return (

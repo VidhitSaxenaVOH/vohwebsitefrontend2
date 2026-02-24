@@ -5,18 +5,14 @@ import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useNewsBySection } from '@/hooks/useNews'
+import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for VOH TV
 const VOHTV_SECTION_ID = 10;
 
 // Format API date to "06, Nov 2025"
-const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  const day = date.getDate().toString().padStart(2, '0');
-  const month = date.toLocaleString('en-US', { month: 'short' });
-  const year = date.getFullYear();
-  return `${day}, ${month} ${year}`;
-};
+
+
 
 const Vohtv = () => {
   // Fetch VOH TV videos from API
@@ -67,7 +63,7 @@ const Vohtv = () => {
     title: item.title,
     category: item.subsections?.[0]?.name || 'VOH TV',
     author: item.author_name || 'VOH Team',
-    date: formatDate(item.date),
+    date: item.date,
     url: item.url
   }));
 
@@ -126,12 +122,14 @@ const Vohtv = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 sm:gap-6 mt-8 max-w-6xl mx-auto" style={{ fontFamily: "var(--font-ibm)" }}>
             {/* Featured Video - Left Side */}
-            <Link href={featuredVideo.url} className="group">
+            <Link href={featuredVideo.url || '#'} className="group">
               <div className="relative aspect-video overflow-hidden mb-4">
                 <Image
                   src={featuredVideo.thumbnail}
                   alt={featuredVideo.title}
                   fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="transition-transform duration-300 group-hover:scale-105 object-cover"
                 />
                 {/* Play Button Overlay */}
@@ -154,8 +152,10 @@ const Vohtv = () => {
                 <div className="flex items-center gap-4 text-sm text-gray-800">
                   <span>By {featuredVideo.author}</span>
                   <span className="flex items-center gap-1">
-                    <span className="font-medium">Date:</span> {featuredVideo.date}
-                  </span>
+  <span className="font-medium">Date:</span>
+  <SafeDate dateString={featuredVideo.date} />
+</span>
+
                 </div>
               </div>
             </Link>
@@ -165,7 +165,7 @@ const Vohtv = () => {
               {videoList.map((video) => (
                 <Link
                   key={video.id}
-                  href={video.url}
+                  href={video.url || '#'}
                   className="group flex gap-2 py-3 sm:p-3 rounded-lg hover:bg-gray-50 transition-colors"
                 >
                   <div className="relative w-40 md:w-48 aspect-video rounded-xs overflow-hidden shrink-0">
@@ -173,6 +173,8 @@ const Vohtv = () => {
                       src={video.thumbnail}
                       alt={video.title}
                       fill
+                      loading="lazy"
+                      sizes="(max-width: 768px) 160px, 192px"
                       className="transition-transform duration-300 group-hover:scale-105 object-cover"
                     />
                     {/* Small Play Button */}
@@ -193,8 +195,10 @@ const Vohtv = () => {
                       {video.title}
                     </h4>
                     <span className="text-xs text-gray-800">
-                      <span className="font-medium">Date:</span> {video.date}
-                    </span>
+  <span className="font-medium">Date:</span>
+  <SafeDate dateString={video.date} />
+</span>
+
                   </div>
                 </Link>
               ))}
@@ -204,8 +208,8 @@ const Vohtv = () => {
           {/* View More Button */}
           {/* <div className="flex justify-center mt-4">
             <Link
-              href="/Voh-Tv"
-              className="px-5 py-1 sm:px-10 sm:py-2 bg-gray-800 text-white font-medium rounded-full hover:bg-gray-700 transition-colors"
+              href="/voh-tv"
+              className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
             >
               View More
             </Link>

@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
 import Image from 'next/image'
-import RelatedPodcasts from '@/app/podcast/[slug]/components/RelatedPodcasts'
-import Vohtv from '@/app/home/components/Vohtv'
-import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities'
+import Vohtv from '@/app/Home/components/Vohtv'
+import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities'
 
 interface boldVoicesData {
     tag: string
@@ -46,7 +45,7 @@ const IndividualBoldVoicesPage = () => {
             <section className="py-8 md:py-12 md:pb-0 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto">
                 {/*Tag*/}
                 <div className='text-center mb-3'>
-                    <span className="inline-block w-fit px-2 py-0.5 text-base font-semibold text-[#03A8BF] border border-[#03A8BF]/50">
+                    <span className="inline-block w-fit px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
                         {boldVoicesData.tag}
                     </span>
                 </div>
@@ -201,7 +200,6 @@ const IndividualBoldVoicesPage = () => {
             </section>
 
 
-            <RelatedPodcasts />
             <Vohtv />
             <PartnershipOpportunities />
         </>

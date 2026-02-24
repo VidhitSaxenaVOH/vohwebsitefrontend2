@@ -21,17 +21,9 @@ export class NewsApiService {
    */
   async getAllNews(params?: GetNewsParams): Promise<AllNewsResponse> {
     try {
-      console.log("🌐 Fetching all news", params);
-
-      const response = await axiosInstance.get(this.endpoint, {
-        params,
-      });
-
-      console.log("✅ News fetched:", response.data.count, "articles");
-
+      const response = await axiosInstance.get(this.endpoint, { params });
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Error fetching news:", error.message);
+    } catch (error: unknown) {
       throw error;
     }
   }
@@ -44,24 +36,12 @@ export class NewsApiService {
     params?: GetNewsParams
   ): Promise<NewsBySectionResponse> {
     try {
-      console.log("🌐 Fetching news by section:", sectionId);
-
       const response = await axiosInstance.get(
         `${this.endpoint}/section/${sectionId}`,
         { params }
       );
-
-      console.log(
-        "✅ Section news fetched:",
-        response.data.section?.name,
-        "-",
-        response.data.count,
-        "articles"
-      );
-
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Error fetching section news:", error.message);
+    } catch (error: unknown) {
       throw error;
     }
   }
@@ -74,24 +54,12 @@ export class NewsApiService {
     params?: GetNewsParams
   ): Promise<NewsBySubsectionResponse> {
     try {
-      console.log("🔍 Fetching news by subsection:", subsectionId);
-
       const response = await axiosInstance.get(
         `${this.endpoint}/subsection/${subsectionId}`,
         { params }
       );
-
-      console.log(
-        "✅ Subsection news fetched:",
-        response.data.subsection?.name,
-        "-",
-        response.data.news?.length,
-        "articles"
-      );
-
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Error fetching subsection news:", error.message);
+    } catch (error: unknown) {
       throw error;
     }
   }
@@ -101,17 +69,11 @@ export class NewsApiService {
    */
   async getNewsBySlug(slug: string): Promise<News> {
     try {
-      console.log("🌐 Fetching news by slug:", slug);
-
       const response = await axiosInstance.get(
         `${this.endpoint}/slug/${slug}`
       );
-
-      console.log("✅ News article fetched:", response.data.title);
-
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Error fetching news by slug:", error.message);
+    } catch (error: unknown) {
       throw error;
     }
   }
@@ -130,20 +92,11 @@ export class NewsApiService {
    */
   async getLatestNews(limit: number): Promise<AllNewsResponse> {
     try {
-      console.log("🆕 Fetching latest news:", limit);
-
       const response = await axiosInstance.get(this.endpoint, {
-        params: {
-          limit,
-          status: "published",
-        },
+        params: { limit, status: "published" },
       });
-
-      console.log("✅ Latest news fetched:", response.data.count);
-
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Error fetching latest news:", error.message);
+    } catch (error: unknown) {
       throw error;
     }
   }
@@ -151,28 +104,57 @@ export class NewsApiService {
   /**
    * Get trending news
    */
-  async getTrendingNews(
-    limit = 5,
-    slug?: string
-  ): Promise<AllNewsResponse> {
+  async getTrendingNews(limit = 5, slug?: string): Promise<AllNewsResponse> {
     try {
-      console.log("🔥 Fetching trending news");
-
-      const response = await axiosInstance.get(
-        `${this.endpoint}/trending`,
-        {
-          params: {
-            limit,
-            slug,
-          },
-        }
-      );
-
-      console.log("✅ Trending news fetched:", response.data.count);
-
+      const response = await axiosInstance.get(`${this.endpoint}/trending`, {
+        params: { limit, slug },
+      });
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Error fetching trending news:", error.message);
+    } catch (error: unknown) {
+      throw error;
+    }
+  }
+
+  /**
+   * Get web stories
+   */
+  async getWebStories(params?: { status?: string; limit?: number; offset?: number }): Promise<{
+    total: number;
+    count: number;
+    limit: number;
+    offset: number;
+    web_stories: News[];
+  }> {
+    try {
+      const response = await axiosInstance.get(`${this.endpoint}/web-stories`, { params });
+      return response.data;
+    } catch (error: unknown) {
+      throw error;
+    }
+  }
+
+  /**
+   * Get news by author
+   */
+  async getNewsByAuthor(params: {
+    author_id?: string;
+    author_name?: string;
+    news_type?: string;
+    status?: string;
+    limit?: number;
+    offset?: number;
+  }): Promise<{
+    total: number;
+    count: number;
+    limit: number;
+    offset: number;
+    filter: object;
+    news: News[];
+  }> {
+    try {
+      const response = await axiosInstance.get(`${this.endpoint}/by-author`, { params });
+      return response.data;
+    } catch (error: unknown) {
       throw error;
     }
   }
@@ -185,23 +167,11 @@ export class NewsApiService {
     limit: number = 3
   ): Promise<AllNewsResponse> {
     try {
-      console.log("🆕 Fetching latest news by section slug:", sectionSlug);
-
-      const response = await axiosInstance.get(
-        `${this.endpoint}/latest`,
-        {
-          params: {
-            section_slug: sectionSlug,
-            limit,
-          },
-        }
-      );
-
-      console.log("✅ Latest by slug fetched:", response.data.count);
-
+      const response = await axiosInstance.get(`${this.endpoint}/latest`, {
+        params: { section_slug: sectionSlug, limit },
+      });
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Error fetching latest by slug:", error.message);
+    } catch (error: unknown) {
       throw error;
     }
   }

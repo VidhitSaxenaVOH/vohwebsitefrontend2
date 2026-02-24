@@ -5,10 +5,11 @@ import { News } from "@/types/news.types";
 import ContentRenderer from "./ContentRenderer";
 import RelatedNewsSidebar from "./RelatedNewsSidebar";
 import ShareButtons from "./ShareButtons";
-import WhyChooseUs from "@/app/home/components/WhyChooseUs";
-import Podcast from "@/app/home/components/Podcast";
+import WhyChooseUs from "@/app/Home/components/WhyChooseUs";
+import Podcast from "@/app/Home/components/Podcast";
 import Link from "next/link";
 import Image from "next/image";
+import SafeDate from "@/app/components/SafeDate";
 
 interface TextContentLayoutProps {
   content: News;
@@ -20,18 +21,8 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [sidebarStyle, setSidebarStyle] = useState<React.CSSProperties>({});
 
-  // Format date
-  const formattedDate = new Date(content.date).toLocaleDateString('en-US', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric'
-  });
 
-  const formattedTime = new Date(content.date).toLocaleTimeString('en-US', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: true
-  });
+
 
   // Get category name (prefer subsection over section)
   const categoryName = content.subsections && content.subsections.length > 0 
@@ -91,6 +82,7 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
 
   return (
     <>
+    
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-8" ref={containerRef}>
         <div className="flex flex-col lg:flex-row gap-8">
           
@@ -101,18 +93,8 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
             <div className="mb-6">
   <Link
     href={`/${categorySlug}`}
-    className="
-      inline-block
-      px-2 py-0.5
-      border-2 border-[#00A7B5]
-      text-[#00A7B5]
-      text-sm sm:text-base
-      font-extrabold
-      tracking-wide
-      uppercase
-      bg-transparent
-    "
-    style={{ fontFamily: "var(--font-poppins)" }}
+    className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded hover:bg-[#00A7B5] hover:text-white transition-colors"
+    style={{ fontFamily: "var(--font-ibm)" }}
   >
     {categoryName}
   </Link>
@@ -120,28 +102,46 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
 
 
             {/* Title */}
-            <h1 
-              className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-gray-900 mb-6" 
+            <h1
+              className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-gray-900 mb-3"
               style={{ fontFamily: "var(--font-ibm)" }}
             >
               {content.title}
             </h1>
 
+            {/* Author Name */}
+            {content.author_name && (
+              <div className="mb-5" style={{ fontFamily: "var(--font-poppins)" }}>
+                {content.author_id ? (
+                  <Link
+                    href={`/author/${content.author_id}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-200 transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-gray-500 inline-block" />
+                    {content.author_name}
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gray-100 border border-gray-300 text-gray-700 text-sm font-medium">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gray-500 inline-block" />
+                     {content.author_name}
+                  </span>
+                )}
+              </div>
+            )}
+
             {/* Metadata Row */}
-            <div 
-              className="flex items-center justify-between pb-4 mb-6 border-b border-gray-300"
+            <div
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-6 border-b border-gray-300"
               style={{ fontFamily: "var(--font-poppins)" }}
             >
-              {/* Published Date & Author */}
-              <div className="flex items-center gap-6 text-sm">
-                <div className="flex items-center gap-2">
-                  <span className="font-semibold text-gray-900">Published on:</span>
-                  <span className="text-gray-600">{formattedDate} | {formattedTime}</span>
-                </div>
+              {/* Published Date */}
+              <div className="flex items-center gap-1.5 text-sm flex-wrap">
+                <span className="font-semibold text-gray-900">Published on:</span>
+                <span className="text-gray-600"><SafeDate dateString={content.date} withTime /></span>
               </div>
 
               {/* Social Share Buttons */}
-              <ShareButtons 
+              <ShareButtons
                 url={content.url || `${typeof window !== 'undefined' ? window.location.href : ''}`}
                 title={content.title}
               />
@@ -189,25 +189,12 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
     style={{ fontFamily: "var(--font-poppins)" }}
   >
     {content.tags.slice(0, 3).map((tag) => (
-      <Link
+      <span
         key={tag.id}
-        href={`/tags/${tag.slug}`}
-        className="
-          px-4 py-2 
-          rounded-lg 
-          bg-[#EEF5F6]
-          text-[#4A4A4A]
-          text-sm 
-          font-medium 
-          border border-[#D6E7EA]
-          hover:bg-[#E1F1F4]
-          hover:text-[#00A7B5]
-          transition-all
-          duration-200
-        "
+        className="px-4 py-2 rounded-lg bg-[#EEF5F6] text-[#4A4A4A] text-sm font-medium border border-[#D6E7EA]"
       >
         {tag.name}
-      </Link>
+      </span>
     ))}
   </div>
 )}

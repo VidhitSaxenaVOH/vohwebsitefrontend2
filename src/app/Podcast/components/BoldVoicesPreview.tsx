@@ -115,7 +115,7 @@ export default function BoldVoicesPreview({ articles }: BoldVoicesProps) {
         <div className="flex justify-center mt-8">
           <Link
             href="/podcast/bold-voices"
-            className="px-8 py-2.5 bg-[#363030] text-white text-sm font-semibold rounded-full hover:bg-[#00A7B5] transition-colors shadow-md"
+            className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
           >
             Load More
           </Link>

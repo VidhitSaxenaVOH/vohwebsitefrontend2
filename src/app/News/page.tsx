@@ -9,11 +9,11 @@
 
 import React, { useEffect, useState } from "react";
 import NewsSection from "./components/NewsSection";
-import NewsTicker from "../home/components/NewsTicker";
+import NewsTicker from "../Home/components/NewsTicker";
 import NewsletterSubscription from "./components/NewsletterSubscription";
 import Heading from "./components/Heading";
 import LatestNews from "./components/LatestNews";
-import WhyChooseUs from "../home/components/WhyChooseUs";
+import WhyChooseUs from "../Home/components/WhyChooseUs";
 import { useSections } from "@/hooks/useSections";
 import { useSubsections } from "@/hooks/useSubsections";
 import { newsApi } from "@/services/api/news.api";
@@ -41,7 +41,6 @@ const NewsPage = () => {
     const fetchAllSubsectionsNews = async () => {
       if (subsections.length === 0) return;
 
-      console.log('📰 Fetching news for', subsections.length, 'News subsections...');
 
       // Initialize subsections with loading state
       const initialSubsections: SubsectionNewsData[] = subsections.map((subsection: { id: number; name: string; slug: string; }) => ({
@@ -61,7 +60,6 @@ const NewsPage = () => {
             status: 'published' 
           });
           
-          console.log(`✅ ${subsection.name}:`, response.news.length, 'articles');
           
           return {
             subsectionId: subsection.id,
@@ -71,7 +69,6 @@ const NewsPage = () => {
             loading: false
           };
         } catch (error) {
-          console.error(`❌ Error fetching news for ${subsection.name}:`, error);
           return {
             subsectionId: subsection.id,
             subsectionName: subsection.name,
@@ -85,7 +82,6 @@ const NewsPage = () => {
       const results = await Promise.all(promises);
       setSubsectionsNews(results);
       
-      console.log('✅ All subsections loaded!');
     };
 
     fetchAllSubsectionsNews();

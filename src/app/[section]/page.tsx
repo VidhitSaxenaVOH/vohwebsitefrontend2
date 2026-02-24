@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation';
+export default function Page() { notFound(); }
 // import { notFound } from "next/navigation";
 
 // import PodcastLanding from "@/app/podcast/page";

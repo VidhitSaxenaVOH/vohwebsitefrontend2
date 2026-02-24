@@ -18,7 +18,7 @@ interface ExpertSpeaksClientProps {
 }
 
 export default function ExpertSpeaksClient({ videos }: ExpertSpeaksClientProps) {
-  const [displayCount, setDisplayCount] = useState(12); // Initially show 12 videos
+  const [displayCount, setDisplayCount] = useState(6);
 
   if (!videos || videos.length === 0) {
     return (
@@ -43,7 +43,7 @@ export default function ExpertSpeaksClient({ videos }: ExpertSpeaksClientProps) 
   const remainingCount = videos.length - displayCount;
 
   const handleLoadMore = () => {
-    setDisplayCount((prev) => Math.min(prev + 12, videos.length)); // Load 12 more at a time
+    setDisplayCount((prev) => Math.min(prev + 3, videos.length));
   };
 
   return (
@@ -100,7 +100,7 @@ export default function ExpertSpeaksClient({ videos }: ExpertSpeaksClientProps) 
             <div className="flex justify-center mt-10 md:mt-14">
               <button
                 onClick={handleLoadMore}
-                className="px-8 py-2 bg-[#363030] text-white text-sm md:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+                className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 style={{ fontFamily: 'var(--font-poppins)' }}
               >
                 Load More ({remainingCount} more)

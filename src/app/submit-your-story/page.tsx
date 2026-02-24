@@ -105,7 +105,7 @@ if (fileInputRef.current) {
       {/* Full-page centered container */}
       <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-gray-50 px-4 py-12">
         
-        <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 relative overflow-hidden">
+        <div className="w-full max-w-md md:max-w-2xl bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 relative overflow-hidden">
 
           {/* Gradient Top */}
           <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#00A7B5] via-[#1BC0A8] to-[#00A7B5]" />
@@ -122,14 +122,19 @@ if (fileInputRef.current) {
 
           <form onSubmit={handleSubmit} className="space-y-5">
 
-            <InputField icon={<User size={18} />} label="Name" name="name" value={formData.name} onChange={handleChange} />
+            {/* Row 1: Name + Phone */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <InputField icon={<User size={18} />} label="Name" name="name" value={formData.name} onChange={handleChange} />
+              <InputField icon={<Phone size={18} />} label="Phone" name="phone" value={formData.phone} onChange={handleChange} pattern="[0-9]{10}" maxLength={10} inputMode="numeric" />
+            </div>
 
-            <InputField icon={<Phone size={18} />} label="Phone" name="phone" value={formData.phone} onChange={handleChange} pattern="[0-9]{10}" maxLength={10} inputMode="numeric" />
+            {/* Row 2: Email + Company */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <InputField icon={<Mail size={18} />} label="Email" name="email" type="email" value={formData.email} onChange={handleChange} />
+              <InputField icon={<Building2 size={18} />} label="Company Name" name="company" value={formData.company} onChange={handleChange} />
+            </div>
 
-            <InputField icon={<Mail size={18} />} label="Email" name="email" type="email" value={formData.email} onChange={handleChange} />
-
-            <InputField icon={<Building2 size={18} />} label="Company Name" name="company" value={formData.company} onChange={handleChange} />
-
+            {/* Row 3: Designation full width */}
             <InputField icon={<Briefcase size={18} />} label="Designation" name="designation" value={formData.designation} onChange={handleChange} />
 
             {/* File Upload */}

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useSections } from '@/hooks/useSections'
 import { newsApi } from '@/services/api/news.api'
 import type { News } from '@/types/news.types'
+import SafeDate from '@/app/components/SafeDate'
 
 interface NewsArticle {
   id: number
@@ -44,15 +45,6 @@ const LatestNews: React.FC<LatestNewsProps> = ({
   const [loading, setLoading] = useState<boolean>(true)
   const [error, setError] = useState<string | null>(null)
 
-  // Format date helper
-  const formatDate = (dateString: string): string => {
-    const date = new Date(dateString)
-    const day = date.getDate().toString().padStart(2, '0')
-    const month = date.toLocaleString('en-US', { month: 'short' })
-    const year = date.getFullYear()
-    return `${day}, ${month} ${year}`
-  }
-
   // Get category helper
   // CORRECT ✅
 const getCategory = (item: News): string => {
@@ -68,7 +60,7 @@ const getCategory = (item: News): string => {
     id: item.id,
     title: item.title,
     category: getCategory(item),
-    date: formatDate(item.date),
+    date: item.date,
     image: item.hero_image || '/placeholder-news.png',
     url: item.url || '/news'
   })
@@ -90,7 +82,6 @@ const getCategory = (item: News): string => {
         setLoading(true)
         setError(null)
 
-        console.log('📰 Fetching news for News section:', newsSection.id)
 
         // Fetch all news from News section
         const response = await newsApi.getNewsBySection(newsSection.id, {
@@ -100,7 +91,6 @@ const getCategory = (item: News): string => {
 
         const allNews = response.news
 
-        console.log('✅ Total news fetched:', allNews.length)
 
         // Sort by created_at (newest first)
         const sortedNews = [...allNews].sort((a, b) => {
@@ -109,7 +99,6 @@ const getCategory = (item: News): string => {
           return dateB - dateA // Descending order
         })
 
-        console.log('📅 Sorted by created_at (newest first)')
 
         // Separate trending and non-trending
         const trendingItems = sortedNews.filter(item => item.is_trending)
@@ -135,7 +124,6 @@ const getCategory = (item: News): string => {
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to load news'
         setError(errorMessage)
-        console.error('❌ Error fetching news:', err)
       } finally {
         setLoading(false)
       }
@@ -230,9 +218,11 @@ const getCategory = (item: News): string => {
                       <span className="px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded">
                         {allFeaturedNews[0].category}
                       </span>
-                      <span className="text-xs text-gray-500">
-                        <span className="font-medium">Date</span> {allFeaturedNews[0].date}
-                      </span>
+                      <span className="text-xs text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={allFeaturedNews[0].date} />
+</span>
+
                     </div>
                     <h2 className="text-lg font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
                       {allFeaturedNews[0].title}
@@ -261,9 +251,11 @@ const getCategory = (item: News): string => {
                           <span className="px-1.5 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[8px] font-semibold rounded">
                             {article.category}
                           </span>
-                          <span className="text-[8px] text-gray-500">
-                            <span className="font-medium">Date</span> {article.date}
-                          </span>
+                          <span className="text-[8px] text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={article.date} />
+</span>
+
                         </div>
                         <h3 className="text-sm font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
                           {article.title}
@@ -345,7 +337,7 @@ const getCategory = (item: News): string => {
               <div className="flex justify-center">
                 <Link
                   href={readMoreUrl}
-                  className="px-8 py-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg text-sm"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 >
                   Read More
                 </Link>
@@ -372,9 +364,11 @@ const getCategory = (item: News): string => {
                       <span className="px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
                         {allFeaturedNews[0].category}
                       </span>
-                      <span className="text-sm text-gray-500">
-                        <span className="font-medium">Date</span> {allFeaturedNews[0].date}
-                      </span>
+                      <span className="text-sm text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={allFeaturedNews[0].date} />
+</span>
+
                     </div>
                     <h2 className="text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
                       {allFeaturedNews[0].title}
@@ -405,9 +399,11 @@ const getCategory = (item: News): string => {
                             <span className="px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
                               {article.category}
                             </span>
-                            <span className="text-xs text-gray-500">
-                              <span className="font-medium">Date</span> {article.date}
-                            </span>
+                            <span className="text-xs text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={article.date} />
+</span>
+
                           </div>
                           <h3 className="text-base font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
                             {article.title}
@@ -464,7 +460,7 @@ const getCategory = (item: News): string => {
               <div className="flex justify-center">
                 <Link
                   href={readMoreUrl}
-                  className="px-8 py-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 >
                   Read More
                 </Link>
@@ -495,9 +491,11 @@ const getCategory = (item: News): string => {
                               <span className="px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
                                 {article.category}
                               </span>
-                              <span className="text-xs text-gray-500">
-                                <span className="font-medium mr-1">Date</span> {article.date}
-                              </span>
+                             <span className="text-xs text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={article.date} />
+</span>
+
                             </div>
                             <h3 className="text-xl font-bold text-gray-700 group-hover:text-[#00A7B5] transition-colors line-clamp-3">
                               {article.title}
@@ -530,9 +528,11 @@ const getCategory = (item: News): string => {
                             <span className="px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
                               {middleColumnNews[0].category}
                             </span>
-                            <span className="text-xs text-gray-500">
-                              <span className="font-medium mr-1">Date</span> {middleColumnNews[0].date}
-                            </span>
+                            <span className="text-xs text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={middleColumnNews[0].date} />
+</span>
+
                           </div>
                           <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
                             {middleColumnNews[0].title}
@@ -560,9 +560,11 @@ const getCategory = (item: News): string => {
                               <span className="px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
                                 {middleColumnNews[1].category}
                               </span>
-                              <span className="text-xs text-gray-500">
-                                <span className="font-medium mr-1">Date</span> {middleColumnNews[1].date}
-                              </span>
+                              <span className="text-xs text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={middleColumnNews[1].date} />
+</span>
+
                             </div>
                             <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
                               {middleColumnNews[1].title}

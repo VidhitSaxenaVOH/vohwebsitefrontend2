@@ -11,21 +11,18 @@ import { notFound } from 'next/navigation';
 import ListiclesClient from './ListiclesClient';
 
 export default async function ListiclesPage() {
-  console.log('📊 Loading Listicles page...');
 
   // Step 1: Get VOH Exclusives section and find Listicles subsection
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  const vohExclusivesSection = sectionsResponse.sections.find(
+  const vohExclusivesSection = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === 'voh-exclusives'
   );
 
   if (!vohExclusivesSection) {
-    console.error('❌ VOH Exclusives section not found');
     notFound();
   }
 
   if (!vohExclusivesSection.subsections || vohExclusivesSection.subsections.length === 0) {
-    console.error('❌ VOH Exclusives has no subsections!');
     notFound();
   }
 
@@ -35,12 +32,9 @@ export default async function ListiclesPage() {
   );
 
   if (!listiclesSubsection) {
-    console.error('❌ Listicles subsection not found');
-    console.error('   Available subsections:', vohExclusivesSection.subsections?.map(ss => ss.slug));
     notFound();
   }
 
-  console.log('✅ Listicles subsection found:', listiclesSubsection.name, '(id:', listiclesSubsection.id + ')');
 
   // Step 2: Fetch all Listicles
   const articlesResponse = await newsApi.getNewsBySubsection(listiclesSubsection.id, {
@@ -48,13 +42,11 @@ export default async function ListiclesPage() {
     status: 'published'
   });
 
-  const allArticles = articlesResponse.news;
-  console.log('✅ Fetched', allArticles.length, 'Listicles');
+  const allArticles = articlesResponse.news ?? [];
 
   // Step 3: Transform data
   const transformedArticles = transformNewsArray(allArticles, 'Listicles');
 
-  console.log('📊 Total articles:', transformedArticles.length);
 
   // Pass all articles to client component
   return <ListiclesClient articles={transformedArticles} />;

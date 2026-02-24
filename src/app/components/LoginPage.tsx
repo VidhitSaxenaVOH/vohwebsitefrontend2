@@ -15,64 +15,78 @@ const LoginPage = () => {
         email: '',
         password: '',
     });
+    const [fieldErrors, setFieldErrors] = useState({
+        email: '',
+        password: '',
+    });
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    const validateEmail = (value: string) => {
+        if (!value) return 'Email is required';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Enter a valid email address';
+        return '';
+    };
+
+    const validatePassword = (value: string) => {
+        if (!value) return 'Password is required';
+        return '';
+    };
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
-        // Clear error when user starts typing
+        setFormData(prev => ({ ...prev, [name]: value }));
         if (error) setError(null);
+        if (fieldErrors[name as keyof typeof fieldErrors]) {
+            setFieldErrors(prev => ({ ...prev, [name]: '' }));
+        }
+    };
+
+    const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+        if (name === 'email') {
+            setFieldErrors(prev => ({ ...prev, email: validateEmail(value) }));
+        } else if (name === 'password') {
+            setFieldErrors(prev => ({ ...prev, password: validatePassword(value) }));
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Clear previous errors
-        setError(null);
-
-        // Basic validation
-        if (!formData.email || !formData.password) {
-            setError('Please enter both email and password');
+        const emailErr = validateEmail(formData.email);
+        const passwordErr = validatePassword(formData.password);
+        if (emailErr || passwordErr) {
+            setFieldErrors({ email: emailErr, password: passwordErr });
             return;
         }
 
+        setError(null);
         setIsLoading(true);
 
         try {
-            // Call login API
             const response = await authApi.login({
                 email: formData.email,
                 password: formData.password,
             });
 
-            console.log('✅ Login successful:', response);
-
-            // Handle remember me
             if (rememberMe) {
                 localStorage.setItem('remember_me', 'true');
             } else {
                 localStorage.removeItem('remember_me');
             }
 
-            // Show success message
-            alert(`Welcome back, ${response.user.name}!`);
-
-            // Redirect based on user role
             if (response.user.role_name === 'admin') {
                 router.push('/admin/dashboard');
             } else {
                 router.push('/');
             }
 
-        } catch (err: any) {
-            console.error('❌ Login error:', err);
-            setError(err.message || 'Invalid email or password. Please try again.');
+        } catch (err: unknown) {
+            const apiErr = err as { message?: string };
+            setError(apiErr.message || 'Invalid email or password. Please try again.');
         } finally {
             setIsLoading(false);
         }
@@ -92,15 +106,12 @@ const LoginPage = () => {
                 photo: user.photo,
             });
 
-            console.log('✅ Google login successful:', response);
-
             if (response.user.role_name === 'admin') {
                 router.push('/admin/dashboard');
             } else {
                 router.push('/');
             }
         } catch (err: unknown) {
-            console.error('❌ Google login error:', err);
             const firebaseErr = err as { code?: string; message?: string };
             if (firebaseErr.code === 'auth/popup-closed-by-user') {
                 setError('Sign-in popup was closed. Please try again.');
@@ -113,8 +124,7 @@ const LoginPage = () => {
     };
 
     const handleFacebookLogin = () => {
-        console.log('Facebook login clicked');
-        alert('Facebook login coming soon!');
+        // Facebook login coming soon
     };
 
     return (
@@ -132,7 +142,8 @@ const LoginPage = () => {
                         <button
                             type="button"
                             onClick={handleGoogleLogin}
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors"
+                            disabled={isLoading}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <FaGoogle className="w-4 h-4 text-[#4285F4]" />
                             <span className="text-sm font-medium text-gray-700">Google</span>
@@ -141,7 +152,8 @@ const LoginPage = () => {
                         <button
                             type="button"
                             onClick={handleFacebookLogin}
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors"
+                            disabled
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] rounded-lg opacity-40 cursor-not-allowed"
                         >
                             <FaFacebook className="w-4 h-4 text-[#1877F2]" />
                             <span className="text-sm font-medium text-gray-700">Facebook</span>
@@ -155,7 +167,7 @@ const LoginPage = () => {
                         <div className="flex-1 h-px bg-gray-300"></div>
                     </div>
 
-                    {/* Error Message */}
+                    {/* Global Error Message */}
                     {error && (
                         <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
                             <div className="flex items-start gap-2">
@@ -180,11 +192,23 @@ const LoginPage = () => {
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
+                                onBlur={handleBlur}
                                 placeholder="example@gmail.com"
-                                required
                                 disabled={isLoading}
-                                className="w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className={`w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all ${
+                                    fieldErrors.email
+                                        ? 'ring-2 ring-red-400 bg-red-50'
+                                        : 'focus:ring-[#1CB3C2]'
+                                }`}
                             />
+                            {fieldErrors.email && (
+                                <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
+                                    <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                                    </svg>
+                                    {fieldErrors.email}
+                                </p>
+                            )}
                         </div>
 
                         {/* Password */}
@@ -199,10 +223,14 @@ const LoginPage = () => {
                                     name="password"
                                     value={formData.password}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="••••••••"
-                                    required
                                     disabled={isLoading}
-                                    className="w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className={`w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all ${
+                                        fieldErrors.password
+                                            ? 'ring-2 ring-red-400 bg-red-50'
+                                            : 'focus:ring-[#1CB3C2]'
+                                    }`}
                                 />
                                 <button
                                     type="button"
@@ -217,6 +245,14 @@ const LoginPage = () => {
                                     )}
                                 </button>
                             </div>
+                            {fieldErrors.password && (
+                                <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
+                                    <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                                    </svg>
+                                    {fieldErrors.password}
+                                </p>
+                            )}
                         </div>
 
                         {/* Remember Me & Reset Password */}

@@ -21,17 +21,14 @@ export class SectionsApiService {
     params?: GetSectionsParams
   ): Promise<SectionsResponse> {
     try {
-      console.log("🌐 Fetching sections", params);
 
       const response = await axiosInstance.get(this.endpoint, {
         params,
       });
 
-      console.log("✅ Sections fetched:", response.data);
 
       return response.data;
-    } catch (error: any) {
-      console.error("❌ Failed to fetch sections:", error.message);
+    } catch (error: unknown) {
       throw error;
     }
   }

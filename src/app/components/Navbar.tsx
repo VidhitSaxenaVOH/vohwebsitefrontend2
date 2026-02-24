@@ -7,8 +7,10 @@ import Image from "next/image";
 import Link from "next/link";
 import SearchPage from './SearchPage';
 import { useSectionsWithSubsections } from '@/hooks/useSections';
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
+    const router = useRouter();
     const [pathname, setPathname] = useState('/');
     const [searchQuery, setSearchQuery] = useState('');
     const [isScrolled, setIsScrolled] = useState(false);
@@ -19,23 +21,44 @@ const Navbar = () => {
     const [searchInitialQuery, setSearchInitialQuery] = useState('');
     const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
+    const userMenuRef = useRef<HTMLDivElement>(null);
+    const [loggedInUser, setLoggedInUser] = useState<{ name: string } | null>(null);
+    const [userMenuOpen, setUserMenuOpen] = useState(false);
+
+    // Load user from localStorage on mount
+    useEffect(() => {
+        const userData = localStorage.getItem('user');
+        if (userData) {
+            try { setLoggedInUser(JSON.parse(userData)); } catch { setLoggedInUser(null); }
+        }
+    }, []);
+
+    // Close user menu on outside click
+    useEffect(() => {
+        const handleOutside = (e: MouseEvent) => {
+            if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+                setUserMenuOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleOutside);
+        return () => document.removeEventListener('mousedown', handleOutside);
+    }, []);
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        setLoggedInUser(null);
+        setUserMenuOpen(false);
+        router.push('/');
+    };
 
     // Fetch sections with subsections from API - 100% DYNAMIC
     const { sections, loading: sectionsLoading, error } = useSectionsWithSubsections();
 
     // DEBUG: Log sections data
     useEffect(() => {
-        console.log('🎯 Navbar - Sections loaded:', sections);
-        console.log('🎯 Navbar - Loading:', sectionsLoading);
-        console.log('🎯 Navbar - Error:', error);
         
         sections.forEach((section) => {
-            console.log(`📌 Section: ${section.name}`, {
-                id: section.id,
-                slug: section.slug,
-                subsections_count: section.subsections?.length || 0,
-                subsections: section.subsections,
-            });
         });
     }, [sections, sectionsLoading, error]);
 
@@ -56,9 +79,7 @@ const Navbar = () => {
             };
         });
 
-        console.log('🎯 Nav Items created:', items);
         items.forEach(item => {
-            console.log(`  ${item.name}: hasDropdown=${item.hasDropdown}, subsections=${item.subsections.length}`);
         });
 
         return items;
@@ -129,7 +150,6 @@ const Navbar = () => {
     };
 
     const handleMouseEnter = (itemName: string) => {
-        console.log('🖱️ Mouse enter:', itemName);
         if (dropdownTimeoutRef.current) {
             clearTimeout(dropdownTimeoutRef.current);
         }
@@ -137,7 +157,6 @@ const Navbar = () => {
     };
 
     const handleMouseLeave = () => {
-        console.log('🖱️ Mouse leave');
         dropdownTimeoutRef.current = setTimeout(() => {
             setActiveDropdown(null);
         }, 150);
@@ -156,16 +175,13 @@ const Navbar = () => {
     );
 
     const DesktopDropdown = ({ item }: { item: typeof navItems[0] }) => {
-        console.log('📋 DesktopDropdown - Rendering for:', item.name, 'Subsections:', item.subsections.length);
         
         if (!item.subsections || item.subsections.length === 0) {
-            console.log('❌ No subsections for', item.name);
             return null;
         }
 
         // Sort subsections by display_order
         const sortedSubsections = [...item.subsections].sort((a, b) => a.display_order - b.display_order);
-        console.log('✅ Rendering dropdown with', sortedSubsections.length, 'subsections');
 
         return (
             <div
@@ -286,12 +302,45 @@ const Navbar = () => {
                 <div className="hidden lg:block w-full bg-gradient-to-r from-[#1D9AEC] to-[#1BC0A8] py-1" style={{ fontFamily: "var(--font-ibm)" }}>
                     <div className="max-w-full px-4 md:px-8 lg:px-14 mx-auto flex justify-between items-center">
                         <div className="flex items-center gap-2">
-                            <a href="/login" className="px-2 py-1 bg-transparent text-white rounded-lg text-[10px] font-bold border border-white hover:bg-white hover:text-[#1D9AEC] transition-colors">
-                                LOGIN
-                            </a>
-                            <a href="/sign-up" className="px-2 py-1 bg-white text-[#1D9AEC] rounded-lg text-[10px] font-bold border border-white hover:bg-transparent hover:text-white transition-colors">
-                                SIGNUP
-                            </a>
+                            {loggedInUser ? (
+                                <div className="relative" ref={userMenuRef}>
+                                    <button
+                                        onClick={() => setUserMenuOpen(!userMenuOpen)}
+                                        className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/20 transition-colors"
+                                    >
+                                        <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
+                                            <span className="text-[#1D9AEC] text-xs font-bold">
+                                                {loggedInUser.name.charAt(0).toUpperCase()}
+                                            </span>
+                                        </div>
+                                        <span className="text-white text-[10px] font-semibold max-w-[80px] truncate">
+                                            {loggedInUser.name.split(' ')[0]}
+                                        </span>
+                                    </button>
+                                    {userMenuOpen && (
+                                        <div className="absolute left-0 top-full mt-1 bg-white rounded-xl shadow-lg border border-gray-100 py-2 min-w-[150px] z-50">
+                                            <p className="px-4 py-2 text-xs text-gray-500 border-b border-gray-100 truncate font-medium">
+                                                {loggedInUser.name}
+                                            </p>
+                                            <button
+                                                onClick={handleLogout}
+                                                className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                                            >
+                                                Logout
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            ) : (
+                                <>
+                                    <a href="/login" className="px-2 py-1 bg-transparent text-white rounded-lg text-[10px] font-bold border border-white hover:bg-white hover:text-[#1D9AEC] transition-colors">
+                                        LOGIN
+                                    </a>
+                                    <a href="/sign-up" className="px-2 py-1 bg-white text-[#1D9AEC] rounded-lg text-[10px] font-bold border border-white hover:bg-transparent hover:text-white transition-colors">
+                                        SIGNUP
+                                    </a>
+                                </>
+                            )}
                         </div>
                         <div className="flex items-center gap-3">
                             {socialLinks.map(({ Icon, url, bgColor, gradient }, index) => (
@@ -377,13 +426,36 @@ const Navbar = () => {
                                     ))
                                 )}
                             </div>
-                            <div className="flex items-center gap-3 mt-4 pt-4 border-t border-gray-100">
-                                <a href="/login" className="flex-1 px-4 py-2.5 bg-transparent text-center text-black rounded-lg font-medium text-sm border border-black hover:bg-gray-100 transition-colors">
-                                    LOGIN
-                                </a>
-                                <a href="/sign-up" className="flex-1 px-4 py-2.5 bg-gradient-to-r from-[#1D9AEC] to-[#1BC0A8] text-center text-white rounded-lg font-medium text-sm hover:opacity-90 transition-opacity">
-                                    SIGNUP
-                                </a>
+                            <div className="mt-4 pt-4 border-t border-gray-100">
+                                {loggedInUser ? (
+                                    <div className="flex flex-col gap-2">
+                                        <div className="flex items-center gap-3 px-2 py-2 bg-gray-50 rounded-lg">
+                                            <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#1D9AEC] to-[#1BC0A8] flex items-center justify-center shrink-0">
+                                                <span className="text-white text-sm font-bold">
+                                                    {loggedInUser.name.charAt(0).toUpperCase()}
+                                                </span>
+                                            </div>
+                                            <span className="text-gray-800 font-medium text-sm truncate">
+                                                {loggedInUser.name}
+                                            </span>
+                                        </div>
+                                        <button
+                                            onClick={handleLogout}
+                                            className="w-full px-4 py-2.5 bg-red-50 text-red-600 text-center rounded-lg font-medium text-sm border border-red-200 hover:bg-red-100 transition-colors"
+                                        >
+                                            Logout
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div className="flex items-center gap-3">
+                                        <a href="/login" className="flex-1 px-4 py-2.5 bg-transparent text-center text-black rounded-lg font-medium text-sm border border-black hover:bg-gray-100 transition-colors">
+                                            LOGIN
+                                        </a>
+                                        <a href="/sign-up" className="flex-1 px-4 py-2.5 bg-gradient-to-r from-[#1D9AEC] to-[#1BC0A8] text-center text-white rounded-lg font-medium text-sm hover:opacity-90 transition-opacity">
+                                            SIGNUP
+                                        </a>
+                                    </div>
+                                )}
                             </div>
                             <div className="flex items-center justify-center gap-4 mt-4 pt-4 border-t border-gray-100">
                                 {socialLinks.map(({ Icon, url, bgColor, gradient }, index) => (

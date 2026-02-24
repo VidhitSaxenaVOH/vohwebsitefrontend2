@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation';
+export default function Page() { notFound(); }
 // import React from 'react'
 // import PartnershipOpportunities from '../home/components/PartnershipOpportunities'
 // import Heading from '../podcast/components/Heading'

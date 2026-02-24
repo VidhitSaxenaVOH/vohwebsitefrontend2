@@ -11,9 +11,9 @@ import React from "react";
 import Image from "next/image";
 import CategoryHero from "../components/CategoryHero";
 import NewsGrid from "../components/NewsGrid";
-import NewsTicker from "@/app/home/components/NewsTicker";
+import NewsTicker from "@/app/Home/components/NewsTicker";
 import NewsletterSubscription from "../components/NewsletterSubscription";
-import WhyChooseUs from "@/app/home/components/WhyChooseUs";
+import WhyChooseUs from "@/app/Home/components/WhyChooseUs";
 import { newsApi } from "@/services/api/news.api";
 import { sectionsApi } from "@/services/api/sections.api";
 import { notFound } from "next/navigation";
@@ -26,13 +26,12 @@ interface CategoryPageProps {
 export default async function CategoryPage({ params }: CategoryPageProps) {
   const { category } = await params;
 
-  console.log('🔍 Category page - slug:', category);
 
   // Step 1: Get all sections with subsections
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
   
   // Step 2: Try to find as a section first
-  const section = sectionsResponse.sections.find(
+  const section = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === category.toLowerCase()
   );
 
@@ -51,18 +50,15 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         if (foundSubsection) {
           subsection = foundSubsection;
           parentSection = sec;
-          console.log('✅ Found as subsection:', subsection.name, 'under', parentSection.name);
           break;
         }
       }
     }
   } else {
-    console.log('✅ Found as section:', section.name);
   }
 
   // If neither section nor subsection found
   if (!section && !subsection) {
-    console.error('❌ Category not found:', category);
     notFound();
   }
 
@@ -72,21 +68,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   if (subsection && parentSection) {
     // It's a subsection - fetch news by subsection
-    console.log('📰 Fetching news for subsection:', subsection.id);
     const newsResponse = await newsApi.getNewsBySubsection(subsection.id, {
       limit: 20,
       status: 'published'
     });
-    allNews = newsResponse.news;
+    allNews = newsResponse.news ?? [];
     pageTitle = subsection.name;
   } else if (section) {
     // It's a section - fetch news by section
-    console.log('📰 Fetching news for section:', section.id);
     const newsResponse = await newsApi.getNewsBySection(section.id, {
       limit: 20,
       status: 'published'
     });
-    allNews = newsResponse.news;
+    allNews = newsResponse.news ?? [];
     pageTitle = section.name;
   }
 
@@ -114,18 +108,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     );
   }
 
-  console.log('✅ Fetched', allNews.length, 'news articles');
 
   // Fetch trending news for sidebar
-  console.log('📰 Fetching trending news...');
   const trendingResponse = await newsApi.getTrendingNews(4, category);
-  console.log('Tred', trendingResponse);
 // HARD FILTER trending here
-const trendingNews = trendingResponse.news
+const trendingNews = (trendingResponse.news ?? [])
   .filter((item) => item.is_trending)
   .slice(0, 4);
 
-  console.log('✅ Trending news:', trendingNews.length, 'articles');
 
   // Transform API data to component format
   // Pass pageTitle so subsection pages show correct category name
@@ -136,12 +126,6 @@ const trendingNews = trendingResponse.news
   const heroNews = transformedNews[0];           // First item for hero
   const gridNews = transformedNews.slice(1);     // Rest for grid (no need to skip for related news)
 
-  console.log('📊 Data split:', {
-    hero: heroNews ? 'Yes' : 'No',
-    trending: transformedTrending.length,
-    grid: gridNews.length,
-    category: pageTitle  // ← This should now show "Finance" for subsections
-  });
 
   return (
     <>
@@ -239,7 +223,7 @@ export async function generateMetadata({ params }: CategoryPageProps) {
   
   // Try section first
   // eslint-disable-next-line prefer-const
-  let section = sectionsResponse.sections.find(
+  let section = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === category.toLowerCase()
   );
 
@@ -273,27 +257,24 @@ export async function generateMetadata({ params }: CategoryPageProps) {
 
 // Generate static params for build time
 export async function generateStaticParams() {
-  const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  
-  const params: { category: string; }[] = [];
+  try {
+    const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
 
-  // Add all sections
-  sectionsResponse.sections.forEach((section) => {
-    params.push({
-      category: section.slug,
+    const params: { category: string }[] = [];
+
+    sectionsResponse.sections.forEach((section) => {
+      params.push({ category: section.slug });
+
+      if (section.subsections && section.subsections.length > 0) {
+        section.subsections.forEach((subsection) => {
+          params.push({ category: subsection.slug });
+        });
+      }
     });
 
-    // Add all subsections
-    if (section.subsections && section.subsections.length > 0) {
-      section.subsections.forEach((subsection) => {
-        params.push({
-          category: subsection.slug,
-        });
-      });
-    }
-  });
-
-  console.log('📋 Generated static params:', params.length, 'routes');
-  
-  return params;
+    return params;
+  } catch {
+    // API unavailable at build time — pages will render dynamically at runtime
+    return [];
+  }
 }

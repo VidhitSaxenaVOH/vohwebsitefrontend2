@@ -111,6 +111,12 @@ export default function WebStoriesCarousel({ stories }: WebStoriesCarouselProps)
   const prevSlide = () =>
     setCurrentIndex((prev) => (prev <= 0 ? stories.length - 1 : prev - 1));
 
+  // Auto-advance every 4 seconds
+  useEffect(() => {
+    const interval = setInterval(nextSlide, 4000);
+    return () => clearInterval(interval);
+  }, [stories.length]);
+
   // Get visible items for 3D carousel (5 items: -2, -1, 0, 1, 2)
   const getVisibleItems = () => {
     const items = [];
@@ -127,20 +133,20 @@ export default function WebStoriesCarousel({ stories }: WebStoriesCarouselProps)
 
   // Get card styles based on position and screen size
   const getCardStyles = (position: number) => {
-    // Mobile
+    // Mobile — center card full, ±1 peek from edges, ±2 hidden
     if (screenSize === 'mobile') {
       switch (position) {
         case -2:
           return {
-            transform: "translateX(-85%) scaleX(0.65) scaleY(0.8)",
-            opacity: 0.3,
-            zIndex: 1,
+            transform: "translateX(-220%) scale(0.5)",
+            opacity: 0,
+            zIndex: 0,
           };
         case -1:
           return {
-            transform: "translateX(-55%) scaleX(0.8) scaleY(0.9)",
-            opacity: 0.6,
-            zIndex: 2,
+            transform: "translateX(-108%) scale(0.88)",
+            opacity: 0.65,
+            zIndex: 1,
           };
         case 0:
           return {
@@ -150,15 +156,15 @@ export default function WebStoriesCarousel({ stories }: WebStoriesCarouselProps)
           };
         case 1:
           return {
-            transform: "translateX(55%) scaleX(0.8) scaleY(0.9)",
-            opacity: 0.6,
-            zIndex: 2,
+            transform: "translateX(108%) scale(0.88)",
+            opacity: 0.65,
+            zIndex: 1,
           };
         case 2:
           return {
-            transform: "translateX(85%) scaleX(0.65) scaleY(0.8)",
-            opacity: 0.3,
-            zIndex: 1,
+            transform: "translateX(220%) scale(0.5)",
+            opacity: 0,
+            zIndex: 0,
           };
         default:
           return {
@@ -253,11 +259,11 @@ export default function WebStoriesCarousel({ stories }: WebStoriesCarouselProps)
   };
 
   return (
-    <section className="w-full py-0">
+    <section className="w-full py-0 overflow-hidden">
       {/* Dark background container - Full width for all screens */}
       <div className="relative">
         {/* Carousel Container */}
-        <div className="relative h-80 sm:h-[380px] md:h-[420px] lg:h-[400px] xl:h-[480px]">
+        <div className="relative h-[340px] sm:h-[380px] md:h-[420px] lg:h-[400px] xl:h-[480px]">
           {/* Navigation Arrow - Left */}
           <button
             onClick={prevSlide}
@@ -290,8 +296,8 @@ export default function WebStoriesCarousel({ stories }: WebStoriesCarouselProps)
               return (
                 <div
                   key={`${item.originalIndex}-${item.position}`}
-                  className="absolute 
-                    w-[180px] h-[280px]
+                  className="absolute
+                    w-[200px] h-[300px]
                     sm:w-[220px] sm:h-80
                     md:w-[260px] md:h-[360px]
                     lg:w-[260px] lg:h-[420px]

@@ -1,74 +1,44 @@
-/**
- * Daily Broadcast Landing Page - Server Component
- * Path: app/voh-tv/daily-broadcast/page.tsx
- */
-
-import React from 'react';
 import { newsApi } from '@/services/api/news.api';
 import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
-import DailyBroadcastClient from './ExpertSpeaksClient';
+import ExpertSpeaksClient from './ExpertSpeaksClient';
 
-export default async function DailyBroadcastPage() {
-  console.log('📊 Loading Daily Broadcast page...');
+export const dynamic = 'force-dynamic';
 
-  // Step 1: Get VOH-TV section and find Daily Broadcast subsection
+export default async function ExpertSpeaksPage() {
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  const vohTVSection = sectionsResponse.sections.find(
+  const vohTVSection = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === 'voh-tv'
   );
 
-  if (!vohTVSection) {
-    console.error('❌ VOH-TV section not found');
-    notFound();
-  }
+  if (!vohTVSection) notFound();
+  if (!vohTVSection.subsections || vohTVSection.subsections.length === 0) notFound();
 
-  if (!vohTVSection.subsections || vohTVSection.subsections.length === 0) {
-    console.error('❌ VOH-TV has no subsections!');
-    notFound();
-  }
-
-  // Find Daily Broadcast subsection
-  const dailyBroadcastSubsection = vohTVSection.subsections?.find(
+  const expertSpeaksSubsection = vohTVSection.subsections.find(
     (ss) => ss.slug.toLowerCase() === 'expert-speaks'
   );
 
-  if (!dailyBroadcastSubsection) {
-    console.error('❌ Daily Broadcast subsection not found');
-    console.error('   Available subsections:', vohTVSection.subsections?.map(ss => ss.slug));
-    notFound();
-  }
+  if (!expertSpeaksSubsection) notFound();
 
-  console.log('✅ Daily Broadcast subsection found:', dailyBroadcastSubsection.name, '(id:', dailyBroadcastSubsection.id + ')');
-
-  // Step 2: Fetch all Daily Broadcast videos
-  const videosResponse = await newsApi.getNewsBySubsection(dailyBroadcastSubsection.id, {
-    limit: 20,
-    status: 'published'
+  const videosResponse = await newsApi.getNewsBySubsection(expertSpeaksSubsection.id, {
+    limit: 50,
+    status: 'published',
   });
 
-  const allVideos = videosResponse.news;
-  console.log('✅ Fetched', allVideos.length, 'Daily Broadcast videos');
+  const transformedVideos = transformNewsArray(videosResponse.news ?? [], 'Expert Speaks');
 
-  // Step 3: Transform data
-  const transformedVideos = transformNewsArray(allVideos, 'Daily Broadcast');
-
-  console.log('📊 Total videos:', transformedVideos.length);
-
-  // Pass all videos to client component
-  return <DailyBroadcastClient videos={transformedVideos} />;
+  return <ExpertSpeaksClient videos={transformedVideos} />;
 }
 
-// Generate metadata for SEO
 export async function generateMetadata() {
   return {
-    title: 'Daily Broadcast - VOH-TV | Voice of Healthcare',
-    description: 'Watch daily healthcare broadcasts, virtual sessions, and expert discussions on the latest healthcare topics from Voice of Healthcare.',
-    keywords: 'daily broadcast, healthcare videos, virtual sessions, medical broadcasts',
+    title: 'Expert Speaks - VOH-TV | Voice of Healthcare',
+    description: 'Watch expert interviews, thought leadership discussions, and educational sessions from leading healthcare professionals on Voice of Healthcare TV.',
+    keywords: 'expert speaks, healthcare experts, medical interviews, healthcare thought leaders',
     openGraph: {
-      title: 'Daily Broadcast - VOH-TV',
-      description: 'Daily healthcare broadcasts and expert discussions',
+      title: 'Expert Speaks - VOH-TV',
+      description: 'Expert healthcare interviews and thought leadership',
     },
   };
 }

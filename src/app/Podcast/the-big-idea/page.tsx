@@ -10,22 +10,21 @@ import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import TheBigIdeaClient from './TheBigIdeaClient';
 
+export const dynamic = 'force-dynamic';
+
 export default async function TheBigIdeaPage() {
-  console.log('📊 Loading The Big Idea page...');
 
   // Step 1: Get Podcast section and find The Big Idea subsection
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  const podcastSection = sectionsResponse.sections.find(
+  const podcastSection = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === 'podcast'
   );
 
   if (!podcastSection) {
-    console.error('❌ Podcast section not found');
     notFound();
   }
 
   if (!podcastSection.subsections || podcastSection.subsections.length === 0) {
-    console.error('❌ Podcast has no subsections!');
     notFound();
   }
 
@@ -35,12 +34,9 @@ export default async function TheBigIdeaPage() {
   );
 
   if (!bigIdeaSubsection) {
-    console.error('❌ The Big Idea subsection not found');
-    console.error('   Available subsections:', podcastSection.subsections?.map(ss => ss.slug));
     notFound();
   }
 
-  console.log('✅ The Big Idea subsection found:', bigIdeaSubsection.name, '(id:', bigIdeaSubsection.id + ')');
 
   // Step 2: Fetch all The Big Idea content
   const contentResponse = await newsApi.getNewsBySubsection(bigIdeaSubsection.id, {
@@ -48,13 +44,11 @@ export default async function TheBigIdeaPage() {
     status: 'published'
   });
 
-  const allContent = contentResponse.news;
-  console.log('✅ Fetched', allContent.length, 'The Big Idea episodes');
+  const allContent = contentResponse.news ?? [];
 
   // Step 3: Transform data
   const transformedContent = transformNewsArray(allContent, 'The Big Idea');
 
-  console.log('📊 Total episodes:', transformedContent.length);
 
   // Pass all content to client component
   return <TheBigIdeaClient episodes={transformedContent} />;

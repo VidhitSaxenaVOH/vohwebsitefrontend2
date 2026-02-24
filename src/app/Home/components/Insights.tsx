@@ -7,18 +7,13 @@ import Link from 'next/link'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { useNewsBySection } from '@/hooks/useNews'
+import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for Insights
 const INSIGHTS_SECTION_ID = 9;
 
-// Format API date to "06, Nov 2025"
-const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  const day = date.getDate().toString().padStart(2, '0');
-  const month = date.toLocaleString('en-US', { month: 'short' });
-  const year = date.getFullYear();
-  return `${day}, ${month} ${year}`;
-};
+
+
 
 const Insights = () => {
   // Fetch insights from API
@@ -82,7 +77,7 @@ const Insights = () => {
     item.subtitle ||
     item.seo_description ||
     'Discover the latest insights and analysis.',
-  date: formatDate(item.date),
+  date: item.date,
   author: item.author_name || 'VOH Network',
 
   // ✅ ALWAYS prefer backend canonical URL
@@ -151,7 +146,7 @@ const Insights = () => {
             {insights.slice(0, 4).map((insight) => (
               <Link
                 key={`mobile-${insight.id}`}
-                href={insight.url}
+                href={insight.url || '#'}
                 className="group block"
               >
                 <div className="bg-transparent overflow-hidden">
@@ -168,9 +163,10 @@ const Insights = () => {
                   {/* Content */}
                   <div className="py-2 sm:py-3">
                     <div className="flex items-center gap-1 text-xs sm:text-xs text-gray-500 mb-1">
-                      <span className="font-medium">Date</span>
-                      <span>{insight.date}</span>
-                    </div>
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={insight.date} />
+</div>
+
 
                     <h3 className="text-sm sm:text-sm md:text-base font-bold text-gray-900 mb-1 sm:mb-2 line-clamp-3 group-hover:text-[#00A7B5] transition-colors leading-tight">
                       {insight.title}
@@ -189,7 +185,7 @@ const Insights = () => {
           <div className="flex justify-center mt-6 md:mt-8">
             <Link
               href="/Insights"
-              className="px-8 sm:px-10 py-2.5 sm:py-3 bg-gray-800 text-white text-sm sm:text-base font-semibold rounded-full hover:bg-gray-700 transition-colors shadow-md"
+              className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
             >
               See More
             </Link>
@@ -218,7 +214,7 @@ const Insights = () => {
                     key={`desktop-${insight.id}`}
                     className="flex-[0_0_calc(25%-18px)] min-w-0"
                   >
-                    <Link href={insight.url} className="group block">
+                    <Link href={insight.url || '#'} className="group block">
                       <div className="bg-transparent overflow-hidden transition-shadow duration-300">
                         {/* Image */}
                         <div className="rounded-lg shadow-md relative aspect-video overflow-hidden bg-gray-100">
@@ -234,7 +230,7 @@ const Insights = () => {
                         <div className="py-4">
                           <div className="flex items-center gap-2 text-sm text-gray-600 mb-0">
                             <span className="font-medium">Date</span>
-                            <span>{insight.date}</span>
+                            <SafeDate dateString={insight.date} />
                           </div>
 
                           <h3 className="text-lg font-bold text-gray-900 mb-3 line-clamp-3 group-hover:text-[#00A7B5] transition-colors">

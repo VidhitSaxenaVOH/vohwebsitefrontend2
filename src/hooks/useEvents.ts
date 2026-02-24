@@ -34,7 +34,6 @@ export const useEvents = (params?: GetEventsParams): UseEventsReturn => {
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch events';
       setError(errorMessage);
-      console.error('Error fetching events:', err);
     } finally {
       setLoading(false);
     }

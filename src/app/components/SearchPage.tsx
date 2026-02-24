@@ -118,14 +118,8 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
             setResults(response.results);
             setTotal(response.total);
             
-            console.log('📊 Search results:', {
-                total: response.total,
-                results: response.results.length,
-                query: response.query
-            });
 
         } catch (err: any) {
-            console.error('❌ Search error:', err);
             setError(err.message || 'Failed to search. Please try again.');
             setResults([]);
             setTotal(0);

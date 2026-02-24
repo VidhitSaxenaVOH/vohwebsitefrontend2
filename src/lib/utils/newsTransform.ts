@@ -15,16 +15,7 @@ export interface NewsItem {
   url: string;      // ✅ Full URL from backend (lowercase)
 }
 
-/**
- * Format date to match existing format: "06, Nov 2025"
- */
-export const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  const day = date.getDate().toString().padStart(2, '0');
-  const month = date.toLocaleString('en-US', { month: 'short' });
-  const year = date.getFullYear();
-  return `${day}, ${month} ${year}`;
-};
+
 
 /**
  * Get category name from sections array (for display)
@@ -75,7 +66,7 @@ export const transformToNewsItem = (item: News, categoryName?: string): NewsItem
     id: item.id,
     title: item.title,
     category: categoryName || getCategory(item), // Display name: "Diagnostics"
-    date: formatDate(item.date),
+    date: item.date,
     image: item.hero_image || '/placeholder-news.png',
     url: url  // ✅ Backend URL with lowercase slugs
   };
@@ -86,6 +77,6 @@ export const transformToNewsItem = (item: News, categoryName?: string): NewsItem
  * @param news - Array of news from API
  * @param categoryName - Optional category name to use for all items (for subsection pages)
  */
-export const transformNewsArray = (news: News[], categoryName?: string): NewsItem[] => {
-  return news.map(item => transformToNewsItem(item, categoryName));
+export const transformNewsArray = (news: News[] | null | undefined, categoryName?: string): NewsItem[] => {
+  return (news ?? []).map(item => transformToNewsItem(item, categoryName));
 };

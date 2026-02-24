@@ -4,6 +4,7 @@ import Heading from '@/app/components/heading'
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import SafeDate from '@/app/components/SafeDate'
 
 interface PodcastEpisode {
   id: number
@@ -80,17 +81,7 @@ const Podcast = () => {
   const getPreviousIndex = () => (activeIndex - 1 + episodes.length) % episodes.length
   const getNextIndex = () => (activeIndex + 1) % episodes.length
 
-  // Format date for mobile display
-  const formatDateMobile = (dateStr: string) => {
-    const parts = dateStr.split(' ')
-    return {
-      day: parts[0],
-      monthYear: parts.slice(1).join(' ')
-    }
-  }
-
-  const activeDateFormatted = formatDateMobile(episodes[activeIndex].date)
-
+  
   return (
     <section className=''>
       <div className="py-4 md:py-6 md:pt-4 bg-white">
@@ -165,10 +156,10 @@ const Podcast = () => {
                 <div className="bg-linear-to-r from-[#00A7B5] to-[#00BCC9] rounded-2xl sm:rounded-3xl px-3 sm:px-4 py-3 sm:py-4 shadow-lg">
                   <div className="flex items-center gap-3 sm:gap-4">
                     {/* Date - Left */}
-                    <div className="shrink-0 text-white text-center border-r border-white/30 pr-3 sm:pr-4">
-                      <div className="text-lg sm:text-xl font-bold leading-tight">{activeDateFormatted.day}</div>
-                      <div className="text-[10px] sm:text-xs text-white/90 leading-tight">{activeDateFormatted.monthYear}</div>
-                    </div>
+                   <div className="shrink-0 text-white text-center border-r border-white/30 pr-3 sm:pr-4 text-sm sm:text-base font-semibold">
+  <SafeDate dateString={episodes[activeIndex].date} />
+</div>
+
 
                     {/* Title - Center */}
                     <div className="flex-1 min-w-0">
@@ -283,8 +274,9 @@ const Podcast = () => {
                         {episodes[activeIndex].title}
                       </h3>
                       <p className="text-sm text-white/90">
-                        {episodes[activeIndex].date}
-                      </p>
+  <SafeDate dateString={episodes[activeIndex].date} />
+</p>
+
                     </div>
                     <Link
                       href={episodes[activeIndex].url}

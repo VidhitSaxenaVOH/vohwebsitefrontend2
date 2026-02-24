@@ -26,17 +26,11 @@ export const useSections = (params?: GetSectionsParams): UseSectionsReturn => {
       setLoading(true);
       setError(null);
 
-      console.log('🔄 Fetching sections with params:', params);
       const response = await sectionsApi.getAllSections(params);
-      
-      console.log('📦 Received sections:', response.sections);
-      console.log('📊 Sections with subsections:', response.sections.filter(s => s.subsections && s.subsections.length > 0));
-      
-      setSections(response.sections);
+      setSections(response.sections ?? []);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch sections';
       setError(errorMessage);
-      console.error('❌ Error fetching sections:', err);
     } finally {
       setLoading(false);
     }

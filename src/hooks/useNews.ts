@@ -35,17 +35,12 @@ export const useNews = (params?: GetNewsParams): UseNewsReturn => {
       setLoading(true);
       setError(null);
 
-      console.log('🔄 Fetching news with params:', params);
       const response = await newsApi.getAllNews(params);
-      
-      console.log('📦 Received news:', response.news.length, 'articles');
-      
       setNews(response.news);
       setTotal(response.total);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch news';
       setError(errorMessage);
-      console.error('❌ Error fetching news:', err);
     } finally {
       setLoading(false);
     }
@@ -109,18 +104,13 @@ export const useNewsBySection = (
       setLoading(true);
       setError(null);
 
-      console.log('🔄 Fetching news for section:', sectionId);
       const response = await newsApi.getNewsBySection(sectionId, params);
-      
-      console.log('📦 Received news for section:', response.section.name, '-', response.news.length, 'articles');
-      
       setNews(response.news);
       setTotal(response.total);
       setSectionName(response.section.name);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch news by section';
       setError(errorMessage);
-      console.error('❌ Error fetching news by section:', err);
     } finally {
       setLoading(false);
     }

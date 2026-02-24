@@ -20,22 +20,13 @@ interface PodcastVideoPageProps {
 export default async function VOHTVVideoPage({ params }: PodcastVideoPageProps) {
   const { subsection, slug } = await params;
 
-  console.log('📊 Loading VOH-TV video:', { subsection, slug });
 
   // Fetch article by slug
   const article = await newsApi.getNewsBySlug(slug);
 
-  console.log('✅ Article loaded:', {
-    id: article.id,
-    title: article.title,
-    type: article.news_type,
-    sections: article.sections.map(s => s.slug),
-    subsections: article.subsections?.map(ss => ss.slug)
-  });
 
   // Verify article is published
   if (article.status !== 'published') {
-    console.log('❌ Article not published');
     notFound();
   }
 
@@ -45,7 +36,6 @@ export default async function VOHTVVideoPage({ params }: PodcastVideoPageProps) 
   );
 
   if (!isVOHTV) {
-    console.log('❌ Article does not belong to VOH-TV section');
     notFound();
   }
 
@@ -56,17 +46,13 @@ export default async function VOHTVVideoPage({ params }: PodcastVideoPageProps) 
   );
 
   if (!belongsToSubsection) {
-    console.log('❌ Article does not belong to subsection:', subsection);
-    console.log('   Article subsections:', article.subsections?.map(ss => ss.slug));
     notFound();
   }
 
   // Verify this is a video type article
   if (article.news_type !== 'video') {
-    console.log('⚠️ Warning: Article is not a video type, but rendering with VideoContentLayout');
   }
 
-  console.log('✅ Rendering VOH-TV video with VideoContentLayout');
 
   // All VOH-TV content uses VideoContentLayout
   return <VideoContentLayout content={article} />;

@@ -41,8 +41,7 @@ export interface ContentBlock {
   news_id: number;
   block_type: string;
   content: string | null;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  metadata: any;
+  metadata: Record<string, unknown> | null;
   display_order: number;
   created_at?: string;
 }

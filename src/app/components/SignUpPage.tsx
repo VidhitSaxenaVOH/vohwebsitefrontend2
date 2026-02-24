@@ -4,71 +4,126 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaGoogle, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { authApi } from '@/services/api/auth.api';
 import { signInWithGoogle } from '@/lib/firebase';
 
+const getPasswordStrength = (pw: string): { label: string; color: string; width: string } => {
+    if (!pw) return { label: '', color: '', width: '0%' };
+    const hasLetter = /[a-zA-Z]/.test(pw);
+    const hasNumber = /[0-9]/.test(pw);
+    const hasSpecial = /[^a-zA-Z0-9]/.test(pw);
+    if (pw.length >= 8 && hasLetter && hasNumber && hasSpecial) {
+        return { label: 'Strong', color: 'bg-green-500', width: '100%' };
+    }
+    if (pw.length >= 6 && ((hasLetter && hasNumber) || hasSpecial)) {
+        return { label: 'Medium', color: 'bg-yellow-400', width: '66%' };
+    }
+    return { label: 'Weak', color: 'bg-red-500', width: '33%' };
+};
+
 const SignUpPage = () => {
     const router = useRouter();
-    
+
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
         password: '',
+        confirmPassword: '',
+    });
+    const [fieldErrors, setFieldErrors] = useState({
+        fullName: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
     });
     const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [agreeToTerms, setAgreeToTerms] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    const strength = getPasswordStrength(formData.password);
+
+    const validators = {
+        fullName: (v: string) => {
+            if (!v.trim()) return 'Full name is required';
+            if (v.trim().length < 2) return 'Name must be at least 2 characters';
+            return '';
+        },
+        email: (v: string) => {
+            if (!v) return 'Email is required';
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Enter a valid email address';
+            return '';
+        },
+        password: (v: string) => {
+            if (!v) return 'Password is required';
+            if (v.length < 6) return 'Password must be at least 6 characters';
+            return '';
+        },
+        confirmPassword: (v: string, pw: string) => {
+            if (!v) return 'Please confirm your password';
+            if (v !== pw) return 'Passwords do not match';
+            return '';
+        },
+    };
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
-        // Clear error when user starts typing
+        setFormData(prev => ({ ...prev, [name]: value }));
         if (error) setError(null);
+        if (fieldErrors[name as keyof typeof fieldErrors]) {
+            setFieldErrors(prev => ({ ...prev, [name]: '' }));
+        }
+    };
+
+    const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+        if (name === 'fullName') {
+            setFieldErrors(prev => ({ ...prev, fullName: validators.fullName(value) }));
+        } else if (name === 'email') {
+            setFieldErrors(prev => ({ ...prev, email: validators.email(value) }));
+        } else if (name === 'password') {
+            setFieldErrors(prev => ({ ...prev, password: validators.password(value) }));
+        } else if (name === 'confirmPassword') {
+            setFieldErrors(prev => ({ ...prev, confirmPassword: validators.confirmPassword(value, formData.password) }));
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Clear previous errors
-        setError(null);
+        const errs = {
+            fullName: validators.fullName(formData.fullName),
+            email: validators.email(formData.email),
+            password: validators.password(formData.password),
+            confirmPassword: validators.confirmPassword(formData.confirmPassword, formData.password),
+        };
+        if (Object.values(errs).some(Boolean)) {
+            setFieldErrors(errs);
+            return;
+        }
 
-        // Validation
         if (!agreeToTerms) {
             setError('Please agree to the terms of use and privacy policy');
             return;
         }
 
-        if (formData.password.length < 6) {
-            setError('Password must be at least 6 characters');
-            return;
-        }
-
+        setError(null);
         setIsLoading(true);
 
         try {
-            // Call signup API
-            const response = await authApi.signup({
+            await authApi.signup({
                 name: formData.fullName,
                 email: formData.email,
                 password: formData.password,
             });
 
-            console.log('✅ Signup successful:', response);
-
-            // Show success message
-            alert('Account created successfully! Redirecting to home...');
-
-            // Redirect to home page or dashboard
             router.push('/');
 
-        } catch (err: any) {
-            console.error('❌ Signup error:', err);
-            setError(err.message || 'Failed to create account. Please try again.');
+        } catch (err: unknown) {
+            const apiErr = err as { message?: string };
+            setError(apiErr.message || 'Failed to create account. Please try again.');
         } finally {
             setIsLoading(false);
         }
@@ -79,21 +134,17 @@ const SignUpPage = () => {
         setIsLoading(true);
 
         try {
-            // Step 1: Firebase Google popup
             const { idToken, user } = await signInWithGoogle();
 
-            // Step 2: Send token to backend
-            const response = await authApi.googleAuth({
+            await authApi.googleAuth({
                 id_token: idToken,
                 name: user.name,
                 email: user.email,
                 photo: user.photo,
             });
 
-            console.log('✅ Google signup successful:', response);
             router.push('/');
         } catch (err: unknown) {
-            console.error('❌ Google signup error:', err);
             const firebaseErr = err as { code?: string; message?: string };
             if (firebaseErr.code === 'auth/popup-closed-by-user') {
                 setError('Sign-in popup was closed. Please try again.');
@@ -116,18 +167,17 @@ const SignUpPage = () => {
                         Sign Up
                     </h1>
 
-                    {/* Social Sign Up Buttons */}
+                    {/* Social Sign Up */}
                     <div className="flex gap-4 mb-6" style={{ fontFamily: "var(--font-poppins)" }}>
                         <button
                             type="button"
                             onClick={handleGoogleSignUp}
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors"
+                            disabled={isLoading}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] hover:bg-[#CECECE] rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <FaGoogle className="w-5 h-5 text-[#4285F4]" />
-                            <span className="text-sm font-medium text-gray-700">Google</span>
+                            <span className="text-sm font-medium text-gray-700">Continue with Google</span>
                         </button>
-
-                        
                     </div>
 
                     {/* Divider */}
@@ -137,7 +187,7 @@ const SignUpPage = () => {
                         <div className="flex-1 h-px bg-gray-300"></div>
                     </div>
 
-                    {/* Error Message */}
+                    {/* Global Error */}
                     {error && (
                         <div className="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
                             <div className="flex items-start gap-2">
@@ -162,11 +212,16 @@ const SignUpPage = () => {
                                 name="fullName"
                                 value={formData.fullName}
                                 onChange={handleChange}
+                                onBlur={handleBlur}
                                 placeholder="John Doe"
-                                required
                                 disabled={isLoading}
-                                className="w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className={`w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all ${
+                                    fieldErrors.fullName ? 'ring-2 ring-red-400 bg-red-50' : 'focus:ring-[#1CB3C2]'
+                                }`}
                             />
+                            {fieldErrors.fullName && (
+                                <FieldError message={fieldErrors.fullName} />
+                            )}
                         </div>
 
                         {/* Email Address */}
@@ -180,11 +235,16 @@ const SignUpPage = () => {
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
+                                onBlur={handleBlur}
                                 placeholder="example@gmail.com"
-                                required
                                 disabled={isLoading}
-                                className="w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
+                                className={`w-full px-4 py-2.5 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all ${
+                                    fieldErrors.email ? 'ring-2 ring-red-400 bg-red-50' : 'focus:ring-[#1CB3C2]'
+                                }`}
                             />
+                            {fieldErrors.email && (
+                                <FieldError message={fieldErrors.email} />
+                            )}
                         </div>
 
                         {/* Password */}
@@ -199,11 +259,12 @@ const SignUpPage = () => {
                                     name="password"
                                     value={formData.password}
                                     onChange={handleChange}
+                                    onBlur={handleBlur}
                                     placeholder="••••••••"
-                                    required
-                                    minLength={6}
                                     disabled={isLoading}
-                                    className="w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CB3C2] focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className={`w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all ${
+                                        fieldErrors.password ? 'ring-2 ring-red-400 bg-red-50' : 'focus:ring-[#1CB3C2]'
+                                    }`}
                                 />
                                 <button
                                     type="button"
@@ -211,16 +272,76 @@ const SignUpPage = () => {
                                     className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
                                     disabled={isLoading}
                                 >
-                                    {showPassword ? (
-                                        <FaEyeSlash className="w-5 h-5" />
-                                    ) : (
-                                        <FaEye className="w-5 h-5" />
-                                    )}
+                                    {showPassword ? <FaEyeSlash className="w-5 h-5" /> : <FaEye className="w-5 h-5" />}
                                 </button>
                             </div>
-                            <p className="text-xs text-gray-500 mt-1">
-                                Must be at least 6 characters
-                            </p>
+
+                            {/* Password Strength Meter */}
+                            {formData.password && (
+                                <div className="mt-2">
+                                    <div className="flex items-center gap-2">
+                                        <div className="flex-1 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                                            <div
+                                                className={`h-full rounded-full transition-all duration-300 ${strength.color}`}
+                                                style={{ width: strength.width }}
+                                            />
+                                        </div>
+                                        <span className={`text-xs font-medium ${
+                                            strength.label === 'Strong' ? 'text-green-600' :
+                                            strength.label === 'Medium' ? 'text-yellow-600' : 'text-red-600'
+                                        }`}>
+                                            {strength.label}
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
+
+                            {fieldErrors.password && (
+                                <FieldError message={fieldErrors.password} />
+                            )}
+                        </div>
+
+                        {/* Confirm Password */}
+                        <div>
+                            <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700 mb-1.5">
+                                Confirm Password
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type={showConfirmPassword ? 'text' : 'password'}
+                                    id="confirmPassword"
+                                    name="confirmPassword"
+                                    value={formData.confirmPassword}
+                                    onChange={handleChange}
+                                    onBlur={handleBlur}
+                                    placeholder="••••••••"
+                                    disabled={isLoading}
+                                    className={`w-full px-4 py-2.5 pr-10 bg-[#F7F7F8] rounded-lg focus:outline-none focus:ring-2 focus:border-transparent text-sm placeholder:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed transition-all ${
+                                        fieldErrors.confirmPassword ? 'ring-2 ring-red-400 bg-red-50' :
+                                        formData.confirmPassword && formData.confirmPassword === formData.password ? 'ring-2 ring-green-400' :
+                                        'focus:ring-[#1CB3C2]'
+                                    }`}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                                    disabled={isLoading}
+                                >
+                                    {showConfirmPassword ? <FaEyeSlash className="w-5 h-5" /> : <FaEye className="w-5 h-5" />}
+                                </button>
+                            </div>
+                            {fieldErrors.confirmPassword && (
+                                <FieldError message={fieldErrors.confirmPassword} />
+                            )}
+                            {!fieldErrors.confirmPassword && formData.confirmPassword && formData.confirmPassword === formData.password && (
+                                <p className="mt-1 text-xs text-green-600 flex items-center gap-1">
+                                    <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                    </svg>
+                                    Passwords match
+                                </p>
+                            )}
                         </div>
 
                         {/* Terms Checkbox */}
@@ -291,5 +412,16 @@ const SignUpPage = () => {
         </div>
     );
 };
+
+function FieldError({ message }: { message: string }) {
+    return (
+        <p className="mt-1 text-xs text-red-600 flex items-center gap-1">
+            <svg className="w-3.5 h-3.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+            </svg>
+            {message}
+        </p>
+    );
+}
 
 export default SignUpPage;

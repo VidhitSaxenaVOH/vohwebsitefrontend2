@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getApiUrl } from "./config";
+import { API_CONFIG, getApiUrl } from "./config";
 
 /**
  * Central Axios Instance
@@ -7,28 +7,28 @@ import { getApiUrl } from "./config";
  */
 
 const axiosInstance = axios.create({
-  baseURL: getApiUrl(""), // Automatically uses NEXT_PUBLIC_API_URL
+  baseURL: getApiUrl(""),
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 15000, // 15 sec timeout (safe default)
+  timeout: API_CONFIG.TIMEOUT,
 });
 
 /**
  * Request Interceptor
- * (Good place for auth token in future)
+ * Attaches auth token when present
  */
 axiosInstance.interceptors.request.use(
   (config) => {
-    // Example: attach token later
-    // const token = localStorage.getItem("token");
-    // if (token) config.headers.Authorization = `Bearer ${token}`;
-
+    if (typeof window !== "undefined") {
+      const token = localStorage.getItem("token");
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+    }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error: unknown) => Promise.reject(error)
 );
 
 /**
@@ -37,16 +37,20 @@ axiosInstance.interceptors.request.use(
  */
 axiosInstance.interceptors.response.use(
   (response) => response,
-  (error) => {
-    if (error.response) {
-      console.error("❌ API Error:", error.response.data);
-      console.error("📍 Status:", error.response.status);
-    } else if (error.request) {
-      console.error("❌ Network Error:", error.message);
-    } else {
-      console.error("❌ Unknown Error:", error.message);
+  (error: unknown) => {
+    if (axios.isAxiosError(error)) {
+      if (error.response?.status === 401) {
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+        }
+      }
+      const message =
+        (error.response?.data as { message?: string })?.message ??
+        error.message ??
+        "An unexpected error occurred";
+      return Promise.reject(new Error(message));
     }
-
     return Promise.reject(error);
   }
 );

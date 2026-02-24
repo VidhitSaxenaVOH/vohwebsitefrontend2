@@ -6,6 +6,7 @@ import Image from 'next/image'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { newsApi } from '@/services/api/news.api'
+import type { News } from '@/types/news.types'
 
 interface NewsItem {
   id: number
@@ -18,41 +19,44 @@ interface NewsItem {
 interface NewsTickerProps {
   label?: string
   autoplayDelay?: number
+  initialData?: NewsItem[]
 }
 
 const NewsTicker: React.FC<NewsTickerProps> = ({
   label = 'TOP NEWS',
   autoplayDelay = 4000,
+  initialData,
 }) => {
-  const [newsData, setNewsData] = useState<NewsItem[]>([])
-  const [loading, setLoading] = useState(true)
+  const [newsData, setNewsData] = useState<NewsItem[]>(initialData ?? [])
+  const [loading, setLoading] = useState(!initialData)
 
-  // Fetch latest 3 news
+  // Only fetch from API if no server-side data was provided
   useEffect(() => {
-  const fetchNews = async () => {
-    try {
-      const data = await newsApi.getLatestNewsBySectionSlug("news", 3)
-      setNewsData(
-        data.news.map((item: any) => ({
-          id: item.id,
-          title: item.title,
-          created_at: item.created_at,
-          url: item.url,
-          hero_image: item.hero_image,
-        }))
-      )
-    } catch (error) {
-      console.error('Failed to fetch news ticker:', error)
-    } finally {
-      setLoading(false)
+    if (initialData) return;
+
+    const fetchNews = async () => {
+      try {
+        const data = await newsApi.getLatestNewsBySectionSlug("news", 3)
+        setNewsData(
+          data.news.map((item: News) => ({
+            id: item.id,
+            title: item.title,
+            created_at: item.created_at,
+            url: item.url || '',
+            hero_image: item.hero_image || undefined,
+          }))
+        )
+      } catch (error) {
+      } finally {
+        setLoading(false)
+      }
     }
-  }
 
-  fetchNews()
-}, [])
+    fetchNews()
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
 
-  const [mobileEmblaRef, mobileEmblaApi] = useEmblaCarousel(
+  const [mobileEmblaRef] = useEmblaCarousel(
     { loop: true },
     [Autoplay({ delay: autoplayDelay, stopOnInteraction: false })]
   )
@@ -61,14 +65,6 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
     { loop: true },
     [Autoplay({ delay: autoplayDelay, stopOnInteraction: false })]
   )
-
-  const scrollPrevMobile = useCallback(() => {
-    mobileEmblaApi?.scrollPrev()
-  }, [mobileEmblaApi])
-
-  const scrollNextMobile = useCallback(() => {
-    mobileEmblaApi?.scrollNext()
-  }, [mobileEmblaApi])
 
   const scrollPrevDesktop = useCallback(() => {
     desktopEmblaApi?.scrollPrev()
@@ -102,61 +98,44 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
     <section className="py-4 bg-[#EEF2F3]">
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
 
-        {/* MOBILE */}
-        <div className="lg:hidden">
-          <h3 className="text-xl font-bold text-center mb-4">{label}</h3>
+        {/* ── MOBILE: one card at a time ── */}
+        <div className="lg:hidden overflow-hidden rounded-xl shadow-sm" ref={mobileEmblaRef}>
+          <div className="flex">
+            {newsData.map((item) => (
+              <div key={item.id} className="flex-[0_0_100%] min-w-0">
+                <Link href={item.url} className="flex h-[68px] group">
 
-          <div className="relative">
-            <button
-              onClick={scrollPrevMobile}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-gray-700 text-white"
-            >
-              ‹
-            </button>
+                  {/* Image — fixed 16:9 */}
+                  {item.hero_image && (
+                    <div className="relative w-[120px] h-[68px] shrink-0">
+                      <Image
+                        src={item.hero_image}
+                        alt={item.title}
+                        fill
+                        className="object-cover"
+                        sizes="120px"
+                      />
+                    </div>
+                  )}
 
-            <button
-              onClick={scrollNextMobile}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-gray-700 text-white"
-            >
-              ›
-            </button>
-
-            <div className="mx-8 overflow-hidden" ref={mobileEmblaRef}>
-              <div className="flex">
-                {newsData.map((item) => (
-                  <div key={item.id} className="flex-[0_0_85%] pl-4">
-                    <Link href={item.url} className="flex gap-3 group">
-                      {item.hero_image && (
-                        <div className="relative w-28 aspect-video rounded-lg overflow-hidden shrink-0 bg-gray-100">
-                          <Image
-                            src={item.hero_image}
-                            alt={item.title}
-                            fill
-                            className="object-contain"
-                            sizes="112px"
-                          />
-                        </div>
-
-                      )}
-                      <div>
-                        <p className="font-semibold text-sm group-hover:text-[#00A7B5]">
-                          {item.title}
-                        </p>
-                        <span className="text-xs text-gray-500">
-                          {formatTime(item.created_at)}
-                        </span>
-                      </div>
-                    </Link>
+                  {/* Content */}
+                  <div className="flex-1 min-w-0 bg-white px-3 flex flex-col justify-center overflow-hidden">
+                    <span className="text-[9px] font-bold text-[#00A7B5] uppercase tracking-wider mb-0.5 shrink-0">
+                      {label}
+                    </span>
+                    <p className="text-xs font-semibold text-gray-800 line-clamp-2 leading-snug group-hover:text-[#00A7B5] transition-colors">
+                      {item.title}
+                    </p>
                   </div>
-                ))}
+                </Link>
               </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* DESKTOP */}
+        {/* ── DESKTOP: card row ── */}
         <div className="hidden lg:flex items-center gap-6">
-          <h3 className="font-bold">{label}</h3>
+          <h3 className="font-bold shrink-0">{label}</h3>
 
           <div className="flex-1 overflow-hidden" ref={desktopEmblaRef}>
             <div className="flex">
@@ -164,19 +143,18 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
                 <div key={item.id} className="flex-[0_0_33.33%] pl-4">
                   <Link href={item.url} className="flex gap-3 group">
                     {item.hero_image && (
-                      <div className="relative w-24 aspect-video rounded-md overflow-hidden shrink-0 bg-gray-100">
+                      <div className="relative w-[96px] h-[54px] rounded-md overflow-hidden shrink-0">
                         <Image
                           src={item.hero_image}
                           alt={item.title}
                           fill
-                          className="object-contain"
+                          className="object-cover"
                           sizes="96px"
                         />
                       </div>
-
                     )}
-                    <div>
-                      <p className="font-semibold text-sm group-hover:text-[#00A7B5]">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-sm group-hover:text-[#00A7B5] line-clamp-2 leading-snug">
                         {item.title}
                       </p>
                       <span className="text-xs text-gray-500">
@@ -188,9 +166,6 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
               ))}
             </div>
           </div>
-
-          {/* <button onClick={scrollPrevDesktop}>‹</button>
-          <button onClick={scrollNextDesktop}>›</button> */}
         </div>
       </div>
     </section>

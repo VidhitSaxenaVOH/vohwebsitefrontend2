@@ -38,23 +38,14 @@ export class SearchApiService {
         status: params.status ?? "published", // default to published
       };
 
-      console.log("🔍 Searching:", finalParams.q);
-      console.log("📋 Params:", finalParams);
 
       const response = await axiosInstance.get(this.endpoint, {
         params: finalParams,
       });
 
-      console.log(
-        "✅ Search results:",
-        response.data.results.length,
-        "of",
-        response.data.total
-      );
 
       return response.data;
     } catch (error: any) {
-      console.error("❌ Search error:", error.message);
       throw error;
     }
   }

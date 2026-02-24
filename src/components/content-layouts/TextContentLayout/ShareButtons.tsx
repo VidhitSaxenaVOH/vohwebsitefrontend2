@@ -48,7 +48,6 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
       try {
         await navigator.share({ title, url });
       } catch (err) {
-        console.log('Share cancelled');
       }
     } else {
       // Fallback: copy to clipboard
@@ -62,7 +61,6 @@ export default function ShareButtons({ url, title }: ShareButtonsProps) {
       await navigator.clipboard.writeText(url);
       alert('Link copied to clipboard!');
     } catch (err) {
-      console.error('Failed to copy:', err);
     }
   };
 

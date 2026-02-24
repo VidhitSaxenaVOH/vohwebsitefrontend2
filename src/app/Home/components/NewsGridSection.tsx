@@ -1,51 +1,44 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useNewsBySection } from '@/hooks/useNews';
 import { prepareNewsForGrid } from '@/lib/utils/newsUtils';
-import type { NewsArticle, TrendingNewsItem } from '@/types/news.types';
+import type { News, NewsArticle, TrendingNewsItem } from '@/types/news.types';
+import SafeDate from '@/app/components/SafeDate';
 
 interface NewsGridSectionProps {
   sectionId: number;
   showReadMore?: boolean;
   readMoreUrl?: string;
+  initialData?: News[];
 }
 
 const NewsGridSection: React.FC<NewsGridSectionProps> = ({
   sectionId = 5,
   showReadMore = true,
-  readMoreUrl = '/news'
+  readMoreUrl = '/news',
+  initialData,
 }) => {
-  const [leftColumnNews, setLeftColumnNews] = useState<NewsArticle[]>([]);
-  const [middleColumnNews, setMiddleColumnNews] = useState<NewsArticle[]>([]);
-  const [trendingNews, setTrendingNews] = useState<TrendingNewsItem[]>([]);
-  const [allFeaturedNews, setAllFeaturedNews] = useState<NewsArticle[]>([]);
+  // Only fetch from API when no server-side data was provided
+  const { news, loading, error } = useNewsBySection(initialData ? null : sectionId);
 
-  // Fetch published news using custom hook
-  const { news, loading, error, sectionName } = useNewsBySection(sectionId);
-
-  // Process news data when it's loaded
-  useEffect(() => {
-    if (news.length > 0) {
-      console.log('📰 Processing news data:', news.length, 'articles');
-      
-      const processed = prepareNewsForGrid(news);
-      
-      setTrendingNews(processed.trendingNews);
-      setLeftColumnNews(processed.leftColumnNews);
-      setMiddleColumnNews(processed.middleColumnNews);
-      setAllFeaturedNews(processed.allFeaturedNews);
-      
-      console.log('✅ News processed:', {
-        trending: processed.trendingNews.length,
-        left: processed.leftColumnNews.length,
-        middle: processed.middleColumnNews.length,
-        featured: processed.allFeaturedNews.length
-      });
+  // Derive grid data from whichever source is available — no setState needed
+  const { leftColumnNews, middleColumnNews, trendingNews, allFeaturedNews } = useMemo(() => {
+    const source = initialData && initialData.length > 0 ? initialData : news;
+    if (source.length > 0) {
+      return prepareNewsForGrid(source);
     }
-  }, [news]);
+    return {
+      leftColumnNews: [] as NewsArticle[],
+      middleColumnNews: [] as NewsArticle[],
+      trendingNews: [] as TrendingNewsItem[],
+      allFeaturedNews: [] as NewsArticle[],
+    };
+  }, [initialData, news]);
+
+  const isLoading = initialData ? false : loading;
 
   // Loading skeleton component
   const LoadingSkeleton = () => (
@@ -56,7 +49,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
     </div>
   );
 
-  if (loading) {
+  if (isLoading) {
     return (
       <section className="bg-[#EBF2F3]">
         <div className="py-8 md:py-12 rounded-t-[20px] sm:rounded-t-[40px] bg-white">
@@ -125,6 +118,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                       src={allFeaturedNews[0].image}
                       alt={allFeaturedNews[0].title}
                       fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 0vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
@@ -133,9 +128,11 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                       <span className="px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded">
                         {allFeaturedNews[0].category}
                       </span>
-                      <span className="text-xs text-gray-500">
-                        <span className="font-medium">Date</span> {allFeaturedNews[0].date}
-                      </span>
+                     <span className="text-xs text-gray-500">
+  <span className="font-medium">Date </span>
+  <SafeDate dateString={allFeaturedNews[0].date} />
+</span>
+
                     </div>
                     <h2 className="text-lg font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
                       {allFeaturedNews[0].title}
@@ -157,6 +154,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                             src={article.image}
                             alt={article.title}
                             fill
+                            loading="lazy"
+                            sizes="50vw"
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
                           />
                         </div>
@@ -166,7 +165,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               {article.category}
                             </span>
                             <span className="text-[8px] text-gray-500">
-                              <span className="font-medium">Date</span> {article.date}
+                              <span className="font-medium">Date</span> <SafeDate dateString={article.date} />
+
                             </span>
                           </div>
                           <h3 className="text-sm font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
@@ -195,6 +195,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                           src={article.image}
                           alt={article.title}
                           fill
+                          loading="lazy"
+                          sizes="112px"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
@@ -234,6 +236,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               src={item.image}
                               alt={item.title}
                               fill
+                              loading="lazy"
+                              sizes="96px"
                               className="object-cover transition-transform duration-300 group-hover:scale-110"
                             />
                           </div>
@@ -258,7 +262,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               <div className="flex justify-center">
                 <Link
                   href={readMoreUrl}
-                  className="px-8 py-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg text-sm"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 >
                   Read More
                 </Link>
@@ -277,6 +281,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                       src={allFeaturedNews[0].image}
                       alt={allFeaturedNews[0].title}
                       fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 0vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
@@ -286,7 +292,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                         {allFeaturedNews[0].category}
                       </span>
                       <span className="text-sm text-gray-500">
-                        <span className="font-medium">Date</span> {allFeaturedNews[0].date}
+                        <span className="font-medium">Date</span> <SafeDate dateString={allFeaturedNews[0].date} />
                       </span>
                     </div>
                     <h2 className="text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
@@ -311,6 +317,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               src={article.image}
                               alt={article.title}
                               fill
+                              loading="lazy"
+                              sizes="(max-width: 1024px) 50vw, 0vw"
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                           </div>
@@ -320,7 +328,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 {article.category}
                               </span>
                               <span className="text-xs text-gray-500">
-                                <span className="font-medium">Date</span> {article.date}
+                                <span className="font-medium">Date</span> <SafeDate dateString={article.date} />
+
                               </span>
                             </div>
                             <h3 className="text-base font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
@@ -356,6 +365,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 src={item.image}
                                 alt={item.title}
                                 fill
+                                loading="lazy"
+                                sizes="80px"
                                 className="object-cover transition-transform duration-300 group-hover:scale-110"
                               />
                             </div>
@@ -381,7 +392,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               <div className="flex justify-center">
                 <Link
                   href={readMoreUrl}
-                  className="px-8 py-2 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 >
                   Read More
                 </Link>
@@ -405,6 +416,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 src={article.image}
                                 alt={article.title}
                                 fill
+                                loading="lazy"
+                                sizes="25vw"
                                 className="transition-transform duration-300 group-hover:scale-105"
                               />
                             </div>
@@ -415,7 +428,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                     {article.category}
                                   </span>
                                   <span className="text-xs text-gray-500">
-                                    <span className="font-medium mr-1">Date</span> {article.date}
+                                    <span className="font-medium mr-1">Date</span> <SafeDate dateString={article.date} />
+
                                   </span>
                                 </div>
                               </div>
@@ -443,6 +457,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                             src={middleColumnNews[0].image}
                             alt={middleColumnNews[0].title}
                             fill
+                            priority
+                            sizes="(max-width: 1280px) 50vw, 640px"
                             className="transition-transform duration-300 group-hover:scale-105"
                           />
                         </div>
@@ -452,7 +468,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               {middleColumnNews[0].category}
                             </span>
                             <span className="text-xs text-gray-500">
-                              <span className="font-medium mr-1">Date</span> {middleColumnNews[0].date}
+                              <span className="font-medium mr-1">Date</span> <SafeDate dateString={middleColumnNews[0].date} />
                             </span>
                           </div>
                           <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
@@ -473,6 +489,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               src={middleColumnNews[1].image}
                               alt={middleColumnNews[1].title}
                               fill
+                              loading="lazy"
+                              sizes="128px"
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                           </div>
@@ -482,7 +500,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 {middleColumnNews[1].category}
                               </span>
                               <span className="text-xs text-gray-500">
-                                <span className="font-medium mr-1">Date</span> {middleColumnNews[1].date}
+                                <span className="font-medium mr-1">Date</span> <SafeDate dateString={middleColumnNews[1].date} />
                               </span>
                             </div>
                             <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
@@ -518,6 +536,8 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 src={item.image}
                                 alt={item.title}
                                 fill
+                                loading="lazy"
+                                sizes="96px"
                                 className="object-cover transition-transform duration-300 group-hover:scale-110"
                               />
                             </div>
@@ -547,7 +567,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               <div className="flex justify-center mt-4">
                 <Link
                   href={readMoreUrl}
-                  className="px-12 py-3 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 >
                   Read More
                 </Link>

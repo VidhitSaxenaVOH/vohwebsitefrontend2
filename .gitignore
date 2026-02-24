@@ -20,6 +20,9 @@
 # production
 /build
 
+# turbopack cache
+.turbo
+
 # misc
 .DS_Store
 *.pem

@@ -76,6 +76,9 @@ export default function Exclusives() {
 
   const cardOrder = getCardOrder();
 
+  const goPrev = () => setActive((prev) => (prev - 1 + displaySlides.length) % displaySlides.length);
+  const goNext = () => setActive((prev) => (prev + 1) % displaySlides.length);
+
   // Loading state
   if (loading) {
     return (
@@ -90,7 +93,6 @@ export default function Exclusives() {
 
   // Error state
   if (error) {
-    console.error("Error loading exclusives:", error);
     // Still show fallback slides on error
   }
 
@@ -99,7 +101,87 @@ export default function Exclusives() {
       {/* Heading */}
       <Heading title="EXCLUSIVE" linkText="EXPLORE ALL" linkHref="/voh-exclusives" />
 
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 mt-6 px-4 md:px-6 lg:px-0" style={{ fontFamily: "var(--font-ibm)" }}>
+      {/* ── MOBILE LAYOUT (hidden on lg+) ── */}
+      <div className="lg:hidden px-4 mt-6" style={{ fontFamily: "var(--font-ibm)" }}>
+
+        {/* Image card with gradient text overlay */}
+        <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg">
+          <Image
+            src={displaySlides[active].img}
+            alt={displaySlides[active].title}
+            fill
+            loading="lazy"
+            sizes="(max-width: 1024px) 100vw, 0vw"
+            className="object-cover transition-opacity duration-500"
+          />
+
+          {/* Dark gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+
+          {/* Prev arrow */}
+          <button
+            onClick={goPrev}
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm"
+            aria-label="Previous"
+          >
+            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          {/* Next arrow */}
+          <button
+            onClick={goNext}
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm"
+            aria-label="Next"
+          >
+            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          {/* Text content inside card (bottom) */}
+          <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
+            <span className="inline-block px-2 py-0.5 bg-white/20 backdrop-blur-sm border border-white/40 text-white text-[10px] font-semibold rounded mb-2">
+              {displaySlides[active].tag}
+            </span>
+            <h2 className="text-white font-bold text-base leading-snug line-clamp-2 mb-1">
+              {displaySlides[active].title}
+            </h2>
+            {displaySlides[active].desc && (
+              <p className="text-white/80 text-xs leading-relaxed line-clamp-2 mb-3">
+                {displaySlides[active].desc}
+              </p>
+            )}
+            <Link
+              href={displaySlides[active].url ?? '#'}
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white text-[#2D2D2D] text-xs font-bold rounded-full hover:bg-[#00A7B5] hover:text-white transition-colors"
+            >
+              Read More
+              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+
+        {/* Dots */}
+        <div className="flex justify-center gap-1.5 mt-4">
+          {displaySlides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setActive(index)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                index === active ? 'bg-[#00A7B5] w-6' : 'bg-gray-400 w-2'
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* ── DESKTOP LAYOUT (hidden below lg) ── */}
+      <div className="hidden lg:grid max-w-7xl mx-auto grid-cols-2 gap-10 mt-6 px-4 md:px-6 lg:px-0" style={{ fontFamily: "var(--font-ibm)" }}>
 
         {/* LEFT TEXT SIDE */}
         <div key={active} className="flex flex-col justify-center animate-slideInLeft">
@@ -116,7 +198,7 @@ export default function Exclusives() {
           </p>
 
           <Link 
-            href={displaySlides[active].url}
+            href={displaySlides[active].url || '#'}
             className="px-6 sm:px-8 py-2 sm:py-3 bg-[#2D2D2D] text-white rounded-full font-semibold hover:bg-black transition-all w-fit text-sm sm:text-base"
           >
             Read More
@@ -154,7 +236,7 @@ export default function Exclusives() {
             return (
               <Link
                 key={slide.id}
-                href={slide.url}
+                href={slide.url || '#'}
                 onClick={() => setActive(slideIndex)}
                 className="absolute transition-all duration-700 cursor-pointer"
                 style={{
@@ -170,8 +252,8 @@ export default function Exclusives() {
                   <Image
                     src={slide.img}
                     alt={slide.title}
-                    width={typeof window !== 'undefined' && window.innerWidth < 640 ? (isCenter ? 260 : 200) : (isCenter ? 400 : 260)}
-                    height={typeof window !== 'undefined' && window.innerWidth < 640 ? (isCenter ? 146 : 113) : (isCenter ? 225 : 146)}
+                    width={width && width < 640 ? (isCenter ? 260 : 200) : (isCenter ? 400 : 260)}
+                    height={width && width < 640 ? (isCenter ? 146 : 113) : (isCenter ? 225 : 146)}
                     className="rounded-md m-2 object-cover"
                   />
                 </div>

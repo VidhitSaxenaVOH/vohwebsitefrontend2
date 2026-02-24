@@ -5,7 +5,7 @@ import NewsCard from "./NewsCard";
 import Image from "next/image";
 import Link from "next/link";
 import type { News } from "@/types/news.types";
-import { url } from "inspector";
+import SafeDate from '@/app/components/SafeDate'
 
 interface Props {
     title: string;
@@ -24,18 +24,12 @@ const NewsSection: React.FC<Props> = ({
 }) => {
     const router = useRouter();
 
-    // Format date helper
-    const formatDate = (dateString: string) => {
-        const date = new Date(dateString);
-        const day = date.getDate().toString().padStart(2, '0');
-        const month = date.toLocaleString('en-US', { month: 'short' });
-        const year = date.getFullYear();
-        return `${day}. ${month} ${year}`;
-    };
+    
+
 
     // Get category from sections
     const getCategory = (item: News) => {
-        return item.subsections[0]?.name || 'News';
+        return item.subsections?.[0]?.name || 'News';
     };
 
     // Transform News to NewsCard format
@@ -43,10 +37,10 @@ const NewsSection: React.FC<Props> = ({
         id: item.id,
         title: item.title,
         category: getCategory(item),
-        date: formatDate(item.date),
+        date: item.date,
         image: item.hero_image || '/placeholder.jpg',
         slug: item.slug,
-        url : item.url 
+        url: item.url || ''
     });
 
     // Loading skeleton
@@ -133,9 +127,11 @@ const NewsSection: React.FC<Props> = ({
                                         <span className="px-1.5 sm:px-2 py-0.5 bg-white border border-[#00A7B5] text-[#00A7B5] text-[8px] sm:text-[10px] font-semibold rounded">
                                             {getCategory(item)}
                                         </span>
-                                        <span className="text-[8px] sm:text-[10px] text-gray-500">
-                                            <span className="font-medium">Date</span> {formatDate(item.date)}
-                                        </span>
+                                        <span className="text-[8px] sm:text-[10px] text-gray-500 flex items-center gap-1">
+  <span className="font-medium">Date</span>
+  <SafeDate dateString={item.date} />
+</span>
+
                                     </div>
 
                                     {/* Title */}
@@ -176,7 +172,7 @@ const NewsSection: React.FC<Props> = ({
                     <div className="flex justify-center">
                         <button
                             onClick={() => router.push(`/news/${categorySlug}`)}
-                            className="px-12 py-3 bg-[#5D5D5D] hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg"
+                            className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                             style={{ fontFamily: "var(--font-ibm)" }}
                         >
                             SEE MORE
