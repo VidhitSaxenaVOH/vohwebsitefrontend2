@@ -17,7 +17,7 @@ export default function Home() {
     <>
     {/* <h1>Test voice of healthcare</h1> */}
     <NewsTicker/>
-    <NewsGridSection sectionId={5}/>
+    <NewsGridSection sectionId={2}/>
     <Events/>
     <WhyChooseUs/>
     <WebStories />

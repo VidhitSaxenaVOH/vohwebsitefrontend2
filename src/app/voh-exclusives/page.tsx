@@ -86,6 +86,9 @@ export default async function VOHExclusivesPage() {
       {/* Hero carousel from Home */}
       <Exclusives />
 
+      {transformedInsights.length > 0 && (
+        <InsightsPreview articles={transformedInsights} />
+      )}
       {/* Listicles */}
       <div id="listicles">
         {transformedListicles.length > 0 && (
@@ -93,6 +96,19 @@ export default async function VOHExclusivesPage() {
         )}
       </div>
 
+         {/* Editorials */}
+      <div id="editorials">
+        {transformedEditorials.length > 0 && (
+          <EditorialsPreview articles={transformedEditorials} />
+        )}
+      </div>
+
+      {/* Knowledge Hub */}
+      <div id="knowledge-hub">
+        {transformedKnowledgeHub.length > 0 && (
+          <KnowledgeHubPreview articles={transformedKnowledgeHub} />
+        )}
+      </div>
       {/* Brand in Focus */}
       <div id="brand-in-focus">
         {transformedBrandInFocus.length > 0 && (
@@ -107,24 +123,10 @@ export default async function VOHExclusivesPage() {
         )}
       </div>
 
-      {/* Editorials */}
-      <div id="editorials">
-        {transformedEditorials.length > 0 && (
-          <EditorialsPreview articles={transformedEditorials} />
-        )}
-      </div>
-
-      {/* Knowledge Hub */}
-      <div id="knowledge-hub">
-        {transformedKnowledgeHub.length > 0 && (
-          <KnowledgeHubPreview articles={transformedKnowledgeHub} />
-        )}
-      </div>
+     
 
       {/* Insights */}
-      {transformedInsights.length > 0 && (
-        <InsightsPreview articles={transformedInsights} />
-      )}
+      
 
       <WhyChooseUs />
     </>
