@@ -92,10 +92,18 @@ export default function RelatedNewsSidebar({
                   ? item.subsections[0].name
                   : item.sections[0]?.name || 'News';
 
+              const rawUrl = item.url || null;
+              let articleUrl: string;
+              if (rawUrl && (rawUrl.startsWith('http://') || rawUrl.startsWith('https://'))) {
+                try { articleUrl = new URL(rawUrl).pathname; } catch { articleUrl = rawUrl; }
+              } else {
+                articleUrl = rawUrl || `/news/${category.toLowerCase().replace(/\s+/g, '-')}/${item.slug}`;
+              }
+
               return (
                 <Link
                   key={item.id}
-                  href={item.url || `/news/${item.slug}`}
+                  href={articleUrl}
                   className="flex gap-3 p-3 hover:bg-gray-50 transition-colors group"
                   style={{ fontFamily: "var(--font-poppins)" }}
                 >

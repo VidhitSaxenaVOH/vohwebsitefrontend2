@@ -18,14 +18,20 @@ export default function Exclusives() {
   const { news, loading, error } = useNewsBySection(EXCLUSIVES_SECTION_ID);
 
   // Map API news to slides format
-  const slides = news.slice(0, 5).map((item) => ({
-    id: item.id,
-    tag: item.subsections?.[0]?.name || "EXCLUSIVE",
-    title: item.title,
-    desc: item.subtitle || item.seo_description ,
-    img: item.hero_image || "/listicles.jpg",
-    url: item.url
-  }));
+  const slides = news.slice(0, 5).map((item) => {
+    let url: string | null = item.url ?? null;
+    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
+    }
+    return {
+      id: item.id,
+      tag: item.subsections?.[0]?.name || "EXCLUSIVE",
+      title: item.title,
+      desc: item.subtitle || item.seo_description,
+      img: item.hero_image || "/listicles.jpg",
+      url,
+    };
+  });
 
   // Fallback slides if no news available
   const fallbackSlides = [

@@ -57,15 +57,21 @@ const Vohtv = () => {
   ];
 
   // Transform API data to video format
-  const apiVideos = news.map((item) => ({
-    id: item.id,
-    thumbnail: item.hero_image || '/vohtv-featured.jpg',
-    title: item.title,
-    category: item.subsections?.[0]?.name || 'VOH TV',
-    author: item.author_name || 'VOH Team',
-    date: item.date,
-    url: item.url
-  }));
+  const apiVideos = news.map((item) => {
+    let url: string | null = item.url ?? null;
+    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
+    }
+    return {
+      id: item.id,
+      thumbnail: item.hero_image || '/vohtv-featured.jpg',
+      title: item.title,
+      category: item.subsections?.[0]?.name || 'VOH TV',
+      author: item.author_name || 'VOH Team',
+      date: item.date,
+      url,
+    };
+  });
 
   // Use API data if available, split into featured + list
   const featuredVideo = apiVideos.length > 0 ? apiVideos[0] : fallbackFeatured;

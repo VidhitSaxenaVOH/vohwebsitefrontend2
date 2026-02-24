@@ -67,13 +67,19 @@ const Podcast = () => {
   ];
 
   // Transform API data to PodcastEpisode format
-  const apiEpisodes: PodcastEpisode[] = news.map((item) => ({
-    id: item.id,
-    title: item.title,
-    date: item.date,
-    image: item.hero_image || '/podcast1.jpg',
-    url: item.url || '/news'
-  }));
+  const apiEpisodes: PodcastEpisode[] = news.map((item) => {
+    let url = item.url || '/news';
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
+    }
+    return {
+      id: item.id,
+      title: item.title,
+      date: item.date,
+      image: item.hero_image || '/podcast1.jpg',
+      url,
+    };
+  });
 
   // Use API data if available, otherwise use fallback
   const episodes = apiEpisodes.length > 0 ? apiEpisodes : fallbackEpisodes;

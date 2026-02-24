@@ -33,15 +33,21 @@ const NewsSection: React.FC<Props> = ({
     };
 
     // Transform News to NewsCard format
-    const transformToNewsCard = (item: News) => ({
-        id: item.id,
-        title: item.title,
-        category: getCategory(item),
-        date: item.date,
-        image: item.hero_image || '/placeholder.jpg',
-        slug: item.slug,
-        url: item.url || ''
-    });
+    const transformToNewsCard = (item: News) => {
+        let url = item.url || '';
+        if (url.startsWith('http://') || url.startsWith('https://')) {
+            try { url = new URL(url).pathname; } catch { /* keep as-is */ }
+        }
+        return {
+            id: item.id,
+            title: item.title,
+            category: getCategory(item),
+            date: item.date,
+            image: item.hero_image || '/placeholder.jpg',
+            slug: item.slug,
+            url,
+        };
+    };
 
     // Loading skeleton
     if (loading) {

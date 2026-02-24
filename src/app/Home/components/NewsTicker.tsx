@@ -38,13 +38,19 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
       try {
         const data = await newsApi.getLatestNewsBySectionSlug("news", 3)
         setNewsData(
-          data.news.map((item: News) => ({
-            id: item.id,
-            title: item.title,
-            created_at: item.created_at,
-            url: item.url || '',
-            hero_image: item.hero_image || undefined,
-          }))
+          data.news.map((item: News) => {
+            let url = item.url || '';
+            if (url.startsWith('http://') || url.startsWith('https://')) {
+              try { url = new URL(url).pathname; } catch { /* keep as-is */ }
+            }
+            return {
+              id: item.id,
+              title: item.title,
+              created_at: item.created_at,
+              url,
+              hero_image: item.hero_image || undefined,
+            };
+          })
         )
       } catch (error) {
       } finally {

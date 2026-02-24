@@ -69,20 +69,24 @@ const Insights = () => {
   ];
 
   // Transform API data to insights format
-  const apiInsights = news.map((item) => ({
-  id: item.id,
-  image: item.hero_image || '/insight2.jpg',
-  title: item.title,
-  description:
-    item.subtitle ||
-    item.seo_description ||
-    'Discover the latest insights and analysis.',
-  date: item.date,
-  author: item.author_name || 'VOH Network',
-
-  // ✅ ALWAYS prefer backend canonical URL
-  url: item.url ,
-}));
+  const apiInsights = news.map((item) => {
+    let url: string | null = item.url ?? null;
+    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
+    }
+    return {
+      id: item.id,
+      image: item.hero_image || '/insight2.jpg',
+      title: item.title,
+      description:
+        item.subtitle ||
+        item.seo_description ||
+        'Discover the latest insights and analysis.',
+      date: item.date,
+      author: item.author_name || 'VOH Network',
+      url,
+    };
+  });
 
 
   // Use API data if available, otherwise use fallback

@@ -12,8 +12,26 @@ export interface NewsItem {
   category: string;  // Display name (can be "Diagnostics")
   date: string;
   image: string;
-  url: string;      // ✅ Full URL from backend (lowercase)
+  url: string;      // ✅ Relative URL path (e.g. /news/pharma/slug)
 }
+
+/**
+ * Extract relative URL path from absolute URLs.
+ * The backend stores URLs like "http://localhost:3000/news/pharma/slug".
+ * This strips the domain so Next.js <Link> works in all environments.
+ */
+export const getRelativeUrl = (url: string | null | undefined): string | null => {
+  if (!url) return null;
+  try {
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+      const parsed = new URL(url);
+      return parsed.pathname;
+    }
+    return url;
+  } catch {
+    return url;
+  }
+};
 
 
 
@@ -59,8 +77,8 @@ export const getCategorySlug = (item: News): string => {
  * @param categoryName - Optional category name to override (for subsection pages)
  */
 export const transformToNewsItem = (item: News, categoryName?: string): NewsItem => {
-  // Use backend URL if available, otherwise build it with lowercase slugs
-  const url = item.url || `/news/${getCategorySlug(item)}/${item.slug}`;
+  // Extract relative path from backend URL (backend stores absolute URLs like http://localhost:3000/...)
+  const url = getRelativeUrl(item.url) || `/news/${getCategorySlug(item)}/${item.slug}`;
   
   return {
     id: item.id,

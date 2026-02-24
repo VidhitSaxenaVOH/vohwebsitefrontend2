@@ -8,6 +8,7 @@ import type {
   TrendingNewsItem,
   NewsSection,
 } from '@/types/news.types';
+import { getRelativeUrl } from './newsTransform';
 
 /**
  * Format date to readable string
@@ -70,7 +71,7 @@ export const transformToNewsArticle = (news: News): NewsArticle => {
     category: categoryData.name,
     date: formatNewsDateTime(news.date),
     image: news.hero_image || '/placeholder-news.png',
-    url: news.url,
+    url: getRelativeUrl(news.url),
   };
 };
 
@@ -88,7 +89,7 @@ export const transformToTrendingItem = (news: News): TrendingNewsItem => {
     title: news.title,
     category: categoryData.name,
     image: news.hero_image || '/placeholder-news.png',
-    url: news.url,
+    url: getRelativeUrl(news.url),
   };
 };
 

@@ -55,6 +55,14 @@ const getCategory = (item: News): string => {
   return item.sections.length > 0 ? item.sections[0].name : 'News'
 }
 
+  const toRelUrl = (url: string | null | undefined, fallback = '/news'): string => {
+    const u = url || fallback;
+    if (u.startsWith('http://') || u.startsWith('https://')) {
+      try { return new URL(u).pathname; } catch { /* keep as-is */ }
+    }
+    return u;
+  };
+
   // Transform to NewsArticle
   const transformToNewsArticle = (item: News): NewsArticle => ({
     id: item.id,
@@ -62,7 +70,7 @@ const getCategory = (item: News): string => {
     category: getCategory(item),
     date: item.date,
     image: item.hero_image || '/placeholder-news.png',
-    url: item.url || '/news'
+    url: toRelUrl(item.url),
   })
 
   // Transform to TrendingNewsItem
@@ -71,7 +79,7 @@ const getCategory = (item: News): string => {
     title: item.title,
     category: getCategory(item),
     image: item.hero_image || '/placeholder-news.png',
-    url: item.url || '/news'
+    url: toRelUrl(item.url),
   })
 
   useEffect(() => {
