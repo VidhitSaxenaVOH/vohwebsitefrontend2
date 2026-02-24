@@ -65,7 +65,7 @@ export class AuthApiService {
           email: data.email.toLowerCase().trim(),
           password: data.password,
           phone: data.phone || null,
-          role_id: data.role_id || 10, // Default to user role
+          role_id: data.role_id || 1, // Default to user role
         }),
       });
 
