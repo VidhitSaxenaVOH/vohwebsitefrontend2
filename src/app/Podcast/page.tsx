@@ -16,7 +16,7 @@ import { notFound } from 'next/navigation';
 
 // Import components
 import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities';
-import Heading from '@/app/podcast/components/Heading';
+import Heading from '@/app/Podcast/components/Heading';
 import Podcast from '@/app/Home/components/Podcast';
 import BigIdeaPreview from './components/BigIdeaPreview';
 import BoldVoicesPreview from './components/BoldVoicesPreview';

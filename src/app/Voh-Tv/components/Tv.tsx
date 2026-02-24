@@ -1,4 +1,4 @@
-import Heading from '@/app/podcast/components/Heading'
+import Heading from '@/app/Podcast/components/Heading'
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
