@@ -9,11 +9,11 @@
 
 import React, { useEffect, useState } from "react";
 import NewsSection from "./components/NewsSection";
-import NewsTicker from "../Home/components/NewsTicker";
+import NewsTicker from "../home/components/NewsTicker";
 import NewsletterSubscription from "./components/NewsletterSubscription";
 import Heading from "./components/Heading";
 import LatestNews from "./components/LatestNews";
-import WhyChooseUs from "../Home/components/WhyChooseUs";
+import WhyChooseUs from "../home/components/WhyChooseUs";
 import { useSections } from "@/hooks/useSections";
 import { useSubsections } from "@/hooks/useSubsections";
 import { newsApi } from "@/services/api/news.api";

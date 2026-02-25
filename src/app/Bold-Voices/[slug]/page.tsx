@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
 import Image from 'next/image'
-import Vohtv from '@/app/Home/components/Vohtv'
-import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities'
+import Vohtv from '@/app/home/components/Vohtv'
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities'
 
 interface boldVoicesData {
     tag: string

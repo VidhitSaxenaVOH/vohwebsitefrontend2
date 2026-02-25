@@ -13,8 +13,8 @@ import { newsApi } from '@/services/api/news.api';
 import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
-import PartnershipOpportunities from '@/app/Home/components/PartnershipOpportunities';
-import Tv from '@/app/Home/components/Vohtv';
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
+import Tv from '@/app/home/components/Vohtv';
 import DailyBroadcastPreview from './components/DailyBroadcastPreview';
 import ExpertSpeaksPreview from './components/ExpertSpeaksPreview';
 

@@ -1,5 +1,5 @@
 import React from 'react'
-import PartnershipOpportunities from '../Home/components/PartnershipOpportunities'
+import PartnershipOpportunities from '../home/components/PartnershipOpportunities'
 import ThanksForVisiting from './components/ThanksForVisiting'
 import IntroductionVideo from './components/IntroductionVideo'
 import OurMission from './components/OurMission'
