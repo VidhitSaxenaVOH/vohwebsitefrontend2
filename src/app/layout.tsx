@@ -2,32 +2,22 @@ import type { Metadata } from "next";
 
 export const dynamic = 'force-dynamic';
 // import { Geist, Geist_Mono } from "next/font/google";
-import { Poppins, IBM_Plex_Sans } from "next/font/google";
+import { Lato, Lora } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-// const geistSans = Geist({
-//   variable: "--font-geist-sans",
-//   subsets: ["latin"],
-// });
-
-// const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
-// POPPINS
-export const poppins = Poppins({
+// LATO — content / body font
+export const poppins = Lato({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "700", "900"],
   variable: "--font-poppins"
 });
 
-// IBM PLEX SANS
-export const ibmPlexSans = IBM_Plex_Sans({
+// LORA — title / heading font
+export const ibmPlexSans = Lora({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-ibm"
 });
 

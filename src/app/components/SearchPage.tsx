@@ -48,6 +48,16 @@ interface SearchPageProps {
     initialQuery?: string;
 }
 
+// Extract relative path from any URL (handles localhost, IP, or production domains)
+function toRelativePath(rawUrl?: string | null): string {
+    if (!rawUrl) return '#';
+    try {
+        return new URL(rawUrl).pathname;
+    } catch {
+        return rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`;
+    }
+}
+
 const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery = '' }) => {
     const [searchQuery, setSearchQuery] = useState(initialQuery);
     const [results, setResults] = useState<News[]>([]);
@@ -368,7 +378,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
                                     {categorizedResults.news.map((item) => (
                                         <Link
                                             key={item.id}
-                                            href={item.url || '#'}
+                                            href={toRelativePath(item.url)}
                                             onClick={onClose}
                                             className="shrink-0 w-[250px] group"
                                         >
@@ -407,7 +417,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
                                     {videosBySection.podcast.map((item) => (
                                         <Link
                                             key={item.id}
-                                            href={item.url || '#'}
+                                            href={toRelativePath(item.url)}
                                             onClick={onClose}
                                             className="group"
                                         >
@@ -439,7 +449,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
                                     {events.map((item) => (
                                         <Link
                                             key={item.id}
-                                            href={item.url || '#'}
+                                            href={toRelativePath(item.url)}
                                             onClick={onClose}
                                             className="group w-[150px]"
                                         >
@@ -471,7 +481,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
                                     {exclusives.map((item) => (
                                         <Link
                                             key={item.id}
-                                            href={item.url || '#'}
+                                            href={toRelativePath(item.url)}
                                             onClick={onClose}
                                             className="group"
                                         >
@@ -503,7 +513,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
                                     {videosBySection.vohTv.map((item) => (
                                         <Link
                                             key={item.id}
-                                            href={item.url || '#'}
+                                            href={toRelativePath(item.url)}
                                             onClick={onClose}
                                             className="group"
                                         >
