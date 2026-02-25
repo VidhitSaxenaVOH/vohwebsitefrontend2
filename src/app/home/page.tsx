@@ -2,21 +2,20 @@ import React from 'react'
 import dynamic from 'next/dynamic';
 
 // Above-the-fold: loaded immediately (static imports)
-import NewsTicker from '@/app/Home/components/NewsTicker';
-import NewsGridSection from '@/app/Home/components/NewsGridSection';
+import NewsTicker from '@/app/home/components/NewsTicker';
+import NewsGridSection from '@/app/home/components/NewsGridSection';
 
 // Below-the-fold: lazy-loaded to reduce initial JS bundle
-// Casing matches src/app/page.tsx to avoid TS1149 conflicts
-const Events = dynamic(() => import('@/app/Home/components/Events'));
-const WhyChooseUs = dynamic(() => import('@/app/Home/components/WhyChooseUs'));
-const WebStories = dynamic(() => import('@/app/Home/components/WebStories'));
-const Exclusives = dynamic(() => import('@/app/Home/components/VohExclusives'));
-const Podcast = dynamic(() => import('@/app/Home/components/Podcast'));
-const SubmitStory = dynamic(() => import('@/app/Home/components/SubmitStory'));
-const LeadersVoices = dynamic(() => import('@/app/Home/components/LeadersVoices'));
-const TrustedLeaders = dynamic(() => import('@/app/Home/components/TrustedLeaders'));
-const Vohtv = dynamic(() => import('@/app/Home/components/Vohtv'));
-const PartnershipOpportunities = dynamic(() => import('@/app/Home/components/PartnershipOpportunities'));
+const Events = dynamic(() => import('@/app/home/components/Events'));
+const WhyChooseUs = dynamic(() => import('@/app/home/components/WhyChooseUs'));
+const WebStories = dynamic(() => import('@/app/home/components/WebStories'));
+const Exclusives = dynamic(() => import('@/app/home/components/VohExclusives'));
+const Podcast = dynamic(() => import('@/app/home/components/Podcast'));
+const SubmitStory = dynamic(() => import('@/app/home/components/SubmitStory'));
+const LeadersVoices = dynamic(() => import('@/app/home/components/LeadersVoices'));
+const TrustedLeaders = dynamic(() => import('@/app/home/components/TrustedLeaders'));
+const Vohtv = dynamic(() => import('@/app/home/components/Vohtv'));
+const PartnershipOpportunities = dynamic(() => import('@/app/home/components/PartnershipOpportunities'));
 
 import { newsApi } from '@/services/api/news.api';
 import type { News } from '@/types/news.types';
