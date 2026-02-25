@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import SafeDate from '@/app/components/SafeDate'
 
@@ -35,7 +35,7 @@ export default function ContentRenderer({ blocks }: ContentRendererProps) {
   return (
     <div
       key={block.id}
-      className="text-gray-800 leading-relaxed mb-6 text-base"
+      className="text-gray-800 leading-loose mb-6 text-lg"
       dangerouslySetInnerHTML={{ __html: block.content || "" }}
     />
   );
@@ -44,7 +44,7 @@ export default function ContentRenderer({ blocks }: ContentRendererProps) {
   return (
     <div
       key={block.id}
-      className="text-gray-900 font-semibold leading-relaxed mb-6 text-base"
+      className="text-gray-900 font-semibold leading-loose mb-6 text-lg"
       dangerouslySetInnerHTML={{ __html: block.content || "" }}
     />
   );
@@ -85,7 +85,7 @@ try {
                 </div>
                 {imageData.caption && (
                   <figcaption className="mt-3 text-sm text-gray-600 italic text-center">
-                    {/* {imageData.caption} */}
+                    {imageData.caption}
                   </figcaption>
                 )}
               </figure>
@@ -178,9 +178,20 @@ try {
 interface AlsoReadArticle {
   title: string;
   date: string;
+  published_at?: string | null;
   hero_image?: string | null;
   subsections?: Array<{ name: string }>;
   sections?: Array<{ name: string }>;
+}
+
+// Extract relative path from any URL (handles localhost, production, or relative paths)
+function toRelativePath(rawUrl?: string): string {
+  if (!rawUrl) return '#';
+  try {
+    return new URL(rawUrl).pathname;
+  } catch {
+    return rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`;
+  }
 }
 
 // AlsoReadBlock Component
@@ -188,6 +199,8 @@ function AlsoReadBlock({ url, title }: { url?: string; title?: string }) {
   const [articleData, setArticleData] = useState<AlsoReadArticle | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  const relativeUrl = toRelativePath(url);
 
   useEffect(() => {
     // Fetch article data from URL
@@ -260,8 +273,8 @@ const response = await fetch(
         <p className="text-sm font-semibold text-[#00A7B5] mb-3 uppercase tracking-wide">
           Also Read This
         </p>
-        <a 
-          href={url}
+        <a
+          href={relativeUrl}
           className="text-gray-900 font-bold text-lg hover:text-[#00A7B5] transition-colors leading-tight block"
         >
           {title}
@@ -278,8 +291,8 @@ const response = await fetch(
     </p>
 
     <a
-      href={url}
-      className="group flex items-center gap-4 p-4 border border-gray-200 rounded-xl 
+      href={relativeUrl}
+      className="group flex items-center gap-4 p-4 border border-gray-200 rounded-xl
                  hover:border-[#00A7B5] hover:shadow-sm transition-all bg-white"
     >
       {/* Thumbnail */}
@@ -304,7 +317,7 @@ const response = await fetch(
   </span>
 
   <span className="text-gray-500">
-    <SafeDate dateString={articleData.date} />
+    <SafeDate dateString={articleData.published_at || articleData.date} />
   </span>
 </div>
 

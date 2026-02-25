@@ -54,7 +54,10 @@ export interface News {
   author_id?: string | null;
   author_name: string;
   date: string;
+  published_at?: string | null;
   hero_image: string | null;
+  hero_image_alt?: string | null;
+  hero_image_caption?: string | null;
   is_trending: boolean;
   status: 'published' | 'draft' | 'submitted';
   seo_title?: string | null;

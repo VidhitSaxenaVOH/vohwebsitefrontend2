@@ -89,7 +89,7 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
             <>
               <Image
                 src={content.hero_image || '/placeholder.jpg'}
-                alt={content.title}
+                alt={content.hero_image_alt || content.title}
                 fill
                 className="object-cover"
                 priority
@@ -141,7 +141,7 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
   style={{ fontFamily: 'var(--font-ibm)' }}
 >
   <span className="font-semibold">Published on: </span>
-  <SafeDate dateString={content.date} withTime />
+  <SafeDate dateString={content.published_at || content.date} withTime />
 </p>
 
           <ShareButtons url={content.url || ''} title={content.title} />
@@ -214,7 +214,7 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
   className="text-xs text-gray-500"
   style={{ fontFamily: 'var(--font-poppins)' }}
 >
-  <SafeDate dateString={item.date} />
+  <SafeDate dateString={item.published_at || item.date} />
 </p>
 
               </Link>

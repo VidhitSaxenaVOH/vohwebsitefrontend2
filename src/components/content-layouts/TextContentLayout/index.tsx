@@ -137,7 +137,7 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
               {/* Published Date */}
               <div className="flex items-center gap-1.5 text-sm flex-wrap">
                 <span className="font-semibold text-gray-900">Published on:</span>
-                <span className="text-gray-600"><SafeDate dateString={content.date} withTime /></span>
+                <span className="text-gray-600"><SafeDate dateString={content.published_at || content.date} withTime /></span>
               </div>
 
               {/* Social Share Buttons */}
@@ -155,22 +155,24 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
             {content.hero_image && (
               <>
                 <div className="relative w-full aspect-video mb-3 overflow-hidden rounded-lg">
-                  <Image 
-                    src={content.hero_image} 
-                    alt={content.title} 
-                    fill 
-                    className="object-cover" 
+                  <Image
+                    src={content.hero_image}
+                    alt={content.hero_image_alt || content.title}
+                    fill
+                    className="object-cover"
                     priority
                   />
                 </div>
                 
                 {/* Image Caption */}
-                <p 
-                  className="italic text-gray-500 text-sm mb-8"
-                  style={{ fontFamily: "var(--font-poppins)" }}
-                >
-                  {content.title}
-                </p>
+                {content.hero_image_caption && (
+                  <p
+                    className="italic text-gray-500 text-sm mb-8"
+                    style={{ fontFamily: "var(--font-poppins)" }}
+                  >
+                    {content.hero_image_caption}
+                  </p>
+                )}
               </>
             )}
 

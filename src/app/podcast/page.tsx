@@ -22,6 +22,7 @@ import BigIdeaPreview from './components/BigIdeaPreview';
 import BoldVoicesPreview from './components/BoldVoicesPreview';
 import VoiceOfChangePreview from './components/VoiceOfChangePreview';
 import CompassionateVoicesPreview from './components/CompassionateVoicesPreview';
+import VoicesOfCardiologyPreview from './components/VoicesOfCardiologyPreview';
 
 export const dynamic = 'force-dynamic';
 
@@ -59,8 +60,12 @@ export default async function PodcastPage() {
     (ss) => ss.slug.toLowerCase() === 'compassionate-voices'
   );
 
+  const voicesOfCardiologySubsection = podcastSection.subsections.find(
+    (ss) => ss.slug.toLowerCase() === 'voices-of-cardiology'
+  );
+
   // Step 3: Fetch articles for each subsection separately (in parallel)
-  const [bigIdeaData, boldVoicesData, voiceOfChangeData, compassionateVoicesData] = await Promise.all([
+  const [bigIdeaData, boldVoicesData, voiceOfChangeData, compassionateVoicesData, voicesOfCardiologyData] = await Promise.all([
     bigIdeaSubsection
       ? newsApi.getNewsBySubsection(bigIdeaSubsection.id, {
           limit: 3,
@@ -84,6 +89,12 @@ export default async function PodcastPage() {
           limit: 3,
           status: 'published'
         })
+      : Promise.resolve({ news: [] }),
+    voicesOfCardiologySubsection
+      ? newsApi.getNewsBySubsection(voicesOfCardiologySubsection.id, {
+          limit: 3,
+          status: 'published'
+        })
       : Promise.resolve({ news: [] })
   ]);
 
@@ -93,6 +104,7 @@ export default async function PodcastPage() {
   const boldVoicesArticles = transformNewsArray(boldVoicesData.news, 'Bold Voices');
   const voiceOfChangeArticles = transformNewsArray(voiceOfChangeData.news, 'Voice of Change');
   const compassionateVoicesArticles = transformNewsArray(compassionateVoicesData.news, 'Compassionate Voices');
+  const voicesOfCardiologyArticles = transformNewsArray(voicesOfCardiologyData.news, 'Voices of Cardiology');
   return (
     <>
       {/* Page Header */}
@@ -114,6 +126,11 @@ export default async function PodcastPage() {
       {compassionateVoicesArticles.length > 0 && (
         <CompassionateVoicesPreview articles={compassionateVoicesArticles} />
       )}
+      {/* Voices of Cardiology Preview */}
+      {voicesOfCardiologyArticles.length > 0 && (
+        <VoicesOfCardiologyPreview articles={voicesOfCardiologyArticles} />
+      )}
+
       {/* Voice of Change Preview */}
       {voiceOfChangeArticles.length > 0 && (
         <VoiceOfChangePreview articles={voiceOfChangeArticles} />
