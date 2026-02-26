@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import SafeDate from '@/app/components/SafeDate';
 
 interface NewsItem {
   id: number;
@@ -80,7 +81,7 @@ export default function ExpertSpeaksClient({ videos }: ExpertSpeaksClientProps) 
                 <div className="flex flex-col gap-2 mt-4">
                   {/* Date */}
                   <p className="text-xs md:text-sm text-[#5D5D5D]" style={{ fontFamily: 'var(--font-poppins)' }}>
-                    <span className="font-semibold text-[#404040]">Date</span> {video.date}
+                    <SafeDate dateString={video.date} />
                   </p>
 
                   {/* Title */}

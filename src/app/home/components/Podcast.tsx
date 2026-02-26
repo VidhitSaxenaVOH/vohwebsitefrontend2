@@ -8,7 +8,7 @@ import { useNewsBySection } from '@/hooks/useNews'
 import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for Podcast
-const PODCAST_SECTION_ID = 3;
+const PODCAST_SECTION_ID = 6;
 
 interface PodcastEpisode {
   id: number
@@ -75,7 +75,7 @@ const Podcast = () => {
     return {
       id: item.id,
       title: item.title,
-      date: item.date,
+      date: item.published_at || item.date,
       image: item.hero_image || '/podcast1.jpg',
       url,
     };

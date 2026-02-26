@@ -6,6 +6,7 @@ import Heading from '@/app/components/heading'
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import SafeDate from '@/app/components/SafeDate'
 
 interface CompassionateVoicesItem {
     id: number
@@ -105,7 +106,7 @@ const CompassionateVoices = () => {
 
                                 {/* Date */}
                                 <p className="text-xs sm:text-sm text-[#5D5D5D]">
-                                    {item.date}
+                                    <SafeDate dateString={item.date} />
                                 </p>
 
                                 {/* Button */}

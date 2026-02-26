@@ -22,6 +22,7 @@ export const ibmPlexSans = Lora({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://vohnetwork.com'),
   title: {
     default: 'Voice of Healthcare',
     template: '%s | Voice of Healthcare',

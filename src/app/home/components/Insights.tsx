@@ -82,7 +82,7 @@ const Insights = () => {
         item.subtitle ||
         item.seo_description ||
         'Discover the latest insights and analysis.',
-      date: item.date,
+      date: item.published_at || item.date,
       author: item.author_name || 'VOH Network',
       url,
     };
@@ -167,7 +167,6 @@ const Insights = () => {
                   {/* Content */}
                   <div className="py-2 sm:py-3">
                     <div className="flex items-center gap-1 text-xs sm:text-xs text-gray-500 mb-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={insight.date} />
 </div>
 
@@ -233,7 +232,6 @@ const Insights = () => {
                         {/* Content */}
                         <div className="py-4">
                           <div className="flex items-center gap-2 text-sm text-gray-600 mb-0">
-                            <span className="font-medium">Date</span>
                             <SafeDate dateString={insight.date} />
                           </div>
 

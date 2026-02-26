@@ -2,6 +2,7 @@ import Heading from '@/app/podcast/components/Heading'
 import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import SafeDate from '@/app/components/SafeDate'
 
 const Vohtv = () => {
   // Sample video data - replace with your actual data
@@ -76,7 +77,7 @@ const Vohtv = () => {
                 <div className="flex items-center gap-4 text-sm text-gray-800">
                   <span>By {featuredVideo.author}</span>
                   <span className="flex items-center gap-1">
-                    <span className="font-medium">Date:</span> {featuredVideo.date}
+                    <SafeDate dateString={featuredVideo.date} />
                   </span>
                 </div>
               </div>
@@ -115,7 +116,7 @@ const Vohtv = () => {
                       {video.title}
                     </h4>
                     <span className="text-xs text-gray-800">
-                      <span className="font-medium">Date:</span> {video.date}
+                      <SafeDate dateString={video.date} />
                     </span>
                   </div>
                 </Link>

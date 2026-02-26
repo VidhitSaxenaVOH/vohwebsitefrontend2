@@ -68,7 +68,7 @@ const getCategory = (item: News): string => {
     id: item.id,
     title: item.title,
     category: getCategory(item),
-    date: item.date,
+    date: item.published_at || item.date,
     image: item.hero_image || '/placeholder-news.png',
     url: toRelUrl(item.url),
   })
@@ -227,7 +227,6 @@ const getCategory = (item: News): string => {
                         {allFeaturedNews[0].category}
                       </span>
                       <span className="text-xs text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={allFeaturedNews[0].date} />
 </span>
 
@@ -260,7 +259,6 @@ const getCategory = (item: News): string => {
                             {article.category}
                           </span>
                           <span className="text-[8px] text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={article.date} />
 </span>
 
@@ -373,7 +371,6 @@ const getCategory = (item: News): string => {
                         {allFeaturedNews[0].category}
                       </span>
                       <span className="text-sm text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={allFeaturedNews[0].date} />
 </span>
 
@@ -408,7 +405,6 @@ const getCategory = (item: News): string => {
                               {article.category}
                             </span>
                             <span className="text-xs text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={article.date} />
 </span>
 
@@ -500,7 +496,6 @@ const getCategory = (item: News): string => {
                                 {article.category}
                               </span>
                              <span className="text-xs text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={article.date} />
 </span>
 
@@ -537,7 +532,6 @@ const getCategory = (item: News): string => {
                               {middleColumnNews[0].category}
                             </span>
                             <span className="text-xs text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={middleColumnNews[0].date} />
 </span>
 
@@ -569,7 +563,6 @@ const getCategory = (item: News): string => {
                                 {middleColumnNews[1].category}
                               </span>
                               <span className="text-xs text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={middleColumnNews[1].date} />
 </span>
 

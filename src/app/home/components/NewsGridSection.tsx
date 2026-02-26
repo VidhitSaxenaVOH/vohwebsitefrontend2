@@ -16,7 +16,7 @@ interface NewsGridSectionProps {
 }
 
 const NewsGridSection: React.FC<NewsGridSectionProps> = ({
-  sectionId = 2,
+  sectionId = 5,
   showReadMore = true,
   readMoreUrl = '/news',
   initialData,
@@ -129,7 +129,6 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                         {allFeaturedNews[0].category}
                       </span>
                      <span className="text-xs text-gray-500">
-  <span className="font-medium">Date </span>
   <SafeDate dateString={allFeaturedNews[0].date} />
 </span>
 
@@ -165,8 +164,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               {article.category}
                             </span>
                             <span className="text-[8px] text-gray-500">
-                              <span className="font-medium">Date</span> <SafeDate dateString={article.date} />
-
+                              <SafeDate dateString={article.date} />
                             </span>
                           </div>
                           <h3 className="text-sm font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
@@ -292,7 +290,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                         {allFeaturedNews[0].category}
                       </span>
                       <span className="text-sm text-gray-500">
-                        <span className="font-medium">Date</span> <SafeDate dateString={allFeaturedNews[0].date} />
+                        <SafeDate dateString={allFeaturedNews[0].date} />
                       </span>
                     </div>
                     <h2 className="text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
@@ -328,8 +326,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 {article.category}
                               </span>
                               <span className="text-xs text-gray-500">
-                                <span className="font-medium">Date</span> <SafeDate dateString={article.date} />
-
+                                <SafeDate dateString={article.date} />
                               </span>
                             </div>
                             <h3 className="text-base font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
@@ -428,8 +425,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                     {article.category}
                                   </span>
                                   <span className="text-xs text-gray-500">
-                                    <span className="font-medium mr-1">Date</span> <SafeDate dateString={article.date} />
-
+                                    <SafeDate dateString={article.date} />
                                   </span>
                                 </div>
                               </div>
@@ -468,7 +464,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               {middleColumnNews[0].category}
                             </span>
                             <span className="text-xs text-gray-500">
-                              <span className="font-medium mr-1">Date</span> <SafeDate dateString={middleColumnNews[0].date} />
+                              <SafeDate dateString={middleColumnNews[0].date} />
                             </span>
                           </div>
                           <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
@@ -500,7 +496,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 {middleColumnNews[1].category}
                               </span>
                               <span className="text-xs text-gray-500">
-                                <span className="font-medium mr-1">Date</span> <SafeDate dateString={middleColumnNews[1].date} />
+                                <SafeDate dateString={middleColumnNews[1].date} />
                               </span>
                             </div>
                             <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">

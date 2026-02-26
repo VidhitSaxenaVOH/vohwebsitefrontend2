@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import SafeDate from '@/app/components/SafeDate';
 
 interface NewsItem {
   id: number;
@@ -64,7 +65,7 @@ export default function BoldVoicesPreview({ articles }: BoldVoicesProps) {
                   {featured.title}
                 </h3>
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-gray-500">{featured.date}</p>
+                  <p className="text-sm text-gray-500"><SafeDate dateString={featured.date} /></p>
                   <div className="flex items-center gap-2 text-[#00A7B5] font-semibold text-sm group-hover:gap-3 transition-all duration-300">
                     <span>WATCH</span>
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

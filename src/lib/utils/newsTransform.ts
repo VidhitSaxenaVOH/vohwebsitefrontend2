@@ -84,7 +84,7 @@ export const transformToNewsItem = (item: News, categoryName?: string): NewsItem
     id: item.id,
     title: item.title,
     category: categoryName || getCategory(item), // Display name: "Diagnostics"
-    date: item.date,
+    date: item.published_at || item.date,
     image: item.hero_image || '/placeholder-news.png',
     url: url  // ✅ Backend URL with lowercase slugs
   };

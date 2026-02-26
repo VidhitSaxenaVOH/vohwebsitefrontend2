@@ -53,7 +53,6 @@ const NewsCard: React.FC<Props> = ({ item }) => {
   </span>
 
   <span className="text-gray-600 text-sm flex items-center gap-1">
-    <span className="font-semibold">Date</span>
     <SafeDate dateString={item.date} />
   </span>
 </div>

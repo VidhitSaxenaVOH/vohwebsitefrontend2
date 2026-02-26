@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 86400,
     remotePatterns: [
       {
         protocol: "https",
@@ -31,6 +32,18 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "voh-buckets.s3.amazonaws.com",
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.assettype.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'media.assettype.com',
+        port: '',
+        pathname: '/**',
       },
     ],
   },

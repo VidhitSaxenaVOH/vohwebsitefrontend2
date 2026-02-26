@@ -69,7 +69,7 @@ export const transformToNewsArticle = (news: News): NewsArticle => {
     id: news.id,
     title: news.title,
     category: categoryData.name,
-    date: formatNewsDateTime(news.date),
+    date: news.published_at || news.date,
     image: news.hero_image || '/placeholder-news.png',
     url: getRelativeUrl(news.url),
   };
@@ -109,11 +109,11 @@ export const sortNewsByDate = (
 ): News[] => {
   return [...newsList].sort((a, b) => {
     const dateA = new Date(
-      useCreatedAt ? a.created_at || a.date : a.date
+      useCreatedAt ? a.created_at || a.date : a.published_at || a.date
     ).getTime();
 
     const dateB = new Date(
-      useCreatedAt ? b.created_at || b.date : b.date
+      useCreatedAt ? b.created_at || b.date : b.published_at || b.date
     ).getTime();
 
     return dateB - dateA;

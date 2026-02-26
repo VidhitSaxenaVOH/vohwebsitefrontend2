@@ -42,7 +42,7 @@ const NewsSection: React.FC<Props> = ({
             id: item.id,
             title: item.title,
             category: getCategory(item),
-            date: item.date,
+            date: item.published_at || item.date,
             image: item.hero_image || '/placeholder.jpg',
             slug: item.slug,
             url,
@@ -134,7 +134,6 @@ const NewsSection: React.FC<Props> = ({
                                             {getCategory(item)}
                                         </span>
                                         <span className="text-[8px] sm:text-[10px] text-gray-500 flex items-center gap-1">
-  <span className="font-medium">Date</span>
   <SafeDate dateString={item.date} />
 </span>
 

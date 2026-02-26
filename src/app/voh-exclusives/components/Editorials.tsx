@@ -82,7 +82,7 @@ const Editorials = ({ articles }: EditorialsProps) => {
                     {featuredEditorial.title}
                   </h2>
                   <div className="flex items-center gap-4 mt-2 text-sm text-[#5D5D5D]" style={{ fontFamily: 'var(--font-poppins)' }}>
-                    <span>By VOH Team</span>
+                    {/* <span>By VOH Team</span> */}
                     <span><SafeDate dateString={featuredEditorial.date} /></span>
                   </div>
                 </div>

@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import SafeDate from '@/app/components/SafeDate';
 
 interface NewsItem {
   id: number;
@@ -79,7 +80,7 @@ export default function VoicesOfCardiologyPreview({ articles }: VoicesOfCardiolo
                 <h3 className="text-lg md:text-xl font-bold text-[#363030] leading-snug mb-3 group-hover:text-[#C0392B] transition-colors duration-300">
                   {featured.title}
                 </h3>
-                <p className="text-sm text-gray-500 mb-4">{featured.date}</p>
+                <p className="text-sm text-gray-500 mb-4"><SafeDate dateString={featured.date} /></p>
                 <div className="flex items-center gap-2 text-[#C0392B] font-semibold text-sm group-hover:gap-4 transition-all duration-300">
                   <span>LISTEN NOW</span>
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,7 +118,7 @@ export default function VoicesOfCardiologyPreview({ articles }: VoicesOfCardiolo
                     <h4 className="text-sm font-bold text-[#363030] line-clamp-2 group-hover:text-[#C0392B] transition-colors duration-300">
                       {item.title}
                     </h4>
-                    <p className="text-xs text-gray-400 mt-1">{item.date}</p>
+                    <p className="text-xs text-gray-400 mt-1"><SafeDate dateString={item.date} /></p>
                   </div>
                 </div>
               </Link>

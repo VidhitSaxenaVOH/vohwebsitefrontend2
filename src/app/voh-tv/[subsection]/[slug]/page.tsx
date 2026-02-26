@@ -24,6 +24,7 @@ export default async function VOHTVVideoPage({ params }: VOHTVVideoPageProps) {
   // Fetch article by slug
   const article = await newsApi.getNewsBySlug(slug);
 
+  if (!article) notFound();
 
   // Verify article is published
   if (article.status !== 'published') {

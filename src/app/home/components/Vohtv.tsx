@@ -8,7 +8,7 @@ import { useNewsBySection } from '@/hooks/useNews'
 import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for VOH TV
-const VOHTV_SECTION_ID = 5;
+const VOHTV_SECTION_ID = 10;
 
 // Format API date to "06, Nov 2025"
 
@@ -68,7 +68,7 @@ const Vohtv = () => {
       title: item.title,
       category: item.subsections?.[0]?.name || 'VOH TV',
       author: item.author_name || 'VOH Team',
-      date: item.date,
+      date: item.published_at || item.date,
       url,
     };
   });
@@ -158,7 +158,6 @@ const Vohtv = () => {
                 <div className="flex items-center gap-4 text-sm text-gray-800">
                   <span>By {featuredVideo.author}</span>
                   <span className="flex items-center gap-1">
-  <span className="font-medium">Date:</span>
   <SafeDate dateString={featuredVideo.date} />
 </span>
 
@@ -201,7 +200,6 @@ const Vohtv = () => {
                       {video.title}
                     </h4>
                     <span className="text-xs text-gray-800">
-  <span className="font-medium">Date:</span>
   <SafeDate dateString={video.date} />
 </span>
 

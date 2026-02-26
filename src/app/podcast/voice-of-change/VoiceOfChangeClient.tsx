@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import SafeDate from '@/app/components/SafeDate';
 
 interface NewsItem {
   id: number;
@@ -88,7 +89,7 @@ export default function VoiceOfChangeClient({ episodes }: VoiceOfChangeClientPro
                       <span className="px-2.5 py-0.5 text-[10px] font-bold text-[#00A7B5] border border-[#00A7B5]/30 rounded-full tracking-wider uppercase">
                         {episode.category}
                       </span>
-                      <span className="text-xs text-gray-400">{episode.date}</span>
+                      <span className="text-xs text-gray-400"><SafeDate dateString={episode.date} /></span>
                     </div>
                     <h3 className="text-sm md:text-base font-bold text-[#363030] line-clamp-2 leading-snug group-hover:text-[#00A7B5] transition-colors duration-300">
                       {episode.title}
