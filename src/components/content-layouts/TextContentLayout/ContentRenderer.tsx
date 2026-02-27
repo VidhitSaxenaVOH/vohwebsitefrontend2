@@ -8,6 +8,8 @@ interface BlockMetadata {
   url?: string;
   title?: string;
   button_text?: string;
+  alt?: string | null;
+  caption?: string | null;
 }
 
 interface ContentBlock {
@@ -60,36 +62,29 @@ export default function ContentRenderer({ blocks }: ContentRendererProps) {
   );
 
 
-          case 'image':
-            let imageData;
+          case 'image': {
+            // Image data is always in block.metadata (content is null for image blocks)
+            const imageUrl = block.metadata?.url || null;
+            if (!imageUrl) return null;
 
-try {
-  imageData =
-    typeof block.content === "string"
-      ? JSON.parse(block.content)
-      : block.content;
-} catch {
-  return null;
-}
-
-            
             return (
               <figure key={block.id} className="my-10">
                 <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-gray-100 shadow-md">
                   <Image
-                    src={imageData.url}
-                    alt={imageData.alt || ''}
+                    src={imageUrl}
+                    alt={block.metadata?.alt || ''}
                     fill
                     className="object-cover"
                   />
                 </div>
-                {imageData.caption && (
+                {block.metadata?.caption && (
                   <figcaption className="mt-3 text-sm text-gray-600 italic text-center">
-                    {imageData.caption}
+                    {block.metadata.caption}
                   </figcaption>
                 )}
               </figure>
             );
+          }
 
           case 'embed':
             return (
