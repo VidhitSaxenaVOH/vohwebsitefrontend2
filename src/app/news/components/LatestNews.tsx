@@ -99,10 +99,10 @@ const getCategory = (item: News): string => {
 
         const allNews = response.news
 
-        // Sort by published_at (newest first), fallback to created_at
+        // Sort by published_at (newest first), fallback to date, then created_at
         const sortedNews = [...allNews].sort((a, b) => {
-          const dateA = new Date(a.published_at || a.created_at).getTime()
-          const dateB = new Date(b.published_at || b.created_at).getTime()
+          const dateA = new Date(a.published_at || a.date || a.created_at).getTime()
+          const dateB = new Date(b.published_at || b.date || b.created_at).getTime()
           return dateB - dateA // Descending order
         })
 
