@@ -12,6 +12,21 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
 
+  async redirects() {
+    return [
+      {
+        source: '/events',
+        destination: 'https://events.vohnetwork.com',
+        permanent: false,
+      },
+      {
+        source: '/events/:path*',
+        destination: 'https://events.vohnetwork.com/:path*',
+        permanent: false,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {
