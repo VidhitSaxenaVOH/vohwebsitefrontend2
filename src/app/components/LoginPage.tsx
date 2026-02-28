@@ -149,15 +149,7 @@ const LoginPage = () => {
                             <span className="text-sm font-medium text-gray-700">Google</span>
                         </button>
 
-                        <button
-                            type="button"
-                            onClick={handleFacebookLogin}
-                            disabled
-                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 bg-[#F7F7F8] rounded-lg opacity-40 cursor-not-allowed"
-                        >
-                            <FaFacebook className="w-4 h-4 text-[#1877F2]" />
-                            <span className="text-sm font-medium text-gray-700">Facebook</span>
-                        </button>
+                        
                     </div>
 
                     {/* Divider */}
@@ -270,12 +262,7 @@ const LoginPage = () => {
                                     Remember me
                                 </label>
                             </div>
-                            <Link
-                                href="/reset-password"
-                                className="text-sm text-[#03A4C7] hover:underline"
-                            >
-                                Reset Password?
-                            </Link>
+                            
                         </div>
 
                         {/* Submit Button */}

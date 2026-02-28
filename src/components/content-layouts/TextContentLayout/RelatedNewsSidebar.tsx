@@ -30,21 +30,24 @@ export default function RelatedNewsSidebar({
           const response = await fetch(
             `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/news/${newsId}/related-by-subsection?limit=6`
           );
-          
+
           if (response.ok) {
             const data = await response.json();
-            setRelatedNews(data.related_news || []);
-            setLoading(false);
-            return;
+            if (data.related_news && data.related_news.length > 0) {
+              setRelatedNews(data.related_news);
+              setLoading(false);
+              return;
+            }
+            // Subsection returned empty — fall through to section fallback
           }
         }
-        
-        // Fallback to section
+
+        // Fallback to section (no subsections assigned, or subsection returned no results)
         if (sections && sections.length > 0) {
           const response = await fetch(
             `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/news/${newsId}/related-by-section?limit=6`
           );
-          
+
           if (response.ok) {
             const data = await response.json();
             setRelatedNews(data.related_news || []);
