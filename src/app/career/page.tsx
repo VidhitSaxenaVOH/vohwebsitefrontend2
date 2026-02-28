@@ -2,11 +2,11 @@ import React from 'react'
 import JoinTeam from './components/JoinTeam'
 import JoinTheTeam from './components/JoinTheTeam'
 import WhyVOH from './components/WhyVOH'
-import WhyVOH2 from '../career/components/WhyVoh2'
+import WhyVOH2 from './components/WhyVoh2'
 import OpenPositions from './components/OpenPositions'
 import JobListings from './components/JobListings'
-import WhatWeBelieveIn from '../career/components/WhatWeBelive'
-import WhoThrivesAtVOH from '../career/components/WhoThrivesAtVOH'
+import WhatWeBelieveIn from './components/WhatWeBelive'
+import WhoThrivesAtVOH from './components/WhoThrivesAtVOH'
 
 const CareerPage = () => {
   return (
