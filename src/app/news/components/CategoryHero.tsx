@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
+import SafeDate from "@/app/components/SafeDate";
 
 export interface NewsItem {
   id: number;
@@ -36,7 +37,7 @@ export default function CategoryHero({ item }: { item: NewsItem }) {
             {item.category}
           </span>
 
-          <span className="ml-4 text-gray-600">Date: {item.date}</span>
+          <span className="ml-4 text-gray-500 text-sm"><SafeDate dateString={item.date} /></span>
 
           <h2 className="text-2xl md:text-3xl font-bold mt-4 group-hover:text-teal-600 transition-colors">
             {item.title}
