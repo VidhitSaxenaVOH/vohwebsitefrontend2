@@ -114,10 +114,17 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const trendingNews = (trendingResponse.news ?? []).slice(0, 4);
 
 
+  // Sort by published_at (newest first), fallback to date
+  const sortedNews = [...allNews].sort((a, b) => {
+    const dateA = new Date(a.published_at || a.date).getTime();
+    const dateB = new Date(b.published_at || b.date).getTime();
+    return dateB - dateA;
+  });
+
   // Transform API data to component format
   // Pass pageTitle so subsection pages show correct category name
-  const transformedNews = transformNewsArray(allNews, pageTitle);
-  const transformedTrending = transformNewsArray(trendingNews); // Don't override category for trending
+  const transformedNews = transformNewsArray(sortedNews, pageTitle);
+  const transformedTrending = transformNewsArray(trendingNews);
 
   // Split news data
   const heroNews = transformedNews[0];           // First item for hero
