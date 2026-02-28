@@ -16,12 +16,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/events',
-        destination: 'https://events.vohnetwork.com',
+        destination: 'https://event.vohnetwork.com',
         permanent: false,
       },
       {
         source: '/events/:path*',
-        destination: 'https://events.vohnetwork.com/:path*',
+        destination: 'https://event.vohnetwork.com/:path*',
         permanent: false,
       },
     ];

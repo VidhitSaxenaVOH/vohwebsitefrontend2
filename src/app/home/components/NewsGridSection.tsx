@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useNewsBySection } from '@/hooks/useNews';
-import { prepareNewsForGrid } from '@/lib/utils/newsUtils';
+import { prepareNewsForGrid, transformNewsListToTrending } from '@/lib/utils/newsUtils';
 import type { News, NewsArticle, TrendingNewsItem } from '@/types/news.types';
 import SafeDate from '@/app/components/SafeDate';
+import { newsApi } from '@/services/api/news.api';
 
 interface NewsGridSectionProps {
   sectionId: number;
@@ -24,8 +25,16 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
   // Only fetch from API when no server-side data was provided
   const { news, loading, error } = useNewsBySection(initialData ? null : sectionId);
 
+  // Fetch trending news separately via dedicated endpoint
+  const [trendingNews, setTrendingNews] = useState<TrendingNewsItem[]>([]);
+  useEffect(() => {
+    newsApi.getTrendingNews(5)
+      .then(res => setTrendingNews(transformNewsListToTrending(res.news ?? []).slice(0, 5)))
+      .catch(() => setTrendingNews([]));
+  }, []);
+
   // Derive grid data from whichever source is available — no setState needed
-  const { leftColumnNews, middleColumnNews, trendingNews, allFeaturedNews } = useMemo(() => {
+  const { leftColumnNews, middleColumnNews, allFeaturedNews } = useMemo(() => {
     const source = initialData && initialData.length > 0 ? initialData : news;
     if (source.length > 0) {
       return prepareNewsForGrid(source);
@@ -33,7 +42,6 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
     return {
       leftColumnNews: [] as NewsArticle[],
       middleColumnNews: [] as NewsArticle[],
-      trendingNews: [] as TrendingNewsItem[],
       allFeaturedNews: [] as NewsArticle[],
     };
   }, [initialData, news]);

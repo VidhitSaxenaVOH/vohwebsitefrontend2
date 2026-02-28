@@ -6,17 +6,18 @@ import React from 'react'
 const TrustedLeaders = () => {
   // Logo data — use external image URLs
   const logosRow1 = [
-    { id: 1, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Narayana Health' },
-    { id: 2, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Global Compact Network India' },
-    { id: 3, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'UN Global Compact' },
-    { id: 4, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'DY Patil University' },
+    { id: 1, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750934707489%3A0.08456030554991423.png', alt: 'Partner 1' },
+    { id: 2, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750929444133%3A0.6026340230187128.png', alt: 'Partner 2' },
+    { id: 3, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750932619919%3A0.7113229920799513.png', alt: 'Partner 3' },
+    { id: 4, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750933179439%3A0.6225826135120784.png', alt: 'Partner 5' },
+    { id: 5, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750933347671%3A0.8393588210214353.png', alt: 'Partner 6' },
   ]
 
   const logosRow2 = [
-    { id: 5, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Apollo Hospitals' },
-    { id: 6, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'DY Patil University' },
-    { id: 7, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Narayana Health' },
-    { id: 8, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1771248594224%3A0.18544027223282233.png', alt: 'Apollo Hospitals' },
+    { id: 6, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750933701679%3A0.6467578318268317.png', alt: 'Partner 7' },
+    { id: 7, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750933823154%3A0.5177170000842153.png', alt: 'Partner 8' },
+    { id: 8, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750934025418%3A0.5992155934196994.png', alt: 'Partner 9' },
+    { id: 9, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1750934525728%3A0.803521372546512.png', alt: 'Partner 10' },
   ]
 
   const allLogos = [...logosRow1, ...logosRow2]
