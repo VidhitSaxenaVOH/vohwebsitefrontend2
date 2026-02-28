@@ -99,7 +99,6 @@ const getCategory = (item: News): string => {
 
         const allNews = response.news
 
-
         // Sort by published_at (newest first), fallback to created_at
         const sortedNews = [...allNews].sort((a, b) => {
           const dateA = new Date(a.published_at || a.created_at).getTime()
@@ -107,14 +106,16 @@ const getCategory = (item: News): string => {
           return dateB - dateA // Descending order
         })
 
-
-        // Separate trending and non-trending
-        const trendingItems = sortedNews.filter(item => item.is_trending)
         const latestNews = sortedNews
 
-        // Set trending news (up to 5 items)
-        const trendingTransformed = trendingItems.slice(0, 5).map(transformToTrendingItem)
-        setTrendingNews(trendingTransformed)
+        // Fetch trending news separately via dedicated endpoint
+        try {
+          const trendingResponse = await newsApi.getTrendingNews(5)
+          const trendingTransformed = (trendingResponse.news ?? []).slice(0, 5).map(transformToTrendingItem)
+          setTrendingNews(trendingTransformed)
+        } catch {
+          setTrendingNews([])
+        }
 
         // Rearranged layout:
         // Left column: 2nd latest (top), 3rd latest (bottom)

@@ -110,11 +110,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
 
   // Fetch trending news for sidebar
-  const trendingResponse = await newsApi.getTrendingNews(4, category);
-// HARD FILTER trending here
-const trendingNews = (trendingResponse.news ?? [])
-  .filter((item) => item.is_trending)
-  .slice(0, 4);
+  const trendingResponse = await newsApi.getTrendingNews(4);
+  const trendingNews = (trendingResponse.news ?? []).slice(0, 4);
 
 
   // Transform API data to component format
