@@ -165,7 +165,7 @@ export const transformNewsListToTrending = (
 export const prepareNewsForGrid = (newsList: News[]) => {
   // Filter + sort
   const published = filterPublishedNews(newsList);
-  const sorted = sortNewsByDate(published, true);
+  const sorted = sortNewsByDate(published, false); // sort by published_at
 
   // Trending
   const trending = sorted.filter((news) => news.is_trending);
