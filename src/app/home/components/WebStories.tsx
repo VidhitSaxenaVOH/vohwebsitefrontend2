@@ -18,9 +18,13 @@ interface WebStory {
 export default async function WebStories() {
 
   // Fetch web stories directly from the dedicated endpoint
-  const webStoriesData = await newsApi.getWebStories({ status: 'published', limit: 10 });
-  const allStories = webStoriesData.web_stories;
-
+  let allStories: Awaited<ReturnType<typeof newsApi.getWebStories>>['web_stories'] = [];
+  try {
+    const webStoriesData = await newsApi.getWebStories({ status: 'published', limit: 10 });
+    allStories = webStoriesData?.web_stories ?? [];
+  } catch {
+    return null;
+  }
 
   // Transform data to extract CTA info from content_blocks
   const transformedStories: WebStory[] = allStories

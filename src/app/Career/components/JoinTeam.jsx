@@ -28,115 +28,67 @@ const JoinTeam = () => {
             </div>
 
             {/* Content Container */}
-            <div className="relative z-10 max-w-6xl mx-auto px-0 md:px-0 lg:px-0">
-                {/* Intro Text */}
-                <p
-                    className="text-center text-sm md:text-base lg:text-lg font-medium text-[#333333] leading-relaxed max-w-4xl mx-auto tracking-wider"
-                    style={{ fontFamily: "var(--font-poppins)" }}
-                >
-                    Fill out the form below and take your first step toward shaping the future of healthcare with Voice of Healthcare.
-                </p>
+            <div className="relative z-10 max-w-6xl mx-auto px-4 md:px-8 lg:px-12">
 
                 {/* Main Heading */}
                 <h2
-                    className="text-center text-2xl md:text-3xl lg:text-4xl font-bold mt-6 md:mt-8"
+                    className="text-center text-2xl md:text-3xl lg:text-4xl font-bold"
                     style={{ fontFamily: "var(--font-poppins)" }}
                 >
-                    <span className="text-[#363030]">Join the </span>
-                    <span className="bg-linear-to-r from-[#048DEF] to-[#02BD9A] bg-clip-text text-transparent">
-                        VOH Team
+                    <span className="text-[#363030]">Ready to Join the </span>
+                    <span style={{ background: 'linear-gradient(to right, #048DEF, #02BD9A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
+                        VOH Network?
                     </span>
                 </h2>
 
-                {/* Sub Heading */}
-                <h3
-                    className="text-center text-xl md:text-2xl lg:text-3xl font-bold text-[#363030] mt-2 md:mt-3"
-                    style={{ fontFamily: "var(--font-ibm)" }}
+                {/* Body Text */}
+                <p
+                    className="text-center text-sm md:text-base text-[#444444] leading-relaxed mt-4 md:mt-5 max-w-2xl mx-auto"
+                    style={{ fontFamily: "var(--font-poppins)" }}
                 >
-                    Apply Now
-                </h3>
+                    If the world of healthcare excites you— If storytelling gives you a spark—<br className="hidden sm:block" />
+                    If you want your work to matter—<br className="hidden sm:block" />
+                    Then VOH Network is the place for you.
+                </p>
 
-                {/* Instructions Row */}
-                <div className="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-0 mt-8 md:mt-10">
-                    {/* Step 1 */}
-                    <div className="flex-1 text-center px-4 md:px-6">
-                        <p
-                            className="text-sm md:text-base text-[#575757] font-semibold"
-                            style={{ fontFamily: "var(--font-poppins)" }}
-                        >
-                            Browse our current openings below.
-                        </p>
-                    </div>
-
-                    {/* Divider */}
-                    <div className="hidden md:block w-px h-12 bg-[#03A8BF]"></div>
-                    <div className="block md:hidden w-16 h-px bg-[#03A8BF]"></div>
-
-                    {/* Step 2 */}
-                    <div className="flex-1 text-center px-4 md:px-6">
-                        <p
-                            className="text-sm md:text-base text-[#575757] font-semibold"
-                            style={{ fontFamily: "var(--font-poppins)" }}
-                        >
-                            Send your CV and a short statement on why you'd like to work with us to{' '}
-                            <a
-                                href="mailto:hr@vohnetwork.com"
-                                className="text-[#03A8BF] font-medium hover:underline"
-                            >
-                                hr@vohnetwork.com
-                            </a>
-                            .
-                        </p>
-                    </div>
-
-                    {/* Divider */}
-                    <div className="hidden md:block w-px h-12 bg-[#03A8BF]"></div>
-                    <div className="block md:hidden w-16 h-px bg-[#03A8BF]"></div>
-
-                    {/* Step 3 */}
-                    <div className="flex-1 text-center px-4 md:px-6">
-                        <p
-                            className="text-sm md:text-base text-[#575757] font-semibold"
-                            style={{ fontFamily: "var(--font-poppins)" }}
-                        >
-                            Email Subject Line: Application – [Role]
-                        </p>
-                    </div>
-                </div>
+                {/* Apply email link */}
+                <p
+                    className="text-center mt-4 md:mt-5 text-sm md:text-base font-medium"
+                    style={{ fontFamily: "var(--font-poppins)" }}
+                >
+                    Apply at:{' '}
+                    <a
+                        href="mailto:careers@vohnetwork.com"
+                        className="text-[#03A8BF] hover:underline"
+                    >
+                        careers@vohnetwork.com
+                    </a>
+                </p>
 
                 {/* Buttons */}
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 mt-8 md:mt-10">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 mt-6 md:mt-8">
                     {/* Apply Now Button */}
                     <Link
-                        href="/careers/apply"
-                        className="inline-flex items-center gap-2 px-6 md:px-6 py-2 bg-[#363030] text-white text-sm md:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+                        href="/forms/career-form"
+                        className="inline-flex items-center gap-2 px-6 md:px-8 py-2.5 bg-[#1a1a1a] text-white text-sm md:text-base font-medium rounded-full hover:bg-[#333333] transition-colors"
                         style={{ fontFamily: "var(--font-poppins)" }}
                     >
                         Apply Now
-                        <svg
-                            className="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M17 8l4 4m0 0l-4 4m4-4H3"
-                            />
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
                     </Link>
 
                     {/* About Us Button */}
                     <Link
-                        href="/about"
-                        className="inline-flex items-center justify-center px-6 md:px-6 py-2 bg-transparent text-[#363030] text-sm md:text-base font-medium rounded-full border-2 border-[#363030] hover:bg-[#363030] hover:text-white transition-colors"
+                        href="/about-us"
+                        className="inline-flex items-center justify-center px-6 md:px-8 py-2.5 bg-transparent text-[#363030] text-sm md:text-base font-medium rounded-full border-2 border-[#363030] hover:bg-[#363030] hover:text-white transition-colors"
                         style={{ fontFamily: "var(--font-poppins)" }}
                     >
                         About Us
                     </Link>
                 </div>
+
             </div>
         </section>
     )

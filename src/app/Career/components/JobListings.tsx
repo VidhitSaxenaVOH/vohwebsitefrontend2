@@ -13,50 +13,50 @@ interface JobItem {
 const jobsData: JobItem[] = [
     {
         id: 1,
-        title: 'Full-Stack Developers',
+        title: 'Assistant Manager/Executive – Digital Marketing ',
         location: 'Gurugram',
         type: 'Full-time',
-        description: 'Due to growing workload, we are looking for experienced and talented Full-Stack Developers to join our fast-paced Engineering team. You will work closely with Product, Design and Marketing to analyze, develop, debug, test, roll-out and support new and existing product features.',
+        description: 'Join our Digital Marketing team to lead performance-driven campaigns, manage brand communication, and amplify our online presence. Perfect for someone who loves data, creativity, and fast-paced experimentation.',
         slug: 'full-stack-developer-1'
     },
     {
         id: 2,
-        title: 'Full-Stack Developers',
+        title: 'Growth – Business Development',
         location: 'Gurugram',
         type: 'Full-time',
-        description: 'Due to growing workload, we are looking for experienced and talented Full-Stack Developers to join our fast-paced Engineering team. You will work closely with Product, Design and Marketing to analyze, develop, debug, test, roll-out and support new and existing product features.',
+        description: 'Be part of our high-energy Growth team where strategy meets action. You’ll explore new markets, build partnerships, and drive revenue opportunities that fuel our expansion.',
         slug: 'full-stack-developer-2'
     },
     {
         id: 3,
-        title: 'Full-Stack Developers',
+        title: 'Social Media ',
         location: 'Gurugram',
         type: 'Full-time',
-        description: 'Due to growing workload, we are looking for experienced and talented Full-Stack Developers to join our fast-paced Engineering team. You will work closely with Product, Design and Marketing to analyze, develop, debug, test, roll-out and support new and existing product features.',
+        description: 'Bring your creativity to life by crafting scroll‑stopping content! As a Social Media Intern, you’ll manage posts, track trends, and help shape our digital brand identity.',
         slug: 'full-stack-developer-3'
     },
     {
         id: 4,
-        title: 'Full-Stack Developers',
+        title: 'Consulting',
         location: 'Gurugram',
         type: 'Full-time',
-        description: 'Due to growing workload, we are looking for experienced and talented Full-Stack Developers to join our fast-paced Engineering team. You will work closely with Product, Design and Marketing to analyze, develop, debug, test, roll-out and support new and existing product features.',
+        description: 'Help solve complex business challenges by turning insights into strategy. You’ll collaborate with leadership, deliver high-impact recommendations, and support key organizational decisions.',
         slug: 'full-stack-developer-4'
     },
     {
         id: 5,
-        title: 'Full-Stack Developers',
+        title: 'Media & Content Interns',
         location: 'Gurugram',
         type: 'Full-time',
-        description: 'Due to growing workload, we are looking for experienced and talented Full-Stack Developers to join our fast-paced Engineering team. You will work closely with Product, Design and Marketing to analyze, develop, debug, test, roll-out and support new and existing product features.',
+        description: 'Unleash your creativity by producing engaging videos, graphics, and written content that bring our brand stories to life. As a Media & Content Intern, you’ll collaborate across teams, experiment with fresh ideas, and help shape high‑impact digital narratives.',
         slug: 'full-stack-developer-5'
     },
     {
         id: 6,
-        title: 'Full-Stack Developers',
+        title: 'Operations Executive',
         location: 'Gurugram',
         type: 'Full-time',
-        description: 'Due to growing workload, we are looking for experienced and talented Full-Stack Developers to join our fast-paced Engineering team. You will work closely with Product, Design and Marketing to analyze, develop, debug, test, roll-out and support new and existing product features.',
+        description: 'Become the backbone of smooth execution! In this role, you’ll support day‑to‑day operations, coordinate with cross‑functional teams, and help streamline processes to keep everything running efficiently. Perfect for someone who loves structure, problem‑solving, and getting things done.',
         slug: 'full-stack-developer-6'
     }
 ]
@@ -64,7 +64,7 @@ const jobsData: JobItem[] = [
 const JobListings = () => {
     return (
         <section className='bg-[#EEF2F3]'>
-            <div className="bg-[#FFFFFF] rounded-b-[30px] md:rounded-b-[50px] lg:rounded-b-[70px] pb-10 md:pb-14 lg:pb-16">
+            <div className="bg-[#FFFFFF] rounded-b-[20px] md:rounded-b-[40px] lg:rounded-b-[40px] pb-10 md:pb-14 lg:pb-16">
                 <div className="max-w-6xl mx-auto px-4 md:px-8 lg:px-12 pt-8 md:pt-10">
                     {/* Jobs Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
@@ -81,24 +81,6 @@ const JobListings = () => {
                                     {job.title}
                                 </h3>
 
-                                {/* Tags */}
-                                <div className="flex items-center gap-2 mt-2 md:mt-3">
-                                    {/* Location Tag */}
-                                    <span
-                                        className="px-3 py-1 text-xs md:text-sm text-[#000000] border border-[#000000] rounded-full"
-                                        style={{ fontFamily: "var(--font-poppins)" }}
-                                    >
-                                        {job.location}
-                                    </span>
-
-                                    {/* Type Tag */}
-                                    <span
-                                        className="px-3 py-1 text-xs md:text-sm text-[#000000] border border-[#000000] rounded-full"
-                                        style={{ fontFamily: "var(--font-poppins)" }}
-                                    >
-                                        {job.type}
-                                    </span>
-                                </div>
 
                                 {/* Description */}
                                 <p
@@ -110,7 +92,7 @@ const JobListings = () => {
 
                                 {/* Arrow Button */}
                                 <Link
-                                    href={`/careers/${job.slug}`}
+                                    href={`/forms/career-form`}
                                     className="inline-flex items-center justify-center w-fit mt-4 md:mt-5 px-8 md:px-14 py-2 bg-[#363030] text-white rounded-full hover:bg-[#1e2d3a] transition-colors group"
                                     aria-label={`View ${job.title} position`}
                                 >

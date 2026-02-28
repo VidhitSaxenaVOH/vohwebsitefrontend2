@@ -33,14 +33,12 @@ const Events = () => {
           >
             Load More
           </Link> */}
-          <Link
-            href="https://event.vohnetwork.com/events"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 md:px-10 py-2 md:py-2.5 bg-gray-800 hover:bg-gray-600 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg text-sm md:text-base"
-          >
-            See More
-          </Link>
+         <Link
+  href="/events"
+  className="px-8 md:px-10 py-2 md:py-2.5 bg-gray-800 hover:bg-gray-600 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg text-sm md:text-base"
+>
+  See More
+</Link>
 
         </div>
       </div>

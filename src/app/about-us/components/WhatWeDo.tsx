@@ -1,438 +1,147 @@
-// 'use client';
-
-// import React, { useState, useRef } from 'react';
-// import { FaPlay, FaPause } from 'react-icons/fa';
-// import Image from 'next/image';
-
-// interface ServiceItem {
-//     id: string;
-//     title: string;
-//     description: string;
-//     videoSrc: string;
-//     posterSrc: string;
-//     floatingImages: string[];
-//     layout: 'left' | 'right';
-// }
-
-// interface WhatWeDoProps {
-//     title?: string;
-//     services?: ServiceItem[];
-// }
-
-// const defaultServices: ServiceItem[] = [
-//     {
-//         id: '1',
-//         title: 'Events & Conferences',
-//         description: 'VOH hosts diverse events—from digital summits to industry forums—offering spaces for thought leadership, networking, and future-ready healthcare collaboration.',
-//         videoSrc: '/videos/events.mp4',
-//         posterSrc: '/images/events-poster.jpg',
-//         floatingImages: ['/person1.jpg', '/person2.jpg', '/person3.jpg'],
-//         layout: 'right',
-//     },
-//     {
-//         id: '2',
-//         title: 'Media & PR',
-//         description: 'Our media arm amplifies the voice of healthcare through expert interviews, live broadcasts, podcasts, and more—delivering credible, impactful digital content.',
-//         videoSrc: '/videos/media.mp4',
-//         posterSrc: '/images/media-poster.jpg',
-//         floatingImages: ['/person4.jpg', '/person5.jpg', '/person6.jpg'],
-//         layout: 'left',
-//     },
-//     {
-//         id: '3',
-//         title: 'Thought Leadership',
-//         description: 'Through roundtables and workshops, VOH promotes knowledge exchange, policy innovation, and digital transformation for a better tomorrow in healthcare.',
-//         videoSrc: '/videos/thought.mp4',
-//         posterSrc: '/images/thought-poster.jpg',
-//         floatingImages: ['/person7.jpg', '/person8.jpg', '/person9.jpg'],
-//         layout: 'right',
-//     },
-// ];
-
-// // Floating dots configuration
-// const floatingDots = [
-//     { color: '#1CB3C2', size: 'w-2 h-2 sm:w-3 sm:h-3', position: 'top-4 right-8' },
-//     { color: '#1D9AEC', size: 'w-1.5 h-1.5 sm:w-2 sm:h-2', position: 'top-12 right-20' },
-//     { color: '#833AB4', size: 'w-2 h-2 sm:w-2.5 sm:h-2.5', position: 'top-20 right-4' },
-//     { color: '#1CB3C2', size: 'w-1 h-1 sm:w-1.5 sm:h-1.5', position: 'bottom-16 right-12' },
-//     { color: '#1D9AEC', size: 'w-2.5 h-2.5 sm:w-3 sm:h-3', position: 'bottom-8 right-24' },
-// ];
-
-// const floatingDotsLeft = [
-//     { color: '#1CB3C2', size: 'w-2 h-2 sm:w-3 sm:h-3', position: 'top-4 left-8' },
-//     { color: '#1D9AEC', size: 'w-1.5 h-1.5 sm:w-2 sm:h-2', position: 'top-12 left-20' },
-//     { color: '#833AB4', size: 'w-2 h-2 sm:w-2.5 sm:h-2.5', position: 'top-20 left-4' },
-//     { color: '#1CB3C2', size: 'w-1 h-1 sm:w-1.5 sm:h-1.5', position: 'bottom-16 left-12' },
-//     { color: '#1D9AEC', size: 'w-2.5 h-2.5 sm:w-3 sm:h-3', position: 'bottom-8 left-24' },
-// ];
-
-// // Circular Video Component
-// const CircularVideo: React.FC<{
-//     videoSrc: string;
-//     posterSrc: string;
-//     floatingImages: string[];
-//     isRight: boolean;
-// }> = ({ videoSrc, posterSrc, floatingImages, isRight }) => {
-//     const [isPlaying, setIsPlaying] = useState(false);
-//     const videoRef = useRef<HTMLVideoElement>(null);
-
-//     const togglePlay = () => {
-//         if (videoRef.current) {
-//             if (isPlaying) {
-//                 videoRef.current.pause();
-//             } else {
-//                 videoRef.current.play();
-//             }
-//             setIsPlaying(!isPlaying);
-//         }
-//     };
-
-//     const handleVideoEnd = () => {
-//         setIsPlaying(false);
-//     };
-
-//     const dots = isRight ? floatingDots : floatingDotsLeft;
-
-//     // Floating images positions
-//     const imagePositions = isRight
-//         ? [
-//             'top-0 right-0 sm:-right-4',
-//             'top-1/3 -right-6 sm:-right-10',
-//             'bottom-1/4 -right-2 sm:-right-6',
-//         ]
-//         : [
-//             'top-0 left-0 sm:-left-4',
-//             'top-1/3 -left-6 sm:-left-10',
-//             'bottom-1/4 -left-2 sm:-left-6',
-//         ];
-
-//     return (
-//         <div className="relative max-w-4xl mx-auto">
-//             {/* Main Circular Video Container */}
-//             <div className="relative aspect-square h-[350px] w-[350px]">
-//                 {/* Outer Ring */}
-//                 <div className="absolute inset-0 rounded-full border-[3px] sm:border-4 border-gray-200" />
-                
-//                 {/* Video Circle */}
-//                 <div 
-//                     className="absolute inset-2 sm:inset-3 md:inset-4 rounded-full overflow-hidden bg-gray-900 cursor-pointer shadow-xl"
-//                     onClick={togglePlay}
-//                 >
-//                     <video
-//                         ref={videoRef}
-//                         className="w-full h-50 object-cover"
-//                         poster={posterSrc}
-//                         onEnded={handleVideoEnd}
-//                         playsInline
-//                         muted
-//                     >
-//                         <source src={videoSrc} type="video/mp4" />
-//                     </video>
-
-//                     {/* Play Button Overlay */}
-//                     <div className={`absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity duration-300 ${isPlaying ? 'opacity-0 hover:opacity-100' : 'opacity-100'}`}>
-//                         <button
-//                             className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition-all duration-300"
-//                             aria-label={isPlaying ? 'Pause' : 'Play'}
-//                         >
-//                             {isPlaying ? (
-//                                 <FaPause className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-gray-800" />
-//                             ) : (
-//                                 <FaPlay className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-gray-800 ml-0.5" />
-//                             )}
-//                         </button>
-//                     </div>
-//                 </div>
-
-//                 {/* Inner decorative circle */}
-//                 {/* <div className="absolute inset-[15%] rounded-full border border-gray-100 pointer-events-none" /> */}
-//             </div>
-
-//             {/* Floating Images */}
-//             {floatingImages.map((img, index) => (
-//                 <div
-//                     key={index}
-//                     className={`absolute ${imagePositions[index]} w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-14 lg:h-14 rounded-full overflow-hidden border-2 border-white shadow-lg z-10`}
-//                 >
-//                     <Image
-//                         src={img}
-//                         alt={`Person ${index + 1}`}
-//                         fill
-//                         className="object-cover"
-//                     />
-//                 </div>
-//             ))}
-
-//             {/* Floating Dots */}
-//             {dots.map((dot, index) => (
-//                 <div
-//                     key={index}
-//                     className={`absolute ${dot.position} ${dot.size} rounded-full z-5`}
-//                     style={{ backgroundColor: dot.color }}
-//                 />
-//             ))}
-//         </div>
-//     );
-// };
-
-// // Service Section Component
-// const ServiceSection: React.FC<{ service: ServiceItem; index: number }> = ({ service, index }) => {
-//     const isImageRight = service.layout === 'right';
-
-//     return (
-//         <div className={`flex flex-col ${isImageRight ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-8 sm:gap-10 md:gap-12 lg:gap-16 xl:gap-20`}>
-//             {/* Text Content */}
-//             <div className={`flex-1 text-center ${isImageRight ? 'lg:text-left' : 'lg:text-right'}`}>
-//                 <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-3 sm:mb-4">
-//                     {service.title}
-//                 </h3>
-//                 <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-md mx-auto lg:mx-0">
-//                     {service.description}
-//                 </p>
-//             </div>
-
-//             {/* Circular Video */}
-//             <div className="flex-1 relative py-1 sm:py-2">
-//                 <CircularVideo
-//                     videoSrc={service.videoSrc}
-//                     posterSrc={service.posterSrc}
-//                     floatingImages={service.floatingImages}
-//                     isRight={isImageRight}
-//                 />
-//             </div>
-//         </div>
-//     );
-// };
-
-// const WhatWeDo: React.FC<WhatWeDoProps> = ({
-//     title = 'What We Do?',
-//     services = defaultServices,
-// }) => {
-//     return (
-//         <section className="w-full py-10 sm:py-12 md:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
-//             <div className="max-w-6xl mx-auto">
-//                 {/* Section Title */}
-//                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center text-[#1CB3C2] mb-10 sm:mb-12 md:mb-16 lg:mb-20">
-//                     {title}
-//                 </h2>
-
-//                 {/* Services */}
-//                 <div className="space-y-0">
-//                     {services.map((service, index) => (
-//                         <ServiceSection key={service.id} service={service} index={index} />
-//                     ))}
-//                 </div>
-//             </div>
-//         </section>
-//     );
-// };
-
-// export default WhatWeDo;
-
-
 'use client';
 
-import React, { useState, useRef } from 'react';
-import { FaPlay, FaPause } from 'react-icons/fa';
-import Image from 'next/image';
+import React from 'react';
+import { Mic2, Lightbulb, BookOpen, Newspaper } from 'lucide-react';
 
 interface ServiceItem {
     id: string;
     title: string;
     description: string;
-    videoSrc: string;
-    posterSrc: string;
-    floatingImages: string[];
+    number: string;
+    icon: React.ElementType;
+    accent: string;
     layout: 'left' | 'right';
-}
-
-interface WhatWeDoProps {
-    title?: string;
-    services?: ServiceItem[];
 }
 
 const defaultServices: ServiceItem[] = [
     {
         id: '1',
-        title: 'Events & Conferences',
-        description: 'VOH hosts diverse events—from digital summits to industry forums—offering spaces for thought leadership, networking, and future-ready healthcare collaboration.',
-        videoSrc: '/videos/events.mp4',
-        posterSrc: '/images/events-poster.jpg',
-        floatingImages: ['/person1.jpg', '/person2.jpg', '/person3.jpg'],
+        title: 'Media & PR',
+        description:
+            'Our media arm amplifies healthcare through expert interviews, live broadcasts, podcasts, and more—delivering credible, impactful digital content that informs and engages.',
+        number: '01',
+        icon: Mic2,
+        accent: '#1D9AEC',
         layout: 'right',
     },
     {
         id: '2',
-        title: 'Media & PR',
-        description: 'Our media arm amplifies the voice of healthcare through expert interviews, live broadcasts, podcasts, and more—delivering credible, impactful digital content.',
-        videoSrc: '/videos/media.mp4',
-        posterSrc: '/images/media-poster.jpg',
-        floatingImages: ['/person4.jpg', '/person5.jpg', '/person6.jpg'],
+        title: 'Thought Leadership',
+        description:
+            'Through workshops, and panel discussions, VOH fosters knowledge exchange, policy thinking, and digital transformation to strengthen India\'s healthcare ecosystem.',
+        number: '02',
+        icon: Lightbulb,
+        accent: '#7B3FAE',
         layout: 'left',
     },
     {
         id: '3',
-        title: 'Thought Leadership',
-        description: 'Through roundtables and workshops, VOH promotes knowledge exchange, policy innovation, and digital transformation for a better tomorrow in healthcare.',
-        videoSrc: '/videos/thought.mp4',
-        posterSrc: '/images/thought-poster.jpg',
-        floatingImages: ['/person7.jpg', '/person8.jpg', '/person9.jpg'],
+        title: 'VOH Content',
+        description:
+            'VOH Exclusives showcase our in-house editorial and multimedia work designed to simplify complex healthcare developments and highlight meaningful sector narratives. This includes expert-led insights, editorials, listicles, infographics, healthcare-organisation features and VOH Exclusive videos created by our editorial team and in-house medical writers. All VOH Exclusive content follows VOH\'s editorial standards of accuracy, independence, and transparency.',
+        number: '03',
+        icon: BookOpen,
+        accent: '#1CB3C2',
         layout: 'right',
+    },
+    {
+        id: '4',
+        title: 'News & Newsletter',
+        description:
+            'VOH Network operates a dedicated healthcare news handle that delivers timely sector updates, announcements, and high-impact industry developments. Our weekly newsletter extends this mission by sharing curated stories, expert viewpoints, VOH Exclusives, and key healthcare insights directly with our community.',
+        number: '04',
+        icon: Newspaper,
+        accent: '#E67E22',
+        layout: 'left',
     },
 ];
 
-// Floating dots configuration - ALWAYS on RIGHT side of video
-const floatingDotsRight = [
-    { color: '#1CB3C2', size: 'w-2 h-2 sm:w-3 sm:h-3', position: 'top-4 right-8' },
-    { color: '#1D9AEC', size: 'w-1.5 h-1.5 sm:w-2 sm:h-2', position: 'top-12 right-20' },
-    { color: '#833AB4', size: 'w-2 h-2 sm:w-2.5 sm:h-2.5', position: 'top-20 right-4' },
-    { color: '#1CB3C2', size: 'w-1 h-1 sm:w-1.5 sm:h-1.5', position: 'bottom-16 right-12' },
-    { color: '#1D9AEC', size: 'w-2.5 h-2.5 sm:w-3 sm:h-3', position: 'bottom-8 right-24' },
-];
-
-// Circular Video Component
-const CircularVideo: React.FC<{
-    videoSrc: string;
-    posterSrc: string;
-    floatingImages: string[];
-    layout: 'left' | 'right';
-}> = ({ videoSrc, posterSrc, floatingImages, layout }) => {
-    const [isPlaying, setIsPlaying] = useState(false);
-    const videoRef = useRef<HTMLVideoElement>(null);
-
-    const togglePlay = () => {
-        if (videoRef.current) {
-            if (isPlaying) {
-                videoRef.current.pause();
-            } else {
-                videoRef.current.play();
-            }
-            setIsPlaying(!isPlaying);
-        }
-    };
-
-    const handleVideoEnd = () => {
-        setIsPlaying(false);
-    };
-
-    // Floating images positions - ALWAYS on the RIGHT side of the video circle
-    const imagePositionsRight = [
-        'top-0 right-0 sm:-right-4',
-        'top-1/3 -right-6 sm:-right-10',
-        'bottom-1/4 -right-2 sm:-right-6',
-    ];
-
+const ServiceVisual: React.FC<{ service: ServiceItem }> = ({ service }) => {
+    const Icon = service.icon;
     return (
-        <div className="relative max-w-4xl mx-auto">
-            {/* Main Circular Video Container */}
-            <div className="relative aspect-square h-[350px] w-[350px]">
-                {/* Outer Ring */}
-                <div className="absolute inset-0 rounded-full border-[3px] sm:border-4 border-gray-200" />
-                
-                {/* Video Circle */}
-                <div 
-                    className="absolute inset-2 sm:inset-3 md:inset-4 rounded-full overflow-hidden bg-gray-900 cursor-pointer shadow-xl"
-                    onClick={togglePlay}
-                >
-                    <video
-                        ref={videoRef}
-                        className="w-full h-full object-cover"
-                        poster={posterSrc}
-                        onEnded={handleVideoEnd}
-                        playsInline
-                        muted
-                    >
-                        <source src={videoSrc} type="video/mp4" />
-                    </video>
+        <div className="flex-1 flex items-center justify-center py-4">
+            <div className="relative w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] md:w-[300px] md:h-[300px]">
+                {/* Outermost dashed ring */}
+                <div
+                    className="absolute inset-0 rounded-full border-2 border-dashed opacity-25"
+                    style={{ borderColor: service.accent }}
+                />
+                {/* Filled circle background */}
+                <div
+                    className="absolute inset-6 rounded-full opacity-10"
+                    style={{ backgroundColor: service.accent }}
+                />
+                {/* Inner ring */}
+                <div
+                    className="absolute inset-10 rounded-full border-2 opacity-20"
+                    style={{ borderColor: service.accent }}
+                />
 
-                    {/* Play Button Overlay */}
-                    <div className={`absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity duration-300 ${isPlaying ? 'opacity-0 hover:opacity-100' : 'opacity-100'}`}>
-                        <button
-                            className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition-all duration-300"
-                            aria-label={isPlaying ? 'Pause' : 'Play'}
-                        >
-                            {isPlaying ? (
-                                <FaPause className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-gray-800" />
-                            ) : (
-                                <FaPlay className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-gray-800 ml-0.5" />
-                            )}
-                        </button>
+                {/* Icon centered */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                    <div
+                        className="w-18 h-18 sm:w-22 sm:h-22 w-[72px] h-[72px] sm:w-[88px] sm:h-[88px] rounded-full flex items-center justify-center shadow-lg"
+                        style={{ backgroundColor: service.accent }}
+                    >
+                        <Icon className="w-9 h-9 sm:w-11 sm:h-11 text-white" strokeWidth={1.5} />
                     </div>
                 </div>
+
+                {/* Decorative dots */}
+                <div className="absolute top-3 right-10 w-3 h-3 rounded-full" style={{ backgroundColor: service.accent }} />
+                <div className="absolute top-12 right-1 w-2 h-2 rounded-full opacity-50" style={{ backgroundColor: service.accent }} />
+                <div className="absolute bottom-6 right-8 w-2.5 h-2.5 rounded-full opacity-70" style={{ backgroundColor: service.accent }} />
+                <div className="absolute bottom-14 left-3 w-2 h-2 rounded-full opacity-40" style={{ backgroundColor: service.accent }} />
+                <div className="absolute top-6 left-8 w-1.5 h-1.5 rounded-full opacity-60" style={{ backgroundColor: service.accent }} />
+                <div className="absolute top-1/2 -translate-y-1/2 left-1 w-2 h-2 rounded-full opacity-30" style={{ backgroundColor: service.accent }} />
             </div>
-
-            {/* Floating Images - ALWAYS on the RIGHT side of the video */}
-            {floatingImages.map((img, index) => (
-                <div
-                    key={index}
-                    className={`absolute ${imagePositionsRight[index]} w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-14 lg:h-14 rounded-full overflow-hidden border-2 border-white shadow-lg z-10`}
-                >
-                    <Image
-                        src={img}
-                        alt={`Person ${index + 1}`}
-                        fill
-                        className="object-cover"
-                    />
-                </div>
-            ))}
-
-            {/* Floating Dots - ALWAYS on the RIGHT side of the video */}
-            {floatingDotsRight.map((dot, index) => (
-                <div
-                    key={index}
-                    className={`absolute ${dot.position} ${dot.size} rounded-full z-5`}
-                    style={{ backgroundColor: dot.color }}
-                />
-            ))}
         </div>
     );
 };
 
-// Service Section Component
-const ServiceSection: React.FC<{ service: ServiceItem; index: number }> = ({ service, index }) => {
-    const isImageRight = service.layout === 'right';
-
+const ServiceSection: React.FC<{ service: ServiceItem }> = ({ service }) => {
+    const isVisualRight = service.layout === 'right';
     return (
-        <div className={`flex flex-col ${isImageRight ? 'lg:flex-row' : 'lg:flex-row-reverse'} items-center gap-8 sm:gap-10 md:gap-12 lg:gap-16 xl:gap-20`}>
+        <div
+            className={`flex flex-col ${
+                isVisualRight ? 'lg:flex-row' : 'lg:flex-row-reverse'
+            } items-center gap-6 sm:gap-8 lg:gap-16 py-8 sm:py-10 md:py-12`}
+        >
             {/* Text Content */}
-            <div className={`flex-1 text-center ${isImageRight ? 'lg:text-left' : 'lg:text-right'}`}>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#000000] mb-3 sm:mb-4">
+            <div className={`flex-1 text-center ${isVisualRight ? 'lg:text-left' : 'lg:text-right'}`}>
+                <p
+                    className="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-2 sm:mb-3"
+                    style={{ color: service.accent }}
+                >
+                    {service.number}
+                </p>
+                <h3 className="text-2xl sm:text-3xl md:text-[32px] font-bold text-[#1a1a1a] mb-4 sm:mb-5 leading-tight">
                     {service.title}
                 </h3>
-                <p className="text-sm sm:text-base text-[#5C5C5C] leading-normal font-medium max-w-md mx-auto lg:mx-0">
+                <p className="text-sm sm:text-base text-[#5C5C5C] leading-relaxed font-medium max-w-md mx-auto lg:mx-0">
                     {service.description}
                 </p>
             </div>
 
-            {/* Circular Video */}
-            <div className="flex-1 relative py-1 sm:py-2">
-                <CircularVideo
-                    videoSrc={service.videoSrc}
-                    posterSrc={service.posterSrc}
-                    floatingImages={service.floatingImages}
-                    layout={service.layout}
-                />
-            </div>
+            {/* Visual */}
+            <ServiceVisual service={service} />
         </div>
     );
 };
 
-const WhatWeDo: React.FC<WhatWeDoProps> = ({
-    title = 'What We Do?',
-    services = defaultServices,
-}) => {
+const WhatWeDo: React.FC<{ title?: string }> = ({ title = 'What We Do' }) => {
     return (
-        <section className="w-full py-6 sm:py-8 md:py-10 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden" style={{ fontFamily: "var(--font-poppins)" }}>
+        <section
+            className="w-full py-8 sm:py-10 md:py-14 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden"
+            style={{ fontFamily: 'var(--font-poppins)' }}
+        >
             <div className="max-w-5xl mx-auto">
-                {/* Section Title */}
-                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-center text-[#1CB3C2] mb-10 sm:mb-12 md:mb-16 lg:mb-20">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-center text-[#1CB3C2] mb-10 sm:mb-12 md:mb-16">
                     {title}
                 </h2>
-
-                {/* Services */}
-                <div className="space-y-0">
-                    {services.map((service, index) => (
-                        <ServiceSection key={service.id} service={service} index={index} />
+                <div className="divide-y divide-gray-100">
+                    {defaultServices.map((service) => (
+                        <ServiceSection key={service.id} service={service} />
                     ))}
                 </div>
             </div>

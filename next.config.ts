@@ -8,12 +8,31 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
+// Events app URL — no trailing slash
+// Local testing: EVENTS_ORIGIN=http://localhost:3001 npm run dev
+// Production:    EVENTS_ORIGIN=https://events.vohnetwork.com (or set in .env)
+const EVENTS_ORIGIN =
+  (process.env.EVENTS_ORIGIN || 'http://localhost:3001').replace(/\/$/, '');
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: securityHeaders,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      // Proxy all /events/* routes to the events Next.js app
+      {
+        source: '/events',
+        destination: `${EVENTS_ORIGIN}/events`,
+      },
+      {
+        source: '/events/:path*',
+        destination: `${EVENTS_ORIGIN}/events/:path*`,
       },
     ];
   },

@@ -62,7 +62,7 @@ const page = async () => {
   return (
     <>
     <NewsTicker initialData={tickerData} />
-    <NewsGridSection sectionId={5} initialData={newsGridData} />
+    <NewsGridSection sectionId={2} initialData={newsGridData} />
     <Events/>
     <WhyChooseUs />
     <WebStories />

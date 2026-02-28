@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -13,7 +16,12 @@ interface StoriesProps {
   stories: WebStory[]
 }
 
+const INITIAL_COUNT = 8
+const LOAD_MORE_COUNT = 4
+
 export default function Stories({ stories }: StoriesProps) {
+  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT)
+
   if (!stories.length) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
@@ -22,10 +30,13 @@ export default function Stories({ stories }: StoriesProps) {
     )
   }
 
+  const visible = stories.slice(0, visibleCount)
+  const hasMore = visibleCount < stories.length
+
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-6 py-8">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-        {stories.map((story) => (
+        {visible.map((story) => (
           <div
             key={story.id}
             className="relative rounded-2xl overflow-hidden shadow-md group"
@@ -71,6 +82,19 @@ export default function Stories({ stories }: StoriesProps) {
           </div>
         ))}
       </div>
+
+      {/* Read More CTA */}
+      {hasMore && (
+        <div className="flex justify-center mt-10">
+          <button
+            onClick={() => setVisibleCount((prev) => prev + LOAD_MORE_COUNT)}
+            className="px-8 py-3 bg-[#00A7B5] text-white font-semibold text-sm rounded-full hover:bg-[#008a96] transition-colors shadow-md hover:shadow-lg"
+            style={{ fontFamily: 'var(--font-poppins)' }}
+          >
+            Load More Stories
+          </button>
+        </div>
+      )}
     </section>
   )
 }

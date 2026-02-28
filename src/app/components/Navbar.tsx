@@ -310,11 +310,11 @@ const Navbar = () => {
                                     >
                                         <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
                                             <span className="text-[#1D9AEC] text-xs font-bold">
-                                                {loggedInUser.name.charAt(0).toUpperCase()}
+                                                {(loggedInUser.name ?? '?').charAt(0).toUpperCase()}
                                             </span>
                                         </div>
                                         <span className="text-white text-[10px] font-semibold max-w-[80px] truncate">
-                                            {loggedInUser.name.split(' ')[0]}
+                                            {loggedInUser.name?.split(' ')[0]}
                                         </span>
                                     </button>
                                     {userMenuOpen && (
@@ -432,7 +432,7 @@ const Navbar = () => {
                                         <div className="flex items-center gap-3 px-2 py-2 bg-gray-50 rounded-lg">
                                             <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#1D9AEC] to-[#1BC0A8] flex items-center justify-center shrink-0">
                                                 <span className="text-white text-sm font-bold">
-                                                    {loggedInUser.name.charAt(0).toUpperCase()}
+                                                    {(loggedInUser.name ?? '?').charAt(0).toUpperCase()}
                                                 </span>
                                             </div>
                                             <span className="text-gray-800 font-medium text-sm truncate">
