@@ -25,21 +25,14 @@ const Events = () => {
           <EventsCarousel />
         </div>
 
-        {/* Load More Button */}
+        {/* See All Events Button */}
         <div className='flex justify-center pb-6 md:pb-8' style={{ fontFamily: "var(--font-ibm)" }}>
-          {/* <Link
+          <Link
             href="/events"
             className='px-8 md:px-10 py-2 md:py-2.5 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg text-sm md:text-base'
           >
-            Load More
-          </Link> */}
-         <Link
-  href="/events"
-  className="px-8 md:px-10 py-2 md:py-2.5 bg-gray-800 hover:bg-gray-600 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg text-sm md:text-base"
->
-  See More
-</Link>
-
+            See All Events
+          </Link>
         </div>
       </div>
     </section>

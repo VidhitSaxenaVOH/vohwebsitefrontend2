@@ -12,21 +12,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
 
-  async redirects() {
-    return [
-      {
-        source: '/events',
-        destination: 'https://event.vohnetwork.com',
-        permanent: false,
-      },
-      {
-        source: '/events/:path*',
-        destination: 'https://event.vohnetwork.com/:path*',
-        permanent: false,
-      },
-    ];
-  },
-
   async headers() {
     return [
       {
@@ -41,6 +26,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 86400,
     remotePatterns: [
       { protocol: 'https', hostname: 'event.vohnetwork.com' },
+      { protocol: 'https', hostname: 'api.voiceofhealthcare.org' },
       { protocol: 'https', hostname: 'voh-buckets.s3.ap-south-1.amazonaws.com' },
       { protocol: 'https', hostname: 'voh-buckets.s3.amazonaws.com' },
       { protocol: 'https', hostname: 'images.assettype.com', port: '', pathname: '/**' },

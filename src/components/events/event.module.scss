@@ -1,0 +1,15 @@
+@use '../../styles/events-utils.scss' as *;
+
+.flagShipContainer {
+    display: grid;
+}
+
+.publicContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @include mq(L) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

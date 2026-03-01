@@ -1,0 +1,984 @@
+{
+    "message": "api-200",
+    "data": {
+        "groups": {
+            "keyTracks": {
+                "position": 1,
+                "type": "keyTracks",
+                "backGroundColor": "#060840",
+                "publish": "true",
+                "groupHeading": "In association with",
+                "data": [
+                    {
+                        "position": 1,
+                        "number": 1,
+                        "notes": "Students",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    },
+                    {
+                        "position": 2,
+                        "number": 20,
+                        "notes": "Deligates",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    },
+                    {
+                        "position": 3,
+                        "number": 40,
+                        "notes": "Deligates",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    }
+                ]
+            },
+            "overview": {
+                "position": 2,
+                "type": "Overview",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Overview",
+                "heading": "",
+                "subHeading": "",
+                "description": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p><p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p>"
+            },
+            "partners": {
+                "position": 3,
+                "type": "Partner",
+                "backGroundColor": "#060840",
+                "publish": "true",
+                "groupHeading": "Partner",
+                "data": [
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "Voice of healthcare",
+                        "description": "Title sponser",
+                        "image": "https://voh-buckets.s3.ap-south-1.amazonaws.com/prod/1702380108168%3A0.3542732134239648.png"
+                    }
+                ]
+            },
+            "keyHighlights": {
+                "position": 4,
+                "type": "keyHighlights",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "keyHighlights",
+                "data": [
+                    {
+                        "heading": "Hon'ble Health Minister, Health and Family Welfare and Medical Education at Higher and Technical Education, Law, Justice, Legislative and Parliamentary Affairs, Govt. of Gujarat",
+                        "name": "Shri Rushikesh Ganeshbhai Patel",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">Hon'ble Health Minister, Health and Family Welfare and Medical Education&nbsp;at&nbsp;Higher and Technical Education, Law, Justice, Legislative and Parliamentary Affairs, Govt. of Gujarat</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "Chairperson at Quality Assurance Authority (QAA) , Govt. of Haryana Co Chair, Expert Group , National Control of Disease Control (NCDC) , MOHFW, Govt. of India",
+                        "name": "Shri Rajeev Arora",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">Chairperson&nbsp;at&nbsp;Quality Assurance Authority (QAA) , Govt. of Haryana Co Chair, Expert Group , National Control of Disease Control (NCDC) , MOHFW, Govt. of India</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at National Board of Examinations, Ministry of Health & Family Welfare, Government of India",
+                        "name": "Dr. Abhijat Sheth",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;National Board of Examinations, Ministry of Health &amp; Family Welfare, Government of India</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "Secretary at Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)",
+                        "name": "Dr. Arvind Sharma",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">Secretary&nbsp;at&nbsp;Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    }
+                ]
+            },
+            "discussionPoints": {
+                "position": 5,
+                "type": "DiscussionPoints",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Key Discussion Points",
+                "data": [
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning Preventive Health PlanningPreventive Health PlanningPreventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    },
+                    {
+                        "position": 2,
+                        "heading": "Preventive Health Planning",
+                        "description": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                        "backGroundType": "color",
+                        "backGroundValue": ""
+                    }
+                ]
+            },
+            "whyParticipate": {
+                "position": 6,
+                "type": "WhyParticipate",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Why to Participate?",
+                "heading": "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being.",
+                "data": [
+                    "Precision medicine allows for the creation",
+                    "Precision medicine allows for the creation",
+                    "Precision medicine allows for the creation",
+                    "Precision medicine allows for the creation of personalized wellness plans that consider an individual's unique genetic and environmental factors, promoting long-term health and well-being."
+                ]
+            },
+            "agenda": {
+                "position": 7,
+                "type": "Agenda",
+                "backGroundColor": "#4e8d8d",
+                "publish": "true",
+                "groupHeading": "Event Schedule: Your Timely Guide",
+                "data": [
+                    {
+                        "startTime": "2023-12-11T04:30:00.000Z",
+                        "endTime": "2023-12-11T05:00:00.000Z",
+                        "heading": "<h1>INAUGURAL SESSION </h1><p>inaugurate the event ; Speakers to deliver their opening addresses Speaker Profile : Government Dignitaries ( Centre &amp; State )&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "Hon'ble Health Minister, Health and Family Welfare and Medical Education at Higher and Technical Education, Law, Justice, Legislative and Parliamentary Affairs, Govt. of Gujarat",
+                                "name": "Shri Rushikesh Ganeshbhai Patel",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Hon'ble Health Minister, Health and Family Welfare and Medical Education&nbsp;at&nbsp;Higher and Technical Education, Law, Justice, Legislative and Parliamentary Affairs, Govt. of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Chairperson at Quality Assurance Authority (QAA) , Govt. of Haryana Co Chair, Expert Group , National Control of Disease Control (NCDC) , MOHFW, Govt. of India",
+                                "name": "Shri Rajeev Arora",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Chairperson&nbsp;at&nbsp;Quality Assurance Authority (QAA) , Govt. of Haryana Co Chair, Expert Group , National Control of Disease Control (NCDC) , MOHFW, Govt. of India</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "President at National Board of Examinations, Ministry of Health & Family Welfare, Government of India",
+                                "name": "Dr. Abhijat Sheth",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;National Board of Examinations, Ministry of Health &amp; Family Welfare, Government of India</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "President at National Board of Examinations, Ministry of Health & Family Welfare, Government of India",
+                                "name": "Dr. Abhijat Sheth",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;National Board of Examinations, Ministry of Health &amp; Family Welfare, Government of India</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "President at National Board of Examinations, Ministry of Health & Family Welfare, Government of India",
+                                "name": "Dr. Abhijat Sheth",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;National Board of Examinations, Ministry of Health &amp; Family Welfare, Government of India</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "President at National Board of Examinations, Ministry of Health & Family Welfare, Government of India",
+                                "name": "Dr. Abhijat Sheth",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;National Board of Examinations, Ministry of Health &amp; Family Welfare, Government of India</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "President at National Board of Examinations, Ministry of Health & Family Welfare, Government of India",
+                                "name": "Dr. Abhijat Sheth",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;National Board of Examinations, Ministry of Health &amp; Family Welfare, Government of India</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "President at Indian Stroke Association",
+                                "name": "Dr. Anand Alurkar",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Secretary at Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)",
+                                "name": "Dr. Arvind Sharma",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Secretary&nbsp;at&nbsp;Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T05:00:00.000Z",
+                        "endTime": "2023-12-11T06:00:00.000Z",
+                        "heading": "<h1><strong>PRESENTATION SLOT&nbsp;</strong></h1><p>PANEL DISCUSSION ONE : TOPIC : ROLES OF POLICIES &amp; PROGRAMS :EXISTING POLICIES V/S SCOPE OF INTERVENTIONS&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "(PadamShree ) Professor and HOD, NHL MMC & SVPIMSR at Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat",
+                                "name": "Dr. Sudhir Shah",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">(PadamShree ) Professor and HOD, NHL MMC &amp; SVPIMSR&nbsp;at&nbsp;Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Professor of Neurology and Principal (Dean) at Christian Medical College, President Elect, World Stroke Organization",
+                                "name": "Dr. Jeyaraj Durai Pandian",
+                                "description": "<p class=\"ql-align-center\">Professor of N</p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Director Neurology of Fortis Hospital , Faridabad",
+                                "name": "Dr. Kunal Bahrani",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director Neurology&nbsp;of&nbsp;Fortis Hospital , Faridabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Ph.D, Associate Professor, Department of Pharmacology and Toxicology at National Institute of Pharmaceutical Education and Research, Ahmedabad",
+                                "name": "Dr. Pallab Bhattacharya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Ph.D, Associate Professor, Department of Pharmacology and Toxicology&nbsp;at&nbsp;National Institute of Pharmaceutical Education and Research, Ahmedabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T05:00:00.000Z",
+                        "endTime": "2023-12-11T06:00:00.000Z",
+                        "heading": "<h1><strong>PRESENTATION SLOT&nbsp;</strong></h1><p>PANEL DISCUSSION ONE : TOPIC : ROLES OF POLICIES &amp; PROGRAMS :EXISTING POLICIES V/S SCOPE OF INTERVENTIONS&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "(PadamShree ) Professor and HOD, NHL MMC & SVPIMSR at Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat",
+                                "name": "Dr. Sudhir Shah",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">(PadamShree ) Professor and HOD, NHL MMC &amp; SVPIMSR&nbsp;at&nbsp;Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Professor of Neurology and Principal (Dean) at Christian Medical College, President Elect, World Stroke Organization",
+                                "name": "Dr. Jeyaraj Durai Pandian",
+                                "description": "<p class=\"ql-align-center\">Professor of N</p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Director Neurology of Fortis Hospital , Faridabad",
+                                "name": "Dr. Kunal Bahrani",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director Neurology&nbsp;of&nbsp;Fortis Hospital , Faridabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Ph.D, Associate Professor, Department of Pharmacology and Toxicology at National Institute of Pharmaceutical Education and Research, Ahmedabad",
+                                "name": "Dr. Pallab Bhattacharya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Ph.D, Associate Professor, Department of Pharmacology and Toxicology&nbsp;at&nbsp;National Institute of Pharmaceutical Education and Research, Ahmedabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T05:00:00.000Z",
+                        "endTime": "2023-12-11T06:00:00.000Z",
+                        "heading": "<h1><strong>PRESENTATION SLOT&nbsp;</strong></h1><p>PANEL DISCUSSION ONE : TOPIC : ROLES OF POLICIES &amp; PROGRAMS :EXISTING POLICIES V/S SCOPE OF INTERVENTIONS&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "(PadamShree ) Professor and HOD, NHL MMC & SVPIMSR at Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat",
+                                "name": "Dr. Sudhir Shah",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">(PadamShree ) Professor and HOD, NHL MMC &amp; SVPIMSR&nbsp;at&nbsp;Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Professor of Neurology and Principal (Dean) at Christian Medical College, President Elect, World Stroke Organization",
+                                "name": "Dr. Jeyaraj Durai Pandian",
+                                "description": "<p class=\"ql-align-center\">Professor of N</p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Director Neurology of Fortis Hospital , Faridabad",
+                                "name": "Dr. Kunal Bahrani",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director Neurology&nbsp;of&nbsp;Fortis Hospital , Faridabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Ph.D, Associate Professor, Department of Pharmacology and Toxicology at National Institute of Pharmaceutical Education and Research, Ahmedabad",
+                                "name": "Dr. Pallab Bhattacharya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Ph.D, Associate Professor, Department of Pharmacology and Toxicology&nbsp;at&nbsp;National Institute of Pharmaceutical Education and Research, Ahmedabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T05:00:00.000Z",
+                        "endTime": "2023-12-11T06:00:00.000Z",
+                        "heading": "<h1><strong>PRESENTATION SLOT&nbsp;</strong></h1><p>PANEL DISCUSSION ONE : TOPIC : ROLES OF POLICIES &amp; PROGRAMS :EXISTING POLICIES V/S SCOPE OF INTERVENTIONS&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "(PadamShree ) Professor and HOD, NHL MMC & SVPIMSR at Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat",
+                                "name": "Dr. Sudhir Shah",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">(PadamShree ) Professor and HOD, NHL MMC &amp; SVPIMSR&nbsp;at&nbsp;Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Professor of Neurology and Principal (Dean) at Christian Medical College, President Elect, World Stroke Organization",
+                                "name": "Dr. Jeyaraj Durai Pandian",
+                                "description": "<p class=\"ql-align-center\">Professor of N</p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Director Neurology of Fortis Hospital , Faridabad",
+                                "name": "Dr. Kunal Bahrani",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director Neurology&nbsp;of&nbsp;Fortis Hospital , Faridabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Ph.D, Associate Professor, Department of Pharmacology and Toxicology at National Institute of Pharmaceutical Education and Research, Ahmedabad",
+                                "name": "Dr. Pallab Bhattacharya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Ph.D, Associate Professor, Department of Pharmacology and Toxicology&nbsp;at&nbsp;National Institute of Pharmaceutical Education and Research, Ahmedabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T05:00:00.000Z",
+                        "endTime": "2023-12-11T06:00:00.000Z",
+                        "heading": "<h1><strong>PRESENTATION SLOT&nbsp;</strong></h1><p>PANEL DISCUSSION ONE : TOPIC : ROLES OF POLICIES &amp; PROGRAMS :EXISTING POLICIES V/S SCOPE OF INTERVENTIONS&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "(PadamShree ) Professor and HOD, NHL MMC & SVPIMSR at Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat",
+                                "name": "Dr. Sudhir Shah",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">(PadamShree ) Professor and HOD, NHL MMC &amp; SVPIMSR&nbsp;at&nbsp;Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Professor of Neurology and Principal (Dean) at Christian Medical College, President Elect, World Stroke Organization",
+                                "name": "Dr. Jeyaraj Durai Pandian",
+                                "description": "<p class=\"ql-align-center\">Professor of N</p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Director Neurology of Fortis Hospital , Faridabad",
+                                "name": "Dr. Kunal Bahrani",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director Neurology&nbsp;of&nbsp;Fortis Hospital , Faridabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Ph.D, Associate Professor, Department of Pharmacology and Toxicology at National Institute of Pharmaceutical Education and Research, Ahmedabad",
+                                "name": "Dr. Pallab Bhattacharya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Ph.D, Associate Professor, Department of Pharmacology and Toxicology&nbsp;at&nbsp;National Institute of Pharmaceutical Education and Research, Ahmedabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T05:00:00.000Z",
+                        "endTime": "2023-12-11T06:00:00.000Z",
+                        "heading": "<h1><strong>PRESENTATION SLOT&nbsp;</strong></h1><p>PANEL DISCUSSION ONE : TOPIC : ROLES OF POLICIES &amp; PROGRAMS :EXISTING POLICIES V/S SCOPE OF INTERVENTIONS&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "(PadamShree ) Professor and HOD, NHL MMC & SVPIMSR at Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat",
+                                "name": "Dr. Sudhir Shah",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">(PadamShree ) Professor and HOD, NHL MMC &amp; SVPIMSR&nbsp;at&nbsp;Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Professor of Neurology and Principal (Dean) at Christian Medical College, President Elect, World Stroke Organization",
+                                "name": "Dr. Jeyaraj Durai Pandian",
+                                "description": "<p class=\"ql-align-center\">Professor of N</p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Director Neurology of Fortis Hospital , Faridabad",
+                                "name": "Dr. Kunal Bahrani",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director Neurology&nbsp;of&nbsp;Fortis Hospital , Faridabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Ph.D, Associate Professor, Department of Pharmacology and Toxicology at National Institute of Pharmaceutical Education and Research, Ahmedabad",
+                                "name": "Dr. Pallab Bhattacharya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Ph.D, Associate Professor, Department of Pharmacology and Toxicology&nbsp;at&nbsp;National Institute of Pharmaceutical Education and Research, Ahmedabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T05:00:00.000Z",
+                        "endTime": "2023-12-11T06:00:00.000Z",
+                        "heading": "<h1><strong>PRESENTATION SLOT&nbsp;</strong></h1><p>PANEL DISCUSSION ONE : TOPIC : ROLES OF POLICIES &amp; PROGRAMS :EXISTING POLICIES V/S SCOPE OF INTERVENTIONS&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "(PadamShree ) Professor and HOD, NHL MMC & SVPIMSR at Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat",
+                                "name": "Dr. Sudhir Shah",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">(PadamShree ) Professor and HOD, NHL MMC &amp; SVPIMSR&nbsp;at&nbsp;Ahmedabad , Director of Neurosciences, Sterling Group of Hospitals Consultant Neurologist to H. E., The Governor of Gujarat</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Professor of Neurology and Principal (Dean) at Christian Medical College, President Elect, World Stroke Organization",
+                                "name": "Dr. Jeyaraj Durai Pandian",
+                                "description": "<p class=\"ql-align-center\">Professor of N</p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Director Neurology of Fortis Hospital , Faridabad",
+                                "name": "Dr. Kunal Bahrani",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director Neurology&nbsp;of&nbsp;Fortis Hospital , Faridabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Ph.D, Associate Professor, Department of Pharmacology and Toxicology at National Institute of Pharmaceutical Education and Research, Ahmedabad",
+                                "name": "Dr. Pallab Bhattacharya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Ph.D, Associate Professor, Department of Pharmacology and Toxicology&nbsp;at&nbsp;National Institute of Pharmaceutical Education and Research, Ahmedabad</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T06:00:00.000Z",
+                        "endTime": "2023-12-11T06:10:00.000Z",
+                        "heading": "<h1>Presentation Slot</h1>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "Director of IHBAS ( Institute of Human Behavior and Allied Sciences), Govt of NCT of Delhi",
+                                "name": "Prof. Rajinder K Dhamija",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Director&nbsp;of&nbsp;IHBAS ( Institute of Human Behavior and Allied Sciences), Govt of NCT of Delhi</span></p>",
+                                "image": ""
+                            },
+                            {
+                                "heading": "Chairman at Surya Neuro Center, Regional Vice President- World Federation Neuro - Rehabilitation(WFNR), President Elect: Indian Stroke Association (ISA)",
+                                "name": "Dr. Nirmal Surya",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Chairman&nbsp;at&nbsp;Surya Neuro Center, Regional Vice President- World Federation Neuro - Rehabilitation(WFNR), President Elect: Indian Stroke Association (ISA)</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            },
+                            {
+                                "heading": "Chairman at Voice of Healthcare",
+                                "name": "Dr. Naveen Nishchal",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Chairman&nbsp;at&nbsp;Voice of Healthcare</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    },
+                    {
+                        "startTime": "2023-12-11T06:10:00.000Z",
+                        "endTime": "2023-12-11T07:20:00.000Z",
+                        "heading": "<h1>TEA &amp; NETWORKING BREAK&nbsp;</h1><p><br></p>",
+                        "paragraph": null,
+                        "speakers": []
+                    },
+                    {
+                        "startTime": "2023-12-11T06:20:00.000Z",
+                        "endTime": "2023-12-11T07:20:00.000Z",
+                        "heading": "<h1>PANEL DISCUSSION TWO : TOPIC </h1><p>LABS OF FUTURE: THE NEXT QUANTUM LEAPS IN DIAGNOSTICS : Responding to the need , Service delivery models have reached new scales of innovations by reducing TAT , drone deliveries etc.&nbsp;</p>",
+                        "paragraph": null,
+                        "speakers": [
+                            {
+                                "heading": "President at Indian Stroke Association",
+                                "name": "Dr. Anand Alurkar",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                                "image": ""
+                            },
+                            {
+                                "heading": "Secretary at Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)",
+                                "name": "Dr. Arvind Sharma",
+                                "description": "<p><span style=\"color: rgb(81, 80, 95);\">Secretary&nbsp;at&nbsp;Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)</span></p>",
+                                "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "speakers": {
+                "position": 8,
+                "type": "Speaker",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Meet Our Speakers",
+                "data": [
+                    {
+                        "heading": "Hon'ble Health Minister, Health and Family Welfare and Medical Education at Higher and Technical Education, Law, Justice, Legislative and Parliamentary Affairs, Govt. of Gujarat",
+                        "name": "Shri Rushikesh Ganeshbhai Patel",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">Hon'ble Health Minister, Health and Family Welfare and Medical Education&nbsp;at&nbsp;Higher and Technical Education, Law, Justice, Legislative and Parliamentary Affairs, Govt. of Gujarat</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "Chairperson at Quality Assurance Authority (QAA) , Govt. of Haryana Co Chair, Expert Group , National Control of Disease Control (NCDC) , MOHFW, Govt. of India",
+                        "name": "Shri Rajeev Arora",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">Chairperson&nbsp;at&nbsp;Quality Assurance Authority (QAA) , Govt. of Haryana Co Chair, Expert Group , National Control of Disease Control (NCDC) , MOHFW, Govt. of India</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at National Board of Examinations, Ministry of Health & Family Welfare, Government of India",
+                        "name": "Dr. Abhijat Sheth",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;National Board of Examinations, Ministry of Health &amp; Family Welfare, Government of India</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "President at Indian Stroke Association",
+                        "name": "Dr. Anand Alurkar",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">President&nbsp;at&nbsp;Indian Stroke Association</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    },
+                    {
+                        "heading": "Secretary at Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)",
+                        "name": "Dr. Arvind Sharma",
+                        "description": "<p><span style=\"color: rgb(81, 80, 95);\">Secretary&nbsp;at&nbsp;Indian Stroke Association (ISA) ,Board of Director World Stroke organisation (WSO) Exceutive Member Indian Academy of Neurology (IAN) , Director Brain Heart Foundation (BHF)</span></p>",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg"
+                    }
+                ]
+            },
+            "registration": {
+                "position": 9,
+                "type": "Registration",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Registration Packages: Choose Your Pass",
+                "data": [
+                    {
+                        "heading": "Students",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    },
+                    {
+                        "heading": "Group",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    },
+                    {
+                        "heading": "Group",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    },
+                    {
+                        "heading": "Group",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    },
+                    {
+                        "heading": "Group",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    },
+                    {
+                        "heading": "Group",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    },
+                    {
+                        "heading": "Group",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    },
+                    {
+                        "heading": "Deligates",
+                        "registrationLink": "https://app.glueup.com/event/national-diagnostics-forum-2024-innovations-excellence-awards-92809/",
+                        "registrationFee": 0,
+                        "earlyBirdFee": 0,
+                        "earlyBirdEndDate": "2024-01-23T10:23:45.062Z"
+                    }
+                ]
+            },
+            "faqs": {
+                "position": 10,
+                "type": "FAQ",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "FAQ Question",
+                "data": [
+                    {
+                        "position": 1,
+                        "heading": "<h1>PANEL DISCUSSION TWO : TOPIC : </h1><p>LABS OF FUTURE: THE NEXT QUANTUM LEAPS IN DIAGNOSTICS : Responding to the need , Service delivery models have reached new scales of innovations by reducing TAT , drone deliveries etc.&nbsp;</p>",
+                        "subHeading": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p><p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p>",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "<h1>PANEL DISCUSSION TWO : TOPIC : </h1><p>LABS OF FUTURE: THE NEXT QUANTUM LEAPS IN DIAGNOSTICS : Responding to the need , Service delivery models have reached new scales of innovations by reducing TAT , drone deliveries etc.&nbsp;</p>",
+                        "subHeading": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p><p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p>",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "<h1>PANEL DISCUSSION TWO : TOPIC : </h1><p>LABS OF FUTURE: THE NEXT QUANTUM LEAPS IN DIAGNOSTICS : Responding to the need , Service delivery models have reached new scales of innovations by reducing TAT , drone deliveries etc.&nbsp;</p>",
+                        "subHeading": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p><p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p>",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "<h1>PANEL DISCUSSION TWO : TOPIC : </h1><p>LABS OF FUTURE: THE NEXT QUANTUM LEAPS IN DIAGNOSTICS : Responding to the need , Service delivery models have reached new scales of innovations by reducing TAT , drone deliveries etc.&nbsp;</p>",
+                        "subHeading": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p><p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p>",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    },
+                    {
+                        "position": 1,
+                        "heading": "<h1>PANEL DISCUSSION TWO : TOPIC : </h1><p>LABS OF FUTURE: THE NEXT QUANTUM LEAPS IN DIAGNOSTICS : Responding to the need , Service delivery models have reached new scales of innovations by reducing TAT , drone deliveries etc.&nbsp;</p>",
+                        "subHeading": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p><p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p>",
+                        "backGroundType": "color",
+                        "backGroundValue": "#edf0f0"
+                    }
+                ]
+            },
+            "previousEvent": {
+                "position": 11,
+                "type": "PreviousEvent",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Previous events",
+                "data": [
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaai.s3.ap-south-1.amazonaws.com/Open+Platform+dor+Automation+and+Innovation.png",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://imgs.search.brave.com/W0wlQD3cpEeTwdxEVyl6wRJboOO5wCuAOwk-nQIdPiE/rs:fit:500:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5nZXR0eWltYWdl/cy5jb20vaWQvMTA3/NDI5ODMwL3Bob3Rv/L2RvY3Rvci10YWxr/aW5nLXdpdGgtcGF0/aWVudC1pbi1kb2N0/b3JzLW9mZmljZS5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/OExYWDh5bEtvRjN5/NDRzVHNleTUzYTdO/T05qTEdhVDV5d256/RThNRktEaz0",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg",
+                        "link": ""
+                    },
+                    {
+                        "position": 1,
+                        "heading": "",
+                        "subHeading": "",
+                        "description": "",
+                        "image": "https://opaaiproject.s3.ap-south-1.amazonaws.com/nextedge/dev/media/profile.jpg",
+                        "link": ""
+                    }
+                ]
+            },
+            "contactUs": {
+                "position": 12,
+                "type": "ContactUs",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Contact us",
+                "data": [
+                    {
+                        "position": 1,
+                        "name": "Assistant Director Assistant",
+                        "description": "Assistant Director",
+                        "mobile": "XXXXXXXXXX",
+                        "email": "abc@gmail.com"
+                    },
+                    {
+                        "position": 1,
+                        "name": "XYX",
+                        "description": "Assistant Director",
+                        "mobile": "XXXXXXXXXX",
+                        "email": "abc@gmail.com"
+                    },
+                    {
+                        "position": 1,
+                        "name": "XYX",
+                        "description": "Assistant Director",
+                        "mobile": "XXXXXXXXXX",
+                        "email": "abc@gmail.com"
+                    },
+                    {
+                        "position": 2,
+                        "name": "XYX",
+                        "description": "Assistant Director",
+                        "mobile": "XXXXXXXXXX",
+                        "email": "abc@gmail.com"
+                    }
+                ]
+            },
+            "venue": {
+                "position": 13,
+                "type": "Venue",
+                "backGroundColor": "#edf0f0",
+                "publish": "true",
+                "groupHeading": "Venue",
+                "data": [
+                    {
+                        "position": 1,
+                        "lat": "25.5356906",
+                        "lng": "84.8513923",
+                        "heading": "Morocco",
+                        "subHeading": ""
+                    }
+                ]
+            }
+        },
+        "eventCollaterals": "",
+        "descriptionImage": "",
+        "_id": "6582801ffef258b4f6664a5a",
+        "eventId": "kaeBaDaLmdAh_vAuNxF6a",
+        "eventName": "Smart Hospital Infrastructure Summit",
+        "eventDescription": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p>",
+        "eventType": {
+            "_id": "640597959378c4073dd6c1d4",
+            "type": "FlagShip Event",
+            "createdAt": "2023-03-06T07:34:45.966Z",
+            "updatedAt": "2023-03-09T06:57:38.226Z",
+            "__v": 0
+        },
+        "eventTag": {
+            "_id": "63c7a3b8f35aa7f5b084aa8c",
+            "tag": "Offline",
+            "createdAt": "2023-01-18T07:46:00.345Z",
+            "updatedAt": "2023-01-18T07:46:00.345Z",
+            "__v": 0
+        },
+        "venueAddress": "Morocco",
+        "onlineMeetingLink": "https://smarthospitalinfrasummit.com/",
+        "startDate": "2024-02-12T00:00:00.000Z",
+        "endDate": "2024-02-13T00:00:00.000Z",
+        "startTime": "2023-12-20T04:30:00.000Z",
+        "endTime": "2023-12-20T11:30:00.000Z",
+        "publish": true,
+        "pinned": false,
+        "paidEntry": false,
+        "studentEarlyBird": "",
+        "individualEarlyBird": "",
+        "groupOfThreeEarlyBird": "",
+        "student": "",
+        "individual": "",
+        "groupOfThree": "",
+        "recurringTag": "None",
+        "actualStartDate": "2024-02-12T00:00:00.000Z",
+        "fontStyle": "",
+        "color": "",
+        "squareImage": "https://voh-buckets.s3.ap-south-1.amazonaws.com/prod/1703051294438%3A0.7231919775970586.png",
+        "eventBannerImage": "https://voh-buckets.s3.ap-south-1.amazonaws.com/prod/1703051294827%3A0.32724989806463367.png",
+        "heading": "<p>Smart Hospital Infrastructure Summit</p>",
+        "subHeading": "",
+        "body": "<p>Understanding the Smart Healthcare Infrastructure of Morocco &amp; Exploring Investment Opportunities</p><p><br></p><p>We are thrilled to invite you to the Smart Healthcare Conference in Morocco, a pivotal event designed exclusively for healthcare professionals, investors, technology visionaries, and policy influencers. This conference serves as an essential platform addressing the critical challenges faced by Morocco’s healthcare sector, offering unparalleled opportunities for learning, collaboration, and strategic investments.</p>",
+        "keyTracks": null,
+        "speakers": null,
+        "agenda": null,
+        "whyPartnerWithUs": [],
+        "templateNo": 1,
+        "contactUs": [],
+        "groupRegistrationLink": "https://smarthospitalinfrasummit.com/",
+        "studentRegistrationLink": "https://smarthospitalinfrasummit.com/",
+        "individualRegistrationLink": "https://smarthospitalinfrasummit.com/",
+        "discussionPoints": [],
+        "createdAt": "2023-12-20T05:48:15.338Z",
+        "updatedAt": "2023-12-20T05:48:15.338Z",
+        "__v": 0
+    }
+}

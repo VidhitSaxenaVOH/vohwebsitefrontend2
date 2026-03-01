@@ -1,0 +1,29 @@
+@use 'sass:map';
+
+$breakpoints: (
+    S: 640px,
+    M: 768px,
+    L: 1024px,
+    XL: 1280px,
+    XXL: 1536px
+);
+
+@mixin mq($size: S) {
+    $width: map.get($breakpoints, $size);
+
+    @media only screen and (min-width: $width) {
+        @content;
+    }
+}
+
+@mixin center() {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @content;
+}
+
+@mixin container($width: 95%) {
+    width: $width;
+    margin-inline: auto;
+}

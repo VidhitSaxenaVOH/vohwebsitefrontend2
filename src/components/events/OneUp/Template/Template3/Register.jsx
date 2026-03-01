@@ -1,0 +1,136 @@
+import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import getYouTubeID from 'get-youtube-id';
+import LiteYouTubeEmbed from 'react-lite-youtube-embed';
+import 'react-lite-youtube-embed/dist/LiteYouTubeEmbed.css';
+
+const Register = ({ registerData, colors, fontFamily }) => {
+    // if (process.env.NODE_ENV === 'development') {
+    //     console.log(new Date(registerData.endDate) - new Date(Date.now()));
+    // }
+    const handleScroll = (sectionId, offset) => {
+        const section = document.getElementById(sectionId);
+        const scrollPosition = section.offsetTop - offset; // Adjust the offset value
+
+        window.scrollTo({
+            top: scrollPosition,
+            behavior: 'smooth',
+        });
+    };
+
+    const registerHandleScroll = () => handleScroll('registration', 70);
+    // const overviewHandleScroll = () => handleScroll('overview', 50);
+    return (
+        <section className="max-w-full relative">
+            {/* Banner Image */}
+            {/* Conditional rendering of YouTube video or Banner Image */}
+            {registerData.eventBannerFileType === 'streaming' ? (
+                <div className="relative w-full h-full">
+                    <LiteYouTubeEmbed id={getYouTubeID(registerData?.streamingUrl)} params="autoplay=1&controls=1" />
+                </div>
+            ) : (
+                <Image
+                    className="w-full h-auto object-cover"
+                    loading="lazy"
+                    quality={100}
+                    width={1000}
+                    height={1000}
+                    alt=""
+                    src={registerData.eventBannerImage}
+                />
+            )}
+            {/* <div className="absolute bottom-8 left-0 right-0 mx-auto flex items-center justify-center">
+                {registerData.registerNowText && new Date(registerData.endDate) - new Date(Date.now()) > 0 && (
+                    // console.log("Date Time Diff", Date(registerData.endDate) - Date.now()),
+                    <button
+                        onClick={registerHandleScroll}
+                        className={`text-lg py-2 px-4 hover:shadow-md rounded-md text-black hover:text-white transition duration-300`}
+                        style={{
+                            background: `linear-gradient( ${colors.tertiaryColor}, ${colors.tertiaryColor})`,
+                            width: 'fit-content',
+                            height: 'fit-content',
+                            fontFamily: `${fontFamily.font}`
+                        }}
+                        onMouseEnter={(e) => {
+                            e.target.style.background = `linear-gradient(180deg,${colors.secondaryColor}, black)`;
+                        }}
+                        onMouseLeave={(e) => {
+                            e.target.style.background = `linear-gradient(${colors.tertiaryColor}, ${colors.tertiaryColor})`;
+                        }}
+                        dangerouslySetInnerHTML={{ __html: `${registerData.registerNowText}` }}
+                    />
+                )}
+
+                <Link href={registerData.previousEditionLink} target="_blank">
+                    {registerData.previousEditionText && (
+                        <button
+                            // onClick={overviewHandleScroll}
+
+                            className={`ml-4 text-lg py-2 px-4 hover:shadow-md rounded-md text-black hover:text-white transition duration-300`}
+                            style={{
+                                background: `linear-gradient(180deg, ${colors.tertiaryColor}, ${colors.tertiaryColor})`,
+                                width: 'fit-content',
+                                height: 'fit-content',
+                                fontFamily: `${fontFamily.font}`
+                            }}
+                            onMouseEnter={(e) =>
+                                (e.target.style.background = `linear-gradient(180deg,${colors.secondaryColor}, black)`)
+                            }
+                            onMouseLeave={(e) =>
+                                (e.target.style.background = `linear-gradient(${colors.tertiaryColor}, ${colors.tertiaryColor})`)
+                            }
+                            dangerouslySetInnerHTML={{ __html: `${registerData.previousEditionText}` }}
+                        />
+                        //     {registerData.previousEditionText}
+                        // </button>
+                    )}
+                </Link>
+            </div> */}
+            <div className="absolute bottom-6 left-0 right-0 mx-auto px-2 sm:px-0 flex items-center justify-center gap-2 sm:gap-4">
+                {registerData.registerNowText && new Date(registerData.endDate) - new Date(Date.now()) > 0 && (
+                    <button
+                        onClick={registerHandleScroll}
+                        className={`text-xs sm:text-sm md:text-base py-1 px-3 sm:py-2 sm:px-4 hover:shadow-md rounded-md text-black hover:text-white transition duration-300`}
+                        style={{
+                            background: `linear-gradient(${colors.tertiaryColor}, ${colors.tertiaryColor})`,
+                            height: 'fit-content',
+                            fontFamily: `${fontFamily.font}`,
+                            whiteSpace: 'nowrap',
+                        }}
+                        onMouseEnter={(e) => {
+                            e.target.style.background = `linear-gradient(180deg,${colors.secondaryColor}, black)`;
+                        }}
+                        onMouseLeave={(e) => {
+                            e.target.style.background = `linear-gradient(${colors.tertiaryColor}, ${colors.tertiaryColor})`;
+                        }}
+                        dangerouslySetInnerHTML={{ __html: `${registerData.registerNowText}` }}
+                    />
+                )}
+
+                <Link href={registerData.previousEditionLink} target="_blank">
+                    {registerData.previousEditionText && (
+                        <button
+                            className={`text-xs sm:text-sm md:text-base py-1 px-3 sm:py-2 sm:px-4 hover:shadow-md rounded-md text-black hover:text-white transition duration-300`}
+                            style={{
+                                background: `linear-gradient(180deg, ${colors.tertiaryColor}, ${colors.tertiaryColor})`,
+                                height: 'fit-content',
+                                fontFamily: `${fontFamily.font}`,
+                                whiteSpace: 'nowrap',
+                            }}
+                            onMouseEnter={(e) =>
+                                (e.target.style.background = `linear-gradient(180deg,${colors.secondaryColor}, black)`)
+                            }
+                            onMouseLeave={(e) =>
+                                (e.target.style.background = `linear-gradient(${colors.tertiaryColor}, ${colors.tertiaryColor})`)
+                            }
+                            dangerouslySetInnerHTML={{ __html: `${registerData.previousEditionText}` }}
+                        />
+                    )}
+                </Link>
+            </div>
+        </section>
+    );
+};
+
+export default Register;
