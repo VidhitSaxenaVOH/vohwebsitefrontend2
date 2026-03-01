@@ -2,11 +2,25 @@ import EventOneUpPageComponent from '@/components/events/OneUp';
 import { enCodeEventLink } from '@/lib/events/utils';
 import { getAPICall } from '@/lib/events/network';
 
-export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+// Resolve eventId from the URL path segment.
+// Supports: "slug~eventId" (primary) and bare "slug" (pass-through).
+function extractEventId(rawId: string): string {
+  const decoded = decodeURI(rawId);
+  if (decoded.includes('~')) return decoded.split('~').at(-1) ?? decoded;
+  return decoded;
+}
+
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ eventId?: string }>;
+};
+
+export async function generateMetadata({ params, searchParams }: Props) {
   const { id } = await params;
-  const [eventData] = await getAPICall(
-    `/events/publishsection/${decodeURI(id).split('~').at(-1)}`
-  );
+  const { eventId: queryEventId } = await searchParams;
+  // Admin preview format: /events/{templateNo}?eventId={nanoid}
+  const eventId = queryEventId ?? extractEventId(id);
+  const [eventData] = await getAPICall(`/events/publishsection/${eventId}`);
 
   const event = eventData?.data;
 
@@ -28,11 +42,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   };
 }
 
-export default async function EventOneUpPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function EventOneUpPage({ params, searchParams }: Props) {
   const { id } = await params;
-  const [eventData] = await getAPICall(
-    `/events/publishsection/${decodeURI(id).split('~').at(-1)}`
-  );
+  const { eventId: queryEventId } = await searchParams;
+  // Admin preview format: /events/{templateNo}?eventId={nanoid}
+  const eventId = queryEventId ?? extractEventId(id);
+  const [eventData] = await getAPICall(`/events/publishsection/${eventId}`);
 
   return <EventOneUpPageComponent event={eventData?.data} />;
 }

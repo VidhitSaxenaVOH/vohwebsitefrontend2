@@ -1,4 +1,4 @@
-import RichTextEditor from '@/components/ReUsables/RichTextEditor';
+import RichTextEditor from '@/components/events/CkEditor_5';
 import React from 'react';
 const KeyHighlights = ({ highlightsData, colors }) => {
     const { data } = highlightsData;

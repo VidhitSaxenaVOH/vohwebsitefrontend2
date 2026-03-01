@@ -1,0 +1,4 @@
+.transition-height-width {
+  transition-property: height, width;
+  transition-delay: 200ms;
+}

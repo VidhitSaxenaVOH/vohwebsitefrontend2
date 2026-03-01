@@ -1,5 +1,5 @@
 import React from 'react';
-// import RichTextEditor from '@/components/ReUsables/RichTextEditor';
+// import RichTextEditor from '@/components/events/CkEditor_5';
 
 const KeyTracks = ({ keyTracksData, colors }) => {
     const items = keyTracksData.data;
