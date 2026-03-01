@@ -1,7 +1,7 @@
 'use client'
 
 import Heading from '@/app/components/heading'
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useNewsBySection } from '@/hooks/useNews'
@@ -15,6 +15,7 @@ const VOHTV_SECTION_ID = 5;
 
 
 const Vohtv = () => {
+  const [listVisible, setListVisible] = useState(3);
   // Fetch VOH TV videos from API
   const { news, loading } = useNewsBySection(VOHTV_SECTION_ID);
 
@@ -75,7 +76,8 @@ const Vohtv = () => {
 
   // Use API data if available, split into featured + list
   const featuredVideo = apiVideos.length > 0 ? apiVideos[0] : fallbackFeatured;
-  const videoList = apiVideos.length > 1 ? apiVideos.slice(1, 4) : fallbackVideoList;
+  const videoList = apiVideos.length > 1 ? apiVideos.slice(1, 1 + listVisible) : fallbackVideoList;
+  const hasMoreVideos = apiVideos.length > 1 + listVisible;
 
   // Loading state
   if (loading) {
@@ -210,14 +212,29 @@ const Vohtv = () => {
           </div>
 
           {/* View More Button */}
-          {/* <div className="flex justify-center mt-4">
-            <Link
-              href="/voh-tv"
-              className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
-            >
-              View More
-            </Link>
-          </div> */}
+          <div className="flex justify-center mt-4">
+            {hasMoreVideos ? (
+              <button
+                onClick={() => setListVisible(v => v + 3)}
+                className="group flex items-center gap-2 px-5 py-2 sm:px-7 sm:py-2.5 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-all duration-300 hover:shadow-lg"
+              >
+                View More
+                <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            ) : (
+              <Link
+                href="/voh-tv"
+                className="group flex items-center gap-2 px-5 py-2 sm:px-7 sm:py-2.5 bg-[#00A7B5] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#008A96] transition-all duration-300 hover:shadow-lg"
+              >
+                All VOH TV Content
+                <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-7-7l7 7-7 7" />
+                </svg>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </section>

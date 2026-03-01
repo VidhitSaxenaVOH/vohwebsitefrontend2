@@ -398,17 +398,25 @@ const Navbar = () => {
                                         <div key={item.id}>
                                             {item.hasDropdown ? (
                                                 <>
-                                                    <button
-                                                        onClick={() => toggleMobileDropdown(item.name)}
-                                                        className={`w-full flex items-center justify-between text-gray-700 hover:text-[#5CC5E5] hover:bg-gray-50 font-medium text-base transition-colors py-3 px-2 rounded-lg ${isActive(item.href) ? 'text-[#5CC5E5] bg-gray-50' : ''}`}
-                                                    >
-                                                        <span>{item.name}</span>
-                                                        {mobileExpandedItem === item.name ? (
-                                                            <FaMinus className="w-3 h-3 text-[#1BC0A8] transition-all duration-200" />
-                                                        ) : (
-                                                            <FaPlus className="w-3 h-3 text-gray-400 transition-all duration-200" />
-                                                        )}
-                                                    </button>
+                                                    <div className={`flex items-center justify-between rounded-lg hover:bg-gray-50 transition-colors ${isActive(item.href) ? 'bg-gray-50' : ''}`}>
+                                                        <a
+                                                            href={item.href}
+                                                            onClick={() => setIsMobileMenuOpen(false)}
+                                                            className={`flex-1 text-gray-700 hover:text-[#5CC5E5] font-medium text-base py-3 px-2 ${isActive(item.href) ? 'text-[#5CC5E5]' : ''}`}
+                                                        >
+                                                            {item.name}
+                                                        </a>
+                                                        <button
+                                                            onClick={() => toggleMobileDropdown(item.name)}
+                                                            className="py-3 px-3"
+                                                        >
+                                                            {mobileExpandedItem === item.name ? (
+                                                                <FaMinus className="w-3 h-3 text-[#1BC0A8] transition-all duration-200" />
+                                                            ) : (
+                                                                <FaPlus className="w-3 h-3 text-gray-400 transition-all duration-200" />
+                                                            )}
+                                                        </button>
+                                                    </div>
                                                     <div className={`overflow-hidden transition-all duration-300 ease-in-out ${mobileExpandedItem === item.name ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}>
                                                         <MobileDropdown item={item} />
                                                     </div>
@@ -494,8 +502,7 @@ const Navbar = () => {
                                                 onMouseLeave={() => item.hasDropdown && handleMouseLeave()}
                                             >
                                                 <a
-                                                    href={item.hasDropdown ? undefined : item.href}
-                                                    onClick={(e) => item.hasDropdown && e.preventDefault()}
+                                                    href={item.href}
                                                     className={`relative flex items-center gap-1 text-black hover:text-[#5CC5E5] font-medium text-base transition-colors group whitespace-nowrap cursor-pointer ${isActive(item.href) ? 'text-[#5CC5E5]' : ''}`}
                                                 >
                                                     <span className="flex items-center gap-1.5 justify-center align-bottom">

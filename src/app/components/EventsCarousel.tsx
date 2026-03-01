@@ -327,10 +327,6 @@ export default function EventsCarousel() {
                     <>
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-                      <div className="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-white shadow-md text-black text-[10px] font-bold">
-                        {ev.shortLabel}
-                      </div>
-
                       <div className="absolute inset-0 flex flex-col justify-end p-4">
                         <h3 className="text-white text-lg font-bold leading-tight mb-2">
                           {ev.title}
@@ -427,11 +423,6 @@ export default function EventsCarousel() {
                     sizes="(max-width: 768px) 70vw, 600px"
                   />
 
-                  {pos === "C" && (
-                    <div className="absolute top-4 left-1/2 -translate-x-1/2 px-6 py-2 rounded-full bg-white shadow-md text-black text-xs font-bold">
-                      {ev.shortLabel}
-                    </div>
-                  )}
                 </div>
               </div>
             );
@@ -462,19 +453,18 @@ export default function EventsCarousel() {
         </div>
 
         {/* Desktop Bottom Bar */}
-        <div className="w-[90%] md:w-[65%] mx-auto mt-4 
-                bg-[#02AABB] text-white rounded-3xl 
-                py-5 px-8 grid 
-                grid-cols-1 md:grid-cols-[2fr_1fr_1fr_auto] 
+        <div className="w-[90%] md:w-[65%] mx-auto mt-4
+                bg-[#02AABB] text-white rounded-3xl
+                py-5 px-8 flex flex-wrap
                 items-center gap-y-3 gap-x-6">
 
           {/* Title */}
-          <strong className="text-xl font-semibold text-center md:text-left line-clamp-2">
+          <strong className="flex-1 min-w-0 text-base font-semibold text-left">
             {active.title}
           </strong>
 
           {/* Date */}
-          <div className="flex items-center gap-2 justify-center md:justify-start">
+          <div className="flex items-center gap-2 shrink-0">
             <Calendar size={18} />
             <span className="font-medium whitespace-nowrap">
               {active.date}
@@ -482,7 +472,7 @@ export default function EventsCarousel() {
           </div>
 
           {/* Location */}
-          <div className="flex items-center gap-2 justify-center md:justify-start">
+          <div className="flex items-center gap-2 shrink-0">
             <MapPin size={18} />
             <span className="font-medium whitespace-nowrap">
               {active.location}
@@ -492,9 +482,8 @@ export default function EventsCarousel() {
           {/* Button */}
           <Link
             href={active.registerLink}
-            className="px-10 py-2 font-medium 
-               flex items-center gap-2 
-               justify-center md:justify-end 
+            className="shrink-0 font-medium
+               flex items-center gap-2
                whitespace-nowrap"
           >
             REGISTER NOW

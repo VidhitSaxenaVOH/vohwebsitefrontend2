@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import ContactUsForm from '@/app/contact-us/components/ContactForm';
 
 // Types
@@ -258,6 +259,7 @@ const PartnershipPage: React.FC = () => {
     { question: 'How soon can we start?', answer: 'Once we understand your objective, we propose a plan within a few days.' }
   ];
 
+
   return (
     <div className="min-h-screen bg-white font-sans antialiased">
       {/* Custom Font Import via style tag */}
@@ -410,13 +412,13 @@ const PartnershipPage: React.FC = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <button
-                  onClick={() => setContactModalOpen(true)}
+                <Link
+                  href="/contact-us"
                   className="bg-[#02BD9A] px-8 py-4 rounded-xl text-white font-semibold text-lg inline-flex items-center justify-center gap-3 font-body"
                 >
                   Start a Collaboration
                   <ArrowRightIcon />
-                </button>
+                </Link>
                 {/* <button className="px-8 py-4 rounded-xl bg-white border-2 border-slate-200 text-slate-700 font-semibold text-lg hover:border-emerald-300 hover:bg-emerald-50 transition-all duration-300 font-body">
                   Download Partnership Deck
                 </button> */}
@@ -424,11 +426,16 @@ const PartnershipPage: React.FC = () => {
               
               {/* Trust Indicators */}
               <div className="flex items-center gap-6 pt-6">
-                <div className="flex -space-x-3">
-                  {[1, 2, 3, 4, 5].map(i => (
-                    <div key={i} className="w-10 h-10 rounded-full bg-linear-to-br from-[#048DEF] to-[#02BD9A] border-2 border-white flex items-center justify-center text-white text-xs font-bold">
-                      {['H', 'P', 'T', 'G', 'A'][i - 1]}
-                    </div>
+                <div className="flex -space-x-2">
+                  {[
+                    'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368234752%3A0.7656262012315127.png',
+                    'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368298612%3A0.33580553770955857.png',
+                    'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368324468%3A0.9908029345429277.png',
+                    'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368351866%3A0.6629722127304429.png',
+                    'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368396487%3A0.47043695135547114.png',
+                    'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368420712%3A0.5658527915617253.png',
+                  ].map((src, i) => (
+                    <img key={i} src={src} alt={`Partner ${i + 1}`} className="w-14 h-14 rounded-full border-2 border-white" />
                   ))}
                 </div>
                 <p className="text-sm text-slate-500 font-body">
@@ -565,7 +572,7 @@ const PartnershipPage: React.FC = () => {
                   connects healthcare leaders, clinicians, policymakers, innovators, and institutions through powerful storytelling, knowledge exchange, and industry dialogue.
                 </p>
                 <p>
-                  <span className="font-semibold text-slate-800">We don't offer advertisements.</span>
+                  <span className="font-semibold text-slate-800">We don&apos;t offer advertisements.</span>
                   <br />
                   We build healthcare narratives, education initiatives, and thought leadership platforms that create real influence.
                 </p>
@@ -656,7 +663,7 @@ const PartnershipPage: React.FC = () => {
               
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
-                Collaborate with our content team to craft stories that convey your brand's expertise and position it as a thought leader.
+                Collaborate with our content team to craft stories that convey your brand&apos;s expertise and position it as a thought leader.
               </p>
               
               {/* Tags */}
@@ -815,14 +822,14 @@ const PartnershipPage: React.FC = () => {
               
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
-                Collaborate with our content team to craft stories that convey your brand's ideology and position it as the leader.
+                Collaborate with our content team to craft stories that convey your brand&apos;s ideology and position it as the leader.
               </p>
               
               {/* Tags */}
               <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600 font-medium font-body">
                 <span className="flex items-center">Immersive Advertorials <span className="ml-3 text-slate-300">|</span></span>
                 <span className="flex items-center">Website Widget <span className="ml-3 text-slate-300">|</span></span>
-                <span className="flex items-center">Leader's Speak <span className="ml-3 text-slate-300">|</span></span>
+                <span className="flex items-center">Leader&apos;s Speak <span className="ml-3 text-slate-300">|</span></span>
                 <span className="flex items-center">Newsletter <span className="ml-3 text-slate-300">|</span></span>
                 <span>Sponsorship</span>
               </div>
@@ -918,7 +925,7 @@ const PartnershipPage: React.FC = () => {
           </div>
           
           {/* Trust Logos Placeholder */}
-          <div className="bg-white rounded-3xl p-8 lg:p-12 border border-slate-100">
+          {/* <div className="bg-white rounded-3xl p-8 lg:p-12 border border-slate-100">
             <p className="text-center text-slate-500 mb-8 font-semibold font-body">Trusted by Leading Healthcare Organisations</p>
             <div className="flex flex-wrap justify-center items-center gap-8 lg:gap-16">
               {[1, 2, 3, 4, 5].map(i => (
@@ -927,7 +934,7 @@ const PartnershipPage: React.FC = () => {
                 </div>
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 
@@ -941,15 +948,15 @@ const PartnershipPage: React.FC = () => {
         
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-5xl font-bold text-white mb-8 font-heading">
-            Let's Build Something Meaningful for Healthcare — Together.
+            Let&apos;s Build Something Meaningful for Healthcare — Together.
           </h2>
-          <button
-            onClick={() => setContactModalOpen(true)}
+          <Link
+            href="/contact-us"
             className="inline-flex items-center gap-3 px-10 py-5 rounded-xl bg-white text-cyan-700 font-bold text-lg hover:bg-cyan-50 transition-all duration-300 shadow-xl shadow-black/20 font-body"
           >
             Start Your Collaboration
             <ArrowRightIcon />
-          </button>
+          </Link>
         </div>
       </section>
 

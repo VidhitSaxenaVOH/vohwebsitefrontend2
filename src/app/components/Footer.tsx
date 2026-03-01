@@ -56,6 +56,12 @@ const footerLinks = {
       { label: 'Brand Solutions', href: 'https://event.vohnetwork.com/events/brandsolutions' },
     ],
   },
+  vohProducts: {
+    title: 'VOH PRODUCTS',
+    links: [
+      { label: 'VOH Products', href: '/voh-products' },
+    ],
+  },
 };
 
 const socialLinks = [
@@ -184,6 +190,68 @@ function MobileCombinedTvPodcastColumn() {
   );
 }
 
+function CombinedEventsProductsColumn() {
+  return (
+    <div className="flex flex-col">
+      <div className="mb-4">
+        <h4 className="font-bold text-base mb-3 text-black">{footerLinks.events.title}</h4>
+        <ul className="space-y-2">
+          {footerLinks.events.links.map((link, index) => (
+            <li key={index}>
+              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-700 hover:text-[#1CB3C2] transition-colors duration-200 text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-bold text-base mb-3 text-black">{footerLinks.vohProducts.title}</h4>
+        <ul className="space-y-2">
+          {footerLinks.vohProducts.links.map((link, index) => (
+            <li key={index}>
+              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-700 hover:text-[#1CB3C2] transition-colors duration-200 text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function MobileCombinedEventsProductsColumn() {
+  return (
+    <div className="flex flex-col">
+      <div className="mb-2">
+        <h4 className="font-bold text-[9px] sm:text-xs mb-1 sm:mb-2 text-black">{footerLinks.events.title}</h4>
+        <ul className="space-y-0.5 sm:space-y-1">
+          {footerLinks.events.links.map((link, index) => (
+            <li key={index}>
+              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-600 hover:text-[#1CB3C2] transition-colors duration-200 text-[7px] sm:text-[9px] leading-tight block">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4 className="font-bold text-[9px] sm:text-xs mb-1 sm:mb-2 text-black">{footerLinks.vohProducts.title}</h4>
+        <ul className="space-y-0.5 sm:space-y-1">
+          {footerLinks.vohProducts.links.map((link, index) => (
+            <li key={index}>
+              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-600 hover:text-[#1CB3C2] transition-colors duration-200 text-[7px] sm:text-[9px] leading-tight block">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 // ── Main Footer ───────────────────────────────────────────────────────────────
 
 const Footer: React.FC = () => {
@@ -215,7 +283,7 @@ const Footer: React.FC = () => {
               <MobileLinkColumn title={footerLinks.news.title} links={footerLinks.news.links} />
               <MobileCombinedTvPodcastColumn />
               <MobileLinkColumn title={footerLinks.vohExclusive.title} links={footerLinks.vohExclusive.links} />
-              <MobileLinkColumn title={footerLinks.events.title} links={footerLinks.events.links} />
+              <MobileCombinedEventsProductsColumn />
             </div>
 
             <div className="flex justify-center items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
@@ -273,7 +341,7 @@ const Footer: React.FC = () => {
               <DesktopLinkColumn title={footerLinks.news.title} links={footerLinks.news.links} />
               <CombinedTvPodcastColumn />
               <DesktopLinkColumn title={footerLinks.vohExclusive.title} links={footerLinks.vohExclusive.links} />
-              <DesktopLinkColumn title={footerLinks.events.title} links={footerLinks.events.links} />
+              <CombinedEventsProductsColumn />
             </div>
           </div>
 

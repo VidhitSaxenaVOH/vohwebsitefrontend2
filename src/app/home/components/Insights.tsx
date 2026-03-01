@@ -1,13 +1,16 @@
 'use client'
 
 import Heading from '@/app/components/heading'
-import React, { useCallback } from 'react'
+import React, { useCallback, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { useNewsBySection } from '@/hooks/useNews'
 import SafeDate from '@/app/components/SafeDate'
+
+const INITIAL_VISIBLE = 4;
+const LOAD_MORE_COUNT = 4;
 
 // Section ID for Insights
 const INSIGHTS_SECTION_ID = 9;
@@ -16,6 +19,7 @@ const INSIGHTS_SECTION_ID = 9;
 
 
 const Insights = () => {
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   // Fetch insights from API
   const { news, loading } = useNewsBySection(INSIGHTS_SECTION_ID);
 
@@ -147,7 +151,7 @@ const Insights = () => {
         {/* Mobile & Tablet Layout - Grid */}
         <div className="lg:hidden">
           <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 mt-4">
-            {insights.slice(0, 4).map((insight) => (
+            {insights.slice(0, visibleCount).map((insight) => (
               <Link
                 key={`mobile-${insight.id}`}
                 href={insight.url || '#'}
@@ -184,14 +188,29 @@ const Insights = () => {
             ))}
           </div>
 
-          {/* See More Button - Mobile/Tablet Only */}
+          {/* Load More Button - Mobile/Tablet Only */}
           <div className="flex justify-center mt-6 md:mt-8">
-            <Link
-              href="/Insights"
-              className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
-            >
-              See More
-            </Link>
+            {visibleCount < insights.length ? (
+              <button
+                onClick={() => setVisibleCount(v => Math.min(v + LOAD_MORE_COUNT, insights.length))}
+                className="group flex items-center gap-2 px-5 py-2 sm:px-7 sm:py-2.5 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-all duration-300 hover:shadow-lg"
+              >
+                Load More
+                <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+            ) : (
+              <Link
+                href="/insights"
+                className="group flex items-center gap-2 px-5 py-2 sm:px-7 sm:py-2.5 bg-[#00A7B5] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#008A96] transition-all duration-300 hover:shadow-lg"
+              >
+                Explore All Insights
+                <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14m-7-7l7 7-7 7" />
+                </svg>
+              </Link>
+            )}
           </div>
         </div>
 
