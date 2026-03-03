@@ -8,7 +8,7 @@ import { useNewsBySection } from '@/hooks/useNews'
 import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for VOH TV
-const VOHTV_SECTION_ID = 5;
+const VOHTV_SECTION_ID = 10;
 
 // Format API date to "06, Nov 2025"
 

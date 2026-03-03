@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import SafeDate from '@/app/components/SafeDate';
-
+import Heading from '@/app/podcast/components/Heading';
 interface NewsItem {
   id: number;
   title: string;
@@ -49,6 +49,7 @@ export default function SponsoredClient({ articles }: SponsoredClientProps) {
 
   return (
     <>
+    <Heading title="SPONSORED" />
       <style>{`
         @keyframes marqueeScroll {
           from { transform: translateX(0); }
@@ -67,15 +68,9 @@ export default function SponsoredClient({ articles }: SponsoredClientProps) {
         <div className="max-w-full bg-white rounded-b-[20px] md:rounded-b-[40px]">
 
           {/* ── HEADING ── */}
-          <div className="pt-8 md:pt-12 pb-6 md:pb-8 max-w-7xl mx-auto px-4">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center uppercase tracking-wide"
-              style={{ fontFamily: 'var(--font-poppins)' }}
-            >
-              Sponsored Content
-            </h2>
+          <div className="pt-4 pb-4 max-w-7xl mx-auto px-4">
             <p
-              className="text-center text-[#5D5D5D]/70 text-sm md:text-base mt-3"
+              className="text-center text-[#5D5D5D]/70 text-sm md:text-base"
               style={{ fontFamily: 'var(--font-poppins)' }}
             >
               Curated healthcare stories from our trusted brand partners.
@@ -90,11 +85,11 @@ export default function SponsoredClient({ articles }: SponsoredClientProps) {
           >
             {/* Fade edges */}
             <div className="relative">
-              <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-white to-transparent" />
-              <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-white to-transparent" />
+              <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 z-10 bg-gradient-to-r from-white to-transparent" />
+              <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 z-10 bg-gradient-to-l from-white to-transparent" />
 
               <div
-                className={`marquee-track flex gap-5 px-4${marqueeHovered ? ' paused' : ''}`}
+                className={`marquee-track flex gap-5${marqueeHovered ? ' paused' : ''}`}
                 style={{ width: 'max-content' }}
               >
                 {marqueeItems.map((item, index) => (

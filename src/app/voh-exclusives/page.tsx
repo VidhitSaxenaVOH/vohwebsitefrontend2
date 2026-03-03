@@ -15,7 +15,7 @@ import IdeaLeaderPreview from './components/IdeaLeader';
 import EditorialsPreview from './components/Editorials';
 import KnowledgeHubPreview from './components/KnowledgeHub';
 import InsightsPreview from './components/Insights';
-
+import Heading from '@/app/podcast/components/Heading';
 export const dynamic = 'force-dynamic';
 
 export default async function VOHExclusivesPage() {
@@ -83,6 +83,7 @@ export default async function VOHExclusivesPage() {
 
   return (
     <>
+    <Heading title="VOH-EXCLUSIVES" />
       {/* Hero carousel from Home */}
       <Exclusives />
 

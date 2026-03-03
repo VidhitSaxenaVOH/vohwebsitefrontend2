@@ -91,13 +91,12 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
             
             {/* Category Badge */}
             <div className="mb-6">
-  <Link
-    href={`/${categorySlug}`}
-    className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded hover:bg-[#00A7B5] hover:text-white transition-colors"
+  <span
+    className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded"
     style={{ fontFamily: "var(--font-ibm)" }}
   >
     {categoryName}
-  </Link>
+  </span>
 </div>
 
 
@@ -165,12 +164,12 @@ export default function TextContentLayout({ content }: TextContentLayoutProps) {
                 </div>
                 
                 {/* Image Caption */}
-                {content.hero_image_caption && (
+                {content.subtitle && (
                   <p
                     className="italic text-gray-500 text-sm mb-8"
                     style={{ fontFamily: "var(--font-poppins)" }}
                   >
-                    {content.hero_image_caption}
+                    {content.subtitle}
                   </p>
                 )}
               </>

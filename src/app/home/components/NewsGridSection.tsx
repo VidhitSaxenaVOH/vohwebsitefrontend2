@@ -17,7 +17,7 @@ interface NewsGridSectionProps {
 }
 
 const NewsGridSection: React.FC<NewsGridSectionProps> = ({
-  sectionId = 2,
+  sectionId = 5,
   showReadMore = true,
   readMoreUrl = '/news',
   initialData,

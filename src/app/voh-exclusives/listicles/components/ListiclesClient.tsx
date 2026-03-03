@@ -26,12 +26,12 @@ export default function ListiclesClient({ articles }: ListiclesClientProps) {
       <section className="bg-[#EBF2F3]">
         <div className="max-w-full bg-white rounded-b-[20px] md:rounded-b-[40px]">
           <div className="py-8 md:py-12 max-w-7xl mx-auto px-4">
-            <h2
-              className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center mb-8 uppercase tracking-wide"
-              style={{ fontFamily: "var(--font-poppins)" }}
-            >
-              Listicles
-            </h2>
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-1.5 h-8 bg-[#00A7B5] rounded-full" />
+              <h2 className="text-2xl md:text-3xl font-bold text-[#363030] tracking-tight" style={{ fontFamily: 'var(--font-ibm)' }}>
+                LISTICLES
+              </h2>
+            </div>
             <p className="text-center text-gray-500 text-xl">No listicles available yet.</p>
           </div>
         </div>
@@ -56,12 +56,12 @@ export default function ListiclesClient({ articles }: ListiclesClientProps) {
       <div className="max-w-full bg-white rounded-b-[20px] md:rounded-b-[40px]">
         <div className="py-8 md:py-12 max-w-7xl mx-auto">
           {/* Heading */}
-          <h2
-            className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center mb-8 md:mb-12 uppercase tracking-wide"
-            style={{ fontFamily: "var(--font-poppins)" }}
-          >
-            Listicles
-          </h2>
+          <div className="flex items-center gap-3 mb-8 md:mb-10 px-4 md:px-8">
+            <div className="w-1.5 h-8 bg-[#00A7B5] rounded-full" />
+            <h2 className="text-2xl md:text-3xl font-bold text-[#363030] tracking-tight" style={{ fontFamily: 'var(--font-ibm)' }}>
+              LISTICLES
+            </h2>
+          </div>
 
           {/* Top Row - 3 Cards with Center Larger */}
           <div className="flex flex-col md:flex-row items-end justify-center align-middle gap-4 md:gap-10 mb-6 md:mb-10">
@@ -209,7 +209,7 @@ export default function ListiclesClient({ articles }: ListiclesClientProps) {
                 className="px-8 py-1.5 bg-[#363030] text-white text-sm md:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 style={{ fontFamily: "var(--font-poppins)" }}
               >
-                Load More ({remainingCount} more)
+                Load More 
               </button>
             </div>
           )}

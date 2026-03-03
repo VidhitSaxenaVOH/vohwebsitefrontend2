@@ -17,7 +17,7 @@ import PartnershipOpportunities from '@/app/home/components/PartnershipOpportuni
 import Tv from '@/app/home/components/Vohtv';
 import DailyBroadcastPreview from './components/DailyBroadcastPreview';
 import ExpertSpeaksPreview from './components/ExpertSpeaksPreview';
-
+import Heading from '@/app/podcast/components/Heading'; 
 export const dynamic = 'force-dynamic';
 
 export default async function VOHTVPage() {
@@ -71,6 +71,7 @@ export default async function VOHTVPage() {
 
   return (
     <>
+    <Heading title="VOH-TV" />
       {/* VOH-TV Hero/Banner */}
       <Tv />
 

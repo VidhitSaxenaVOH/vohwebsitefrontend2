@@ -62,12 +62,9 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
       <section className="py-8 md:py-12 md:pb-0 px-4 md:px-8 lg:px-16 max-w-7xl mx-auto">
         {/* Category Badge */}
         <div className="text-center mb-3">
-          <Link
-            href={`/${content.sections[0]?.slug || 'news'}`}
-            className="inline-block w-fit px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded hover:bg-[#00A7B5] hover:text-white transition-colors"
-          >
+          <span className="inline-block w-fit px-3 py-1 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-xs font-semibold rounded">
             {category.name}
-          </Link>
+          </span>
         </div>
 
         {/* Title */}

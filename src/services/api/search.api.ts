@@ -1,11 +1,12 @@
 /**
- * Search API Service (Axios Version)
- * Path: website/services/api/search.api.ts
+ * Search API Service
+ * Path: src/services/api/search.api.ts
  */
 
 import axiosInstance from "@/lib/api/axios";
 import type { News } from "@/types/news.types";
 
+// ─── Legacy types (keep for backwards compat) ──────────────────────────────
 export interface SearchParams {
   q: string;
   limit?: number;
@@ -24,70 +25,65 @@ export interface SearchResponse {
   totalPages: number;
 }
 
+// ─── Global search types ───────────────────────────────────────────────────
+export interface EventSearchResult {
+  id: number;
+  name: string;
+  event_image: string | null;
+  event_date: string;
+  location: string;
+  tag_name: string | null;
+  url: string;         // cta_url if set, else /events/[id]
+  is_external: boolean;
+}
+
+export interface GlobalSearchResponse {
+  news: News[];
+  events: EventSearchResult[];
+  total: number;
+  newsTotal: number;
+  query: string;
+  limit: number;
+  offset: number;
+  page: number;
+  totalPages: number;
+}
+
+// ─── Service ───────────────────────────────────────────────────────────────
 export class SearchApiService {
-  private endpoint = "/api/news/search";
+  private newsEndpoint   = "/api/news/search";
+  private globalEndpoint = "/api/search";
 
-  /**
-   * Search news articles
-   */
+  /** Legacy — searches news table only */
   async search(params: SearchParams): Promise<SearchResponse> {
-    try {
-      const finalParams = {
-        ...params,
-        q: params.q.trim(),
-        status: params.status ?? "published", // default to published
-      };
+    const finalParams = {
+      ...params,
+      q: params.q.trim(),
+      status: params.status ?? "published",
+    };
+    const response = await axiosInstance.get(this.newsEndpoint, { params: finalParams });
+    return response.data;
+  }
 
-
-      const response = await axiosInstance.get(this.endpoint, {
-        params: finalParams,
-      });
-
-
-      return response.data;
-    } catch (error: any) {
-      throw error;
-    }
+  /** Legacy convenience */
+  async searchNews(query: string, limit = 20): Promise<SearchResponse> {
+    return this.search({ q: query, limit, status: "published" });
   }
 
   /**
-   * Search by type (convenience methods)
+   * Global search — searches news (all types/sections) + events table.
+   * Returns categorised results ready for SearchPage.
    */
-  async searchNews(
+  async globalSearch(
     query: string,
-    limit: number = 20
-  ): Promise<SearchResponse> {
-    return this.search({
-      q: query,
-      limit,
-      status: "published",
+    limit = 40,
+    offset = 0
+  ): Promise<GlobalSearchResponse> {
+    const response = await axiosInstance.get(this.globalEndpoint, {
+      params: { q: query.trim(), limit, offset, status: "published" },
     });
-  }
-
-  async searchVideos(
-    query: string,
-    limit: number = 20
-  ): Promise<SearchResponse> {
-    return this.search({
-      q: query,
-      news_type: "video",
-      limit,
-      status: "published",
-    });
-  }
-
-  async searchWebStories(
-    query: string,
-    limit: number = 20
-  ): Promise<SearchResponse> {
-    return this.search({
-      q: query,
-      news_type: "web_story",
-      limit,
-      status: "published",
-    });
+    return response.data;
   }
 }
 
-// Export singleton instance
 export const searchApi = new SearchApiService();

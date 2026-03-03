@@ -113,7 +113,7 @@ export default function CompassionateVoices({ episodes }: CompassionateVoicesPro
                 onClick={handleLoadMore}
                 className="px-8 py-2.5 bg-[#363030] text-white text-sm font-semibold rounded-full hover:bg-[#00A7B5] transition-colors shadow-md"
               >
-                Load More ({remainingCount} more)
+                Load More
               </button>
             </div>
           )}

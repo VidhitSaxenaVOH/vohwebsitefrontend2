@@ -209,7 +209,7 @@ export default function IdeaLeaderClient({ articles }: IdeaLeaderClientProps) {
                 className="px-8 py-1.5 bg-[#363030] text-white text-sm md:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
                 style={{ fontFamily: "var(--font-poppins)" }}
               >
-                Load More ({remainingCount} more)
+                Load More
               </button>
             </div>
           )}
