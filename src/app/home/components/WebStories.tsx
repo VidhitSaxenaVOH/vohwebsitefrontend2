@@ -26,8 +26,17 @@ export default async function WebStories() {
     return null;
   }
 
+  // Sort by published_at descending and take only the 5 latest
+  const latestStories = [...allStories]
+    .sort((a, b) => {
+      const dateA = new Date(a.published_at || a.created_at || 0).getTime();
+      const dateB = new Date(b.published_at || b.created_at || 0).getTime();
+      return dateB - dateA;
+    })
+    .slice(0, 5);
+
   // Transform data to extract CTA info from content_blocks
-  const transformedStories: WebStory[] = allStories
+  const transformedStories: WebStory[] = latestStories
     .map((story) => {
       // Validate required data
       if (!story.title || !story.hero_image) {

@@ -16,6 +16,7 @@ const LeadersVoices = dynamic(() => import('@/app/home/components/LeadersVoices'
 const TrustedLeaders = dynamic(() => import('@/app/home/components/TrustedLeaders'));
 const Vohtv = dynamic(() => import('@/app/home/components/Vohtv'));
 const PartnershipOpportunities = dynamic(() => import('@/app/home/components/PartnershipOpportunities'));
+const VohProducts = dynamic(() => import('@/app/home/components/VohProducts'));
 
 import { newsApi } from '@/services/api/news.api';
 import type { News } from '@/types/news.types';
@@ -62,7 +63,7 @@ const page = async () => {
   return (
     <>
     <NewsTicker initialData={tickerData} />
-    <NewsGridSection sectionId={5} initialData={newsGridData} />
+    <NewsGridSection sectionId={2} initialData={newsGridData} />
     <Events/>
     <WhyChooseUs />
     <WebStories />
@@ -72,6 +73,7 @@ const page = async () => {
     <LeadersVoices />
     <TrustedLeaders />
     <Vohtv />
+    <VohProducts />
     <PartnershipOpportunities />
     </>
   )

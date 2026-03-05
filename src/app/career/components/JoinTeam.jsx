@@ -61,7 +61,7 @@ const JoinTeam = () => {
                         href="mailto:careers@vohnetwork.com"
                         className="text-[#03A8BF] hover:underline"
                     >
-                        careers@vohnetwork.com
+                        hr@vohnetwork.com
                     </a>
                 </p>
 

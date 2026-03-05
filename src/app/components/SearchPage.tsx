@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { FaSearch, FaChevronLeft, FaChevronRight, FaFacebook, FaInstagram, FaYoutube, FaLinkedin, FaCalendarAlt, FaMapMarkerAlt, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaSearch, FaFacebook, FaInstagram, FaYoutube, FaLinkedin, FaCalendarAlt, FaMapMarkerAlt, FaExternalLinkAlt } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -23,144 +23,74 @@ interface SearchPageProps {
   initialQuery?: string;
 }
 
-/** Sort results into section buckets — each item goes into exactly one bucket. */
-function categorise(items: News[]) {
-  const podcast:    News[] = [];
-  const vohTv:      News[] = [];
-  const exclusives: News[] = [];
-  const news:       News[] = [];
-
-  for (const item of items) {
-    const slugs = item.sections?.map(s => s.slug) ?? [];
-    if (item.news_type === 'video' && slugs.includes('podcast')) {
-      podcast.push(item);
-    } else if (item.news_type === 'video' && slugs.includes('voh-tv')) {
-      vohTv.push(item);
-    } else if (slugs.includes('voh-exclusives')) {
-      exclusives.push(item);
-    } else {
-      news.push(item);
-    }
-  }
-
-  return { news, podcast, vohTv, exclusives };
-}
-
 function getCategoryLabel(item: News): string {
   if (item.subsections?.length) return item.subsections[0].name;
   if (item.sections?.length)    return item.sections[0].name;
   return 'General';
 }
 
-function ScrollStrip({ children }: { children: React.ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const scroll = (dir: 'left' | 'right') =>
-    ref.current?.scrollBy({ left: dir === 'left' ? -300 : 300, behavior: 'smooth' });
+function ResultRow({ item, onClose }: { item: News; onClose: () => void }) {
+  const excerpt = item.seo_description || item.description || '';
   return (
-    <div className="relative group">
-      <button onClick={() => scroll('left')}
-        className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 bg-white shadow-lg rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-        <FaChevronLeft className="w-3 h-3 text-gray-600" />
-      </button>
-      <div ref={ref} className="flex gap-4 overflow-x-auto pb-2"
-        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-        {children}
+    <Link href={item.url ?? '#'} onClick={onClose} className="flex items-start gap-4 py-4 group">
+      <div className="flex-1 min-w-0">
+        <span className="text-[10px] font-semibold text-[#1D9AEC] uppercase tracking-wide mb-1 block">
+          {getCategoryLabel(item)}
+        </span>
+        <h3 className="text-base font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-[#1D9AEC] transition-colors">
+          {item.title}
+        </h3>
+        {excerpt && (
+          <p className="mt-1 text-sm text-gray-500 line-clamp-2">{excerpt}</p>
+        )}
       </div>
-      <button onClick={() => scroll('right')}
-        className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 bg-white shadow-lg rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-        <FaChevronRight className="w-3 h-3 text-gray-600" />
-      </button>
-    </div>
-  );
-}
-
-function SectionTitle({ label, count }: { label: string; count: number }) {
-  return (
-    <h2 className="text-lg font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200 flex items-center gap-2">
-      {label}
-      <span className="text-xs font-medium text-white bg-[#1D9AEC] rounded-full px-2 py-0.5">{count}</span>
-    </h2>
-  );
-}
-
-function NewsCard({ item, onClose }: { item: News; onClose: () => void }) {
-  return (
-    <Link href={item.url ?? '#'} onClick={onClose} className="shrink-0 w-[240px] group">
-      <div className="flex gap-3">
-        <div className="relative w-20 aspect-video rounded-lg overflow-hidden shrink-0">
-          <Image src={item.hero_image || '/placeholder.jpg'} alt={item.title} fill
-            className="object-cover" unoptimized={!!item.hero_image?.startsWith('http')} />
+      {item.hero_image && (
+        <div className="relative w-32 aspect-video shrink-0 rounded-lg overflow-hidden">
+          <Image src={item.hero_image} alt={item.title} fill
+            className="object-cover" unoptimized={item.hero_image.startsWith('http')} />
         </div>
-        <div className="flex-1 min-w-0">
-          <span className="inline-block px-2 py-0.5 text-[9px] font-medium text-white bg-[#1D9AEC] rounded mb-1">
-            {getCategoryLabel(item)}
-          </span>
-          <h3 className="text-xs font-medium text-gray-800 line-clamp-3 group-hover:text-[#1D9AEC] transition-colors">
-            {item.title}
-          </h3>
-        </div>
-      </div>
+      )}
     </Link>
   );
 }
 
-function ThumbCard({ item, onClose }: { item: News; onClose: () => void }) {
-  return (
-    <Link href={item.url ?? '#'} onClick={onClose} className="group">
-      <div className="relative aspect-video rounded-lg overflow-hidden mb-2">
-        <Image src={item.hero_image || '/placeholder.jpg'} alt={item.title} fill
-          className="object-cover group-hover:scale-105 transition-transform duration-300"
-          unoptimized={!!item.hero_image?.startsWith('http')} />
-      </div>
-      <h3 className="text-xs font-medium text-gray-800 line-clamp-2 group-hover:text-[#1D9AEC] transition-colors">
-        {item.title}
-      </h3>
-    </Link>
-  );
-}
-
-/** Event card — opens cta_url in a new tab if external, otherwise same tab */
-function EventCard({ event, onClose }: { event: EventSearchResult; onClose: () => void }) {
+function EventRow({ event, onClose }: { event: EventSearchResult; onClose: () => void }) {
   const formattedDate = event.event_date
     ? new Date(event.event_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
     : '';
-
   const handleClick = () => { if (!event.is_external) onClose(); };
-
   return (
-    <a
-      href={event.url}
-      onClick={handleClick}
+    <a href={event.url} onClick={handleClick}
       target={event.is_external ? '_blank' : '_self'}
       rel={event.is_external ? 'noopener noreferrer' : undefined}
-      className="group flex gap-3 w-[280px] shrink-0 cursor-pointer"
-    >
-      <div className="relative w-20 aspect-video rounded-lg overflow-hidden shrink-0">
-        <Image src={event.event_image || '/placeholder.jpg'} alt={event.name} fill
-          className="object-cover group-hover:scale-105 transition-transform duration-300"
-          unoptimized={!!event.event_image?.startsWith('http')} />
-      </div>
+      className="flex items-start gap-4 py-4 group cursor-pointer">
       <div className="flex-1 min-w-0">
-        {event.tag_name && (
-          <span className="inline-block px-2 py-0.5 text-[9px] font-medium text-white bg-[#1D9AEC] rounded mb-1">
-            {event.tag_name}
-          </span>
-        )}
-        <h3 className="text-xs font-medium text-gray-800 line-clamp-2 group-hover:text-[#1D9AEC] transition-colors mb-1 flex items-start gap-1">
+        <span className="text-[10px] font-semibold text-[#1D9AEC] uppercase tracking-wide mb-1 block">
+          {event.tag_name || 'Event'}
+        </span>
+        <h3 className="text-base font-bold text-gray-900 leading-snug line-clamp-2 group-hover:text-[#1D9AEC] transition-colors flex items-start gap-1">
           {event.name}
-          {event.is_external && <FaExternalLinkAlt className="w-2.5 h-2.5 mt-0.5 shrink-0 text-gray-400" />}
+          {event.is_external && <FaExternalLinkAlt className="w-3 h-3 mt-1 shrink-0 text-gray-400" />}
         </h3>
-        {formattedDate && (
-          <p className="text-[10px] text-gray-500 flex items-center gap-1">
-            <FaCalendarAlt className="w-2.5 h-2.5" /> {formattedDate}
-          </p>
-        )}
-        {event.location && (
-          <p className="text-[10px] text-gray-500 flex items-center gap-1 mt-0.5">
-            <FaMapMarkerAlt className="w-2.5 h-2.5" /> {event.location}
-          </p>
-        )}
+        <div className="flex flex-wrap items-center gap-3 mt-1">
+          {formattedDate && (
+            <p className="text-xs text-gray-500 flex items-center gap-1">
+              <FaCalendarAlt className="w-3 h-3" /> {formattedDate}
+            </p>
+          )}
+          {event.location && (
+            <p className="text-xs text-gray-500 flex items-center gap-1">
+              <FaMapMarkerAlt className="w-3 h-3" /> {event.location}
+            </p>
+          )}
+        </div>
       </div>
+      {event.event_image && (
+        <div className="relative w-32 aspect-video shrink-0 rounded-lg overflow-hidden">
+          <Image src={event.event_image} alt={event.name} fill
+            className="object-cover" unoptimized={event.event_image.startsWith('http')} />
+        </div>
+      )}
     </a>
   );
 }
@@ -175,8 +105,6 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
   const [hasSearched,  setHasSearched]  = useState(false);
   const [error,        setError]        = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-
-  const { news, podcast, vohTv, exclusives } = categorise(newsResults);
 
   useEffect(() => {
     if (isOpen) setTimeout(() => inputRef.current?.focus(), 100);
@@ -280,7 +208,7 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
       </div>
 
       {/* ── Results ── */}
-      <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-8">
+      <div className="max-w-3xl mx-auto px-4 md:px-8 py-8">
 
         {hasSearched && searchQuery && (
           <div className="mb-8 text-center">
@@ -304,53 +232,9 @@ const SearchPage: React.FC<SearchPageProps> = ({ isOpen, onClose, initialQuery =
         )}
 
         {!isLoading && hasResults && (
-          <div className="space-y-10">
-
-            {news.length > 0 && (
-              <section>
-                <SectionTitle label="News" count={news.length} />
-                <ScrollStrip>
-                  {news.map(item => <NewsCard key={item.id} item={item} onClose={onClose} />)}
-                </ScrollStrip>
-              </section>
-            )}
-
-            {podcast.length > 0 && (
-              <section>
-                <SectionTitle label="Podcast" count={podcast.length} />
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {podcast.map(item => <ThumbCard key={item.id} item={item} onClose={onClose} />)}
-                </div>
-              </section>
-            )}
-
-            {vohTv.length > 0 && (
-              <section>
-                <SectionTitle label="VOH TV" count={vohTv.length} />
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {vohTv.map(item => <ThumbCard key={item.id} item={item} onClose={onClose} />)}
-                </div>
-              </section>
-            )}
-
-            {exclusives.length > 0 && (
-              <section>
-                <SectionTitle label="VOH Exclusives" count={exclusives.length} />
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {exclusives.map(item => <ThumbCard key={item.id} item={item} onClose={onClose} />)}
-                </div>
-              </section>
-            )}
-
-            {eventResults.length > 0 && (
-              <section>
-                <SectionTitle label="Events" count={eventResults.length} />
-                <ScrollStrip>
-                  {eventResults.map(ev => <EventCard key={ev.id} event={ev} onClose={onClose} />)}
-                </ScrollStrip>
-              </section>
-            )}
-
+          <div className="divide-y divide-gray-200">
+            {newsResults.map(item => <ResultRow key={item.id} item={item} onClose={onClose} />)}
+            {eventResults.map(ev => <EventRow key={ev.id} event={ev} onClose={onClose} />)}
           </div>
         )}
 

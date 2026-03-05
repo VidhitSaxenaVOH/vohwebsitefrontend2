@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { useNewsBySection } from '@/hooks/useNews'
 import SafeDate from '@/app/components/SafeDate'
 
-const PODCAST_SECTION_ID = 6;
+const PODCAST_SECTION_ID = 3;
 
 interface PodcastEpisode {
   id: number
@@ -29,13 +29,16 @@ const Podcast = () => {
     { id: 5, title: 'Future of Telemedicine', date: '22 June, 2025', image: '/podcast1.jpg', url: '/Podcast/telemedicine' },
   ];
 
-  const apiEpisodes: PodcastEpisode[] = news.map((item) => {
-    let url = item.url || '/news';
-    if (url.startsWith('http://') || url.startsWith('https://')) {
-      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
-    }
-    return { id: item.id, title: item.title, date: item.published_at || item.date, image: item.hero_image || '/podcast1.jpg', url };
-  });
+  const apiEpisodes: PodcastEpisode[] = [...news]
+    .sort((a, b) => new Date(b.published_at || b.date).getTime() - new Date(a.published_at || a.date).getTime())
+    .slice(0, 3)
+    .map((item) => {
+      let url = item.url || '/news';
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        try { url = new URL(url).pathname; } catch { /* keep as-is */ }
+      }
+      return { id: item.id, title: item.title, date: item.published_at || item.date, image: item.hero_image || '/podcast1.jpg', url };
+    });
 
   const episodes = apiEpisodes.length > 0 ? apiEpisodes : fallbackEpisodes;
 
@@ -132,7 +135,7 @@ const Podcast = () => {
                 >
                   {episodes.map((ep) => (
                     <div key={ep.id} className="relative h-full" style={{ width: `${100 / episodes.length}%` }}>
-                      <Image src={ep.image} alt={ep.title} fill loading="lazy" sizes="100vw" className="object-cover" />
+                      <Image src={ep.image} alt={ep.title} fill loading="lazy" sizes="100vw" className="object-cover" unoptimized={ep.image.startsWith('http')} />
                     </div>
                   ))}
                 </div>
@@ -203,7 +206,7 @@ const Podcast = () => {
                       onClick={relPos === 1 ? goToNext : relPos === -1 ? goToPrevious : undefined}
                     >
                       <div className={`relative w-[560px] aspect-video overflow-hidden shadow-2xl ${relPos === 0 ? 'rounded-2xl ring-2 ring-[#00A7B5]/30' : 'rounded-xl'}`}>
-                        <Image src={ep.image} alt={ep.title} fill loading="lazy" sizes="560px" className="object-cover" />
+                        <Image src={ep.image} alt={ep.title} fill loading="lazy" sizes="560px" className="object-cover" unoptimized={ep.image.startsWith('http')} />
                       </div>
                     </div>
                   );

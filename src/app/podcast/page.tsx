@@ -108,7 +108,7 @@ export default async function PodcastPage() {
   return (
     <>
       {/* Page Header */}
-      <Heading title="PODCASTS" />
+      {/* <Heading title="PODCASTS" /> */}
       
       {/* Hero/Banner - If you have one */}
       <Podcast />

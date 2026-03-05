@@ -165,6 +165,7 @@ const Insights = () => {
                       alt={insight.title}
                       fill
                       className="transition-transform duration-300 group-hover:scale-105 object-contain"
+                      unoptimized={insight.image.startsWith('http')}
                     />
                   </div>
 
@@ -245,6 +246,7 @@ const Insights = () => {
                             alt={insight.title}
                             fill
                             className="transition-transform duration-300 group-hover:scale-105 object-contain"
+                            unoptimized={insight.image.startsWith('http')}
                           />
                         </div>
 

@@ -4,8 +4,8 @@ import FlagShipCard from './FlagShipEventCard';
 const BREAKPOINTS = {
     0:    { slidesPerView: 1.15, spaceBetween: 12 },
     640:  { slidesPerView: 2.2,  spaceBetween: 16 },
-    1024: { slidesPerView: 3.2,  spaceBetween: 20 },
-    1280: { slidesPerView: 3.5,  spaceBetween: 20 },
+    1024: { slidesPerView: 3,    spaceBetween: 20 },
+    1280: { slidesPerView: 3,    spaceBetween: 20 },
 };
 
 export default function FlagShip({ events }: any) {

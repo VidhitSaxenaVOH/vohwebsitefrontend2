@@ -616,7 +616,7 @@ const PartnershipPage: React.FC = () => {
             <div className="relative flex items-center justify-center">
               <div className="relative w-full max-w-[450px]">
                 <img 
-                  src="/image-colab-section3.png"
+                  src="https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772737239674%3A0.5547716520556014.png"
                   alt="VOH Partnership - Targeted Healthcare Audience, Credibility & Trust, Thought Leadership Positioning, Integrated Media Presence"
                   className="w-full h-auto"
                 />

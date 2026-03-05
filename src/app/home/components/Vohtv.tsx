@@ -8,7 +8,7 @@ import { useNewsBySection } from '@/hooks/useNews'
 import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for VOH TV
-const VOHTV_SECTION_ID = 10;
+const VOHTV_SECTION_ID = 5;
 
 // Format API date to "06, Nov 2025"
 
@@ -139,6 +139,7 @@ const Vohtv = () => {
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="transition-transform duration-300 group-hover:scale-105 object-cover"
+                  unoptimized={featuredVideo.thumbnail.startsWith('http')}
                 />
                 {/* Play Button Overlay */}
                 <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -183,6 +184,7 @@ const Vohtv = () => {
                       loading="lazy"
                       sizes="(max-width: 768px) 160px, 192px"
                       className="transition-transform duration-300 group-hover:scale-105 object-cover"
+                      unoptimized={video.thumbnail.startsWith('http')}
                     />
                     {/* Small Play Button */}
                     <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -212,7 +214,7 @@ const Vohtv = () => {
           </div>
 
           {/* View More Button */}
-          <div className="flex justify-center mt-4">
+          {/* <div className="flex justify-center mt-4">
             {hasMoreVideos ? (
               <button
                 onClick={() => setListVisible(v => v + 3)}
@@ -234,7 +236,7 @@ const Vohtv = () => {
                 </svg>
               </Link>
             )}
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

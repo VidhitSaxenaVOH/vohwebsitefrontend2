@@ -17,7 +17,7 @@ interface NewsGridSectionProps {
 }
 
 const NewsGridSection: React.FC<NewsGridSectionProps> = ({
-  sectionId = 5,
+  sectionId = 2,
   showReadMore = true,
   readMoreUrl = '/news',
   initialData,
@@ -129,6 +129,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                       priority
                       sizes="(max-width: 768px) 100vw, 0vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      unoptimized={allFeaturedNews[0].image.startsWith('http')}
                     />
                   </div>
                   <div className="py-3">
@@ -164,6 +165,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                             loading="lazy"
                             sizes="50vw"
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            unoptimized={article.image.startsWith('http')}
                           />
                         </div>
                         <div className="py-2">
@@ -204,6 +206,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                           loading="lazy"
                           sizes="112px"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
+                          unoptimized={article.image.startsWith('http')}
                         />
                       </div>
                       <div className="flex flex-col">
@@ -245,6 +248,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               loading="lazy"
                               sizes="96px"
                               className="object-cover transition-transform duration-300 group-hover:scale-110"
+                              unoptimized={item.image.startsWith('http')}
                             />
                           </div>
                           <div className="flex-1 min-w-0 flex flex-col justify-center">
@@ -290,6 +294,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                       priority
                       sizes="(max-width: 1024px) 100vw, 0vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      unoptimized={allFeaturedNews[0].image.startsWith('http')}
                     />
                   </div>
                   <div className="py-4">
@@ -326,6 +331,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               loading="lazy"
                               sizes="(max-width: 1024px) 50vw, 0vw"
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              unoptimized={article.image.startsWith('http')}
                             />
                           </div>
                           <div className="p-3">
@@ -373,6 +379,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 loading="lazy"
                                 sizes="80px"
                                 className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                unoptimized={item.image.startsWith('http')}
                               />
                             </div>
                             <div className="flex-1 min-w-0 flex flex-col justify-center">
@@ -424,6 +431,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 loading="lazy"
                                 sizes="25vw"
                                 className="transition-transform duration-300 group-hover:scale-105"
+                                unoptimized={article.image.startsWith('http')}
                               />
                             </div>
                             <div className="py-1">
@@ -464,6 +472,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                             priority
                             sizes="(max-width: 1280px) 50vw, 640px"
                             className="transition-transform duration-300 group-hover:scale-105"
+                            unoptimized={middleColumnNews[0].image.startsWith('http')}
                           />
                         </div>
                         <div className="p-2">
@@ -496,6 +505,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               loading="lazy"
                               sizes="128px"
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              unoptimized={middleColumnNews[1].image.startsWith('http')}
                             />
                           </div>
                           <div className="flex-1">
@@ -543,6 +553,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 loading="lazy"
                                 sizes="96px"
                                 className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                unoptimized={item.image.startsWith('http')}
                               />
                             </div>
                             <div className="flex-1 min-w-0 flex flex-col justify-center">

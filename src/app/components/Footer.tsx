@@ -6,6 +6,7 @@ import { RiTwitterXFill } from "react-icons/ri";
 import { BiLogoFacebook } from "react-icons/bi";
 import { AiFillLinkedin } from "react-icons/ai";
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface LinkItem {
   label: string;
@@ -51,9 +52,9 @@ const footerLinks = {
   events: {
     title: 'EVENTS',
     links: [
-      { label: 'Health Awareness', href: 'https://event.vohnetwork.com/events/publichealthawareness' },
-      { label: 'Conferences & Summits', href: 'https://event.vohnetwork.com/events/flagshipevent' },
-      { label: 'Brand Solutions', href: 'https://event.vohnetwork.com/events/brandsolutions' },
+      { label: 'Health Awareness', href: '/events/publichealthawareness' },
+      { label: 'Conferences & Summits', href: '/events/flagshipevent' },
+      { label: 'Brand Solutions', href: '/events/brandsolutions' },
     ],
   },
   vohProducts: {
@@ -144,16 +145,7 @@ function CombinedTvPodcastColumn() {
         </ul>
       </div>
       <div>
-        <h4 className="font-bold text-base mb-3 text-black">{footerLinks.podcast.title}</h4>
-        <ul className="space-y-2">
-          {footerLinks.podcast.links.map((link, index) => (
-            <li key={index}>
-              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-700 hover:text-[#1CB3C2] transition-colors duration-200 text-sm">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Link href="/podcast" className="font-bold text-base mb-3 text-black hover:text-[#1CB3C2] transition-colors duration-200 block">{footerLinks.podcast.title}</Link>
       </div>
     </div>
   );
@@ -175,16 +167,7 @@ function MobileCombinedTvPodcastColumn() {
         </ul>
       </div>
       <div>
-        <h4 className="font-bold text-[9px] sm:text-xs mb-1 sm:mb-2 text-black">{footerLinks.podcast.title}</h4>
-        <ul className="space-y-0.5 sm:space-y-1">
-          {footerLinks.podcast.links.map((link, index) => (
-            <li key={index}>
-              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-600 hover:text-[#1CB3C2] transition-colors duration-200 text-[7px] sm:text-[9px] leading-tight block">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Link href="/podcast" className="font-bold text-[9px] sm:text-xs mb-1 sm:mb-2 text-black hover:text-[#1CB3C2] transition-colors duration-200 block">{footerLinks.podcast.title}</Link>
       </div>
     </div>
   );
@@ -206,16 +189,7 @@ function CombinedEventsProductsColumn() {
         </ul>
       </div>
       <div>
-        <h4 className="font-bold text-base mb-3 text-black">{footerLinks.vohProducts.title}</h4>
-        <ul className="space-y-2">
-          {footerLinks.vohProducts.links.map((link, index) => (
-            <li key={index}>
-              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-700 hover:text-[#1CB3C2] transition-colors duration-200 text-sm">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Link href="/voh-products" className="font-bold text-base mb-3 text-black hover:text-[#1CB3C2] transition-colors duration-200 block">{footerLinks.vohProducts.title}</Link>
       </div>
     </div>
   );
@@ -237,16 +211,7 @@ function MobileCombinedEventsProductsColumn() {
         </ul>
       </div>
       <div>
-        <h4 className="font-bold text-[9px] sm:text-xs mb-1 sm:mb-2 text-black">{footerLinks.vohProducts.title}</h4>
-        <ul className="space-y-0.5 sm:space-y-1">
-          {footerLinks.vohProducts.links.map((link, index) => (
-            <li key={index}>
-              <a href={link.href} target="_self" rel="noopener noreferrer" className="text-gray-600 hover:text-[#1CB3C2] transition-colors duration-200 text-[7px] sm:text-[9px] leading-tight block">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Link href="/voh-products" className="font-bold text-[9px] sm:text-xs mb-1 sm:mb-2 text-black hover:text-[#1CB3C2] transition-colors duration-200 block">{footerLinks.vohProducts.title}</Link>
       </div>
     </div>
   );

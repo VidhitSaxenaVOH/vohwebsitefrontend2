@@ -71,7 +71,7 @@ export default async function VOHTVPage() {
 
   return (
     <>
-    <Heading title="VOH-TV" />
+    {/* <Heading title="VOH-TV" /> */}
       {/* VOH-TV Hero/Banner */}
       <Tv />
 

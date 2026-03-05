@@ -80,6 +80,7 @@ export class AuthApiService {
       if (responseData.token) {
         localStorage.setItem('auth_token', responseData.token);
         localStorage.setItem('user', JSON.stringify(responseData.user));
+        window.dispatchEvent(new Event('auth:changed'));
       }
 
       return responseData;
@@ -119,6 +120,7 @@ export class AuthApiService {
       if (responseData.token) {
         localStorage.setItem('auth_token', responseData.token);
         localStorage.setItem('user', JSON.stringify(responseData.user));
+        window.dispatchEvent(new Event('auth:changed'));
       }
 
       return responseData;
@@ -160,6 +162,7 @@ export class AuthApiService {
       if (responseData.token) {
         localStorage.setItem('auth_token', responseData.token);
         localStorage.setItem('user', JSON.stringify(responseData.user));
+        window.dispatchEvent(new Event('auth:changed'));
       }
 
       return responseData;

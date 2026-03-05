@@ -8,7 +8,7 @@ import { useWindowSize } from '@/hooks/useWindowSize';
 import { useNewsBySection } from '@/hooks/useNews';
 
 // Define the section ID for Exclusives
-const EXCLUSIVES_SECTION_ID = 7; // ← Change this to your actual Exclusives section ID
+const EXCLUSIVES_SECTION_ID = 4; // ← Change this to your actual Exclusives section ID
 
 export default function Exclusives() {
   const [active, setActive] = useState(0);
@@ -110,8 +110,8 @@ export default function Exclusives() {
       {/* ── MOBILE LAYOUT (hidden on lg+) ── */}
       <div className="lg:hidden px-4 mt-6" style={{ fontFamily: "var(--font-ibm)" }}>
 
-        {/* Image card with gradient text overlay */}
-        <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg">
+        {/* Image — no text overlay */}
+        <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-md">
           <Image
             src={displaySlides[active].img}
             alt={displaySlides[active].title}
@@ -119,56 +119,52 @@ export default function Exclusives() {
             loading="lazy"
             sizes="(max-width: 1024px) 100vw, 0vw"
             className="object-cover transition-opacity duration-500"
+            unoptimized={displaySlides[active].img.startsWith('http')}
           />
-
-          {/* Dark gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-
           {/* Prev arrow */}
           <button
             onClick={goPrev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors"
             aria-label="Previous"
           >
             <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
             </svg>
           </button>
-
           {/* Next arrow */}
           <button
             onClick={goNext}
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/40 transition-colors backdrop-blur-sm"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center rounded-full bg-black/30 hover:bg-black/50 transition-colors"
             aria-label="Next"
           >
             <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
             </svg>
           </button>
+        </div>
 
-          {/* Text content inside card (bottom) */}
-          <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
-            <span className="inline-block px-2 py-0.5 bg-white/20 backdrop-blur-sm border border-white/40 text-white text-[10px] font-semibold rounded mb-2">
-              {displaySlides[active].tag}
-            </span>
-            <h2 className="text-white font-bold text-base leading-snug line-clamp-2 mb-1">
-              {displaySlides[active].title}
-            </h2>
-            {displaySlides[active].desc && (
-              <p className="text-white/80 text-xs leading-relaxed line-clamp-2 mb-3">
-                {displaySlides[active].desc}
-              </p>
-            )}
-            <Link
-              href={displaySlides[active].url ?? '#'}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-white text-[#2D2D2D] text-xs font-bold rounded-full hover:bg-[#00A7B5] hover:text-white transition-colors"
-            >
-              Read More
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
+        {/* Text content below image */}
+        <div key={active} className="mt-4" style={{ animation: 'slideInLeft 0.4s ease-out' }}>
+          <span className="inline-block px-2 py-0.5 border border-[#00A7B5] text-[#00A7B5] text-[10px] font-semibold rounded mb-2">
+            {displaySlides[active].tag}
+          </span>
+          <h2 className="text-gray-900 font-bold text-base leading-snug line-clamp-2 mb-2">
+            {displaySlides[active].title}
+          </h2>
+          {displaySlides[active].desc && (
+            <p className="text-gray-600 text-sm leading-relaxed line-clamp-2 mb-3">
+              {displaySlides[active].desc}
+            </p>
+          )}
+          <Link
+            href={displaySlides[active].url ?? '#'}
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#2D2D2D] text-white text-xs font-bold rounded-full hover:bg-black transition-colors"
+          >
+            Read More
+            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
         </div>
 
         {/* Dots */}
@@ -261,6 +257,7 @@ export default function Exclusives() {
                     width={width && width < 640 ? (isCenter ? 260 : 200) : (isCenter ? 400 : 260)}
                     height={width && width < 640 ? (isCenter ? 146 : 113) : (isCenter ? 225 : 146)}
                     className="rounded-md m-2 object-cover"
+                    unoptimized={slide.img.startsWith('http')}
                   />
                 </div>
               </Link>

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Calendar, MapPin } from "lucide-react";
 import { useEvents } from "@/hooks/useEvents";
-import { useWindowSize } from '@/hooks/useWindowSize';
 
 // ---------------- Type Definitions ----------------
 type Pos = "C" | "L1" | "R1" | "L2" | "R2" | "HIDE";
@@ -13,35 +12,33 @@ type Pos = "C" | "L1" | "R1" | "L2" | "R2" | "HIDE";
 export default function EventsCarousel() {
   // Fetch ALL events (not just upcoming)
   const { events: apiEvents, loading, error } = useEvents({ limit: 10 });
-  const { width: windowWidth } = useWindowSize();
   const [current, setCurrent] = useState(0);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Use API data or show loading state
   const eventsData = apiEvents.length > 0 ? apiEvents : [];
 
-  // Auto rotate
-  const start = () => {
-    stop();
-    if (eventsData.length > 0) {
-      timerRef.current = setInterval(() => {
-        setCurrent((p) => (p + 1) % eventsData.length);
-      }, 2800);
-    }
-  };
-  
-  const stop = () => {
+  // Auto rotate — defined directly in effect to avoid stale closure
+  const stopTimer = () => {
     if (timerRef.current) clearInterval(timerRef.current);
   };
 
-  // Fixed useEffect with proper cleanup
-  useEffect(() => {
-    if (eventsData.length > 0) {
-      start();
+  const startTimer = (len: number) => {
+    stopTimer();
+    if (len > 1) {
+      timerRef.current = setInterval(() => {
+        setCurrent((p) => (p + 1) % len);
+      }, 2800);
     }
-    return () => stop(); // ✅ Fixed: Proper cleanup function
+  };
+
+  useEffect(() => {
+    if (eventsData.length > 1) {
+      startTimer(eventsData.length);
+    }
+    return () => stopTimer();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventsData.length]); // ✅ Fixed: Only depend on length
+  }, [eventsData.length]);
 
   const prev = () => setCurrent((p) => (p === 0 ? eventsData.length - 1 : p - 1));
   const next = () => setCurrent((p) => (p + 1) % eventsData.length);
@@ -223,8 +220,8 @@ export default function EventsCarousel() {
       <div className="md:hidden">
         <div
           className="relative h-[200px] w-full flex justify-center select-none overflow-hidden"
-          onMouseEnter={stop}
-          onMouseLeave={start}
+          onMouseEnter={stopTimer}
+          onMouseLeave={() => startTimer(eventsData.length)}
         >
           {eventsData.map((ev, i) => {
             const pos = logical.get(i)!;
@@ -236,7 +233,7 @@ export default function EventsCarousel() {
                 style={style}
                 className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[220px] aspect-video rounded-2xl overflow-hidden shadow-xl bg-white">
+                <div className="relative w-[220px] aspect-[2/1] rounded-2xl overflow-hidden shadow-xl bg-white">
                   <Image
                     src={ev.image}
                     alt={ev.title}
@@ -301,8 +298,8 @@ export default function EventsCarousel() {
       <div className="hidden md:block lg:hidden">
         <div
           className="relative h-[270px] w-full flex justify-center select-none overflow-hidden"
-          onMouseEnter={stop}
-          onMouseLeave={start}
+          onMouseEnter={stopTimer}
+          onMouseLeave={() => startTimer(eventsData.length)}
         >
           {eventsData.map((ev, i) => {
             const pos = logical.get(i)!;
@@ -314,7 +311,7 @@ export default function EventsCarousel() {
                 style={style}
                 className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[320px] aspect-video rounded-3xl overflow-hidden shadow-xl bg-white">
+                <div className="relative w-[320px] aspect-[2/1] rounded-3xl overflow-hidden shadow-xl bg-white">
                   <Image
                     src={ev.image}
                     alt={ev.title}
@@ -401,8 +398,8 @@ export default function EventsCarousel() {
       <div className="hidden lg:block">
         <div
           className="relative h-[45vw] max-h-[400px] w-full flex justify-center select-none"
-          onMouseEnter={stop}
-          onMouseLeave={start}
+          onMouseEnter={stopTimer}
+          onMouseLeave={() => startTimer(eventsData.length)}
         >
           {eventsData.map((ev, i) => {
             const pos = logical.get(i)!;
@@ -414,7 +411,7 @@ export default function EventsCarousel() {
                 style={style}
                 className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[70vw] md:w-[600px] aspect-video rounded-4xl overflow-hidden shadow-2xl bg-white">
+                <div className="relative w-[70vw] md:w-[600px] aspect-[2/1] rounded-4xl overflow-hidden shadow-2xl bg-white">
                   <Image
                     src={ev.image}
                     alt={ev.title}
