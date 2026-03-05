@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { News } from '@/types/news.types';
+import SafeDate from '@/app/components/SafeDate';
 
 interface AuthorStoriesClientProps {
   authorName: string;
@@ -66,14 +67,6 @@ export default function AuthorStoriesClient({
 
                 const storyUrl = story.slug ? `/${story.slug}` : '#';
 
-                const formattedDate = (dateString: string): string => {
-  return new Date(dateString).toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'Asia/Kolkata',
-  });
-};
 
 
                 return (
@@ -122,7 +115,7 @@ export default function AuthorStoriesClient({
                         className="text-xs text-gray-500 mt-auto"
                         style={{ fontFamily: 'var(--font-poppins)' }}
                       >
-                        {formattedDate(story.created_at)}
+                        <SafeDate dateString={story.published_at || story.date || story.created_at} />
                       </p>
                     </div>
                   </Link>

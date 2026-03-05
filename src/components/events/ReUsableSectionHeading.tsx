@@ -1,24 +1,10 @@
-// import Link from 'next/link';
-// import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-
-// export default function ReUsableSectionHeading({ name, href, arrow }: { name: string; href: string; arrow?: boolean }) {
-//     return (
-//         <>
-//             <div className="flex justify-between items-center mt-4">
-//                 <h1 className="text-2xl font-semibold pt-1">{name}</h1>
-//                 {arrow && (
-//                     <Link href={href} aria-label="Link">
-//                         <ArrowForwardIosIcon />
-//                     </Link>
-//                 )}
-//             </div>
-//             <hr className="mt-2 h-1 bg-[#5F9DC1] mb-5 flex" />
-//         </>
-//     );
-// }
-
 import Link from "next/link";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+
+const DISPLAY_NAMES: Record<string, string> = {
+  "FlagShip Event": "Conferences & Summits",
+  "Public Health Awareness": "Health Awareness",
+};
 
 export default function ReUsableSectionHeading({
   name,
@@ -29,29 +15,25 @@ export default function ReUsableSectionHeading({
   href: string;
   arrow?: boolean;
 }) {
-  // Function to get display name
-  const getDisplayName = (name: string) => {
-    switch (name) {
-      case "FlagShip Event":
-        return "Conferences & Summits";
-      case "Public Health Awareness":
-        return "Health Awareness";
-      default:
-        return name;
-    }
-  };
+  const displayName = DISPLAY_NAMES[name] ?? name;
 
   return (
-    <>
-      <div className="flex justify-between items-center mt-4">
-        <h1 className="text-2xl font-semibold pt-1">{getDisplayName(name)}</h1>
-        {arrow && (
-          <Link href={href} aria-label="Link">
-            <ArrowForwardIosIcon />
-          </Link>
-        )}
+    <div className="flex items-center justify-between mb-5 mt-6">
+      <div className="flex items-center gap-3">
+        <div className="w-1.5 h-7 bg-[#00A7B5] rounded-full" />
+        <h2 className="text-xl md:text-2xl font-bold text-[#363030] tracking-tight">
+          {displayName}
+        </h2>
       </div>
-      <hr className="mt-2 h-1 bg-[#5F9DC1] mb-5 flex" />
-    </>
+      {arrow && (
+        <Link
+          href={href}
+          aria-label={`View all ${displayName}`}
+          className="flex items-center gap-1 text-sm text-[#00A7B5] font-medium hover:underline"
+        >
+          View All <ArrowForwardIosIcon sx={{ fontSize: 14 }} />
+        </Link>
+      )}
+    </div>
   );
 }

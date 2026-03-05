@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Heading from '@/app/components/heading';
+import SafeDate from '@/app/components/SafeDate';
 
 interface NewsItem {
   id: number;
@@ -94,9 +95,7 @@ export default function EditorialsClient({ articles }: EditorialsClientProps) {
                     style={{ fontFamily: "var(--font-poppins)" }}
                   >
                     <span>By VOH Team</span>
-                    <span>
-                      <span className="font-semibold">Date</span> {featuredEditorial.date}
-                    </span>
+                    <SafeDate dateString={featuredEditorial.date} />
                   </div>
                 </div>
               </Link>
@@ -135,7 +134,7 @@ export default function EditorialsClient({ articles }: EditorialsClientProps) {
                       className="text-xs md:text-sm text-[#5D5D5D] mt-1"
                       style={{ fontFamily: "var(--font-poppins)" }}
                     >
-                      <span className="font-semibold">Date</span> {editorial.date}
+                      <SafeDate dateString={editorial.date} />
                     </p>
                   </div>
                 </Link>
@@ -177,7 +176,7 @@ export default function EditorialsClient({ articles }: EditorialsClientProps) {
                       className="text-xs md:text-sm text-[#5D5D5D] mt-2"
                       style={{ fontFamily: "var(--font-poppins)" }}
                     >
-                      <span className="font-semibold">Date</span> {editorial.date}
+                      <SafeDate dateString={editorial.date} />
                     </p>
                   </div>
                 </Link>

@@ -1,16 +1,21 @@
 import ReUsableSlider from '../ReUsableSlider';
-import { NewsBreakPoint } from '@/lib/events/constants';
 import FlagShipCard from './FlagShipEventCard';
+
+const BREAKPOINTS = {
+    0:    { slidesPerView: 1.15, spaceBetween: 12 },
+    640:  { slidesPerView: 2.2,  spaceBetween: 16 },
+    1024: { slidesPerView: 3.2,  spaceBetween: 20 },
+    1280: { slidesPerView: 3.5,  spaceBetween: 20 },
+};
 
 export default function FlagShip({ events }: any) {
     if (!Array.isArray(events)) return <h1>Something went wrong...</h1>;
     return (
-        <div className={`gap-5`}>
-            <ReUsableSlider slideNumber={1} gap={10} breakpoints={NewsBreakPoint} loading>
-                {Array.isArray(events) &&
-                    events.map((event: any, idx: number) => {
-                        return <FlagShipCard event={event} key={idx} />;
-                    })}
+        <div className="px-4 md:px-8">
+            <ReUsableSlider slideNumber={1} gap={16} breakpoints={BREAKPOINTS} loading>
+                {events.map((event: any, idx: number) => (
+                    <FlagShipCard event={event} key={idx} />
+                ))}
             </ReUsableSlider>
         </div>
     );

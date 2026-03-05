@@ -1,49 +1,45 @@
 import ReUsableSectionHeading from "../ReUsableSectionHeading";
-import EventBanner from "./EventBanner";
+import EventBannerCarousel from "./EventBannerCarousel";
 import EventCard from "./FlagShipEvent";
 
+const GROUP_ORDER: Record<string, number> = {
+  "FlagShip Event": 0,
+  "Brand Solutions": 1,
+  "Public Health Awareness": 2,
+};
+
+const GROUP_HREFS: Record<string, string> = {
+  "Brand Solutions": "/events/brandsolutions",
+  "FlagShip Event": "/events/flagshipevent",
+  "Public Health Awareness": "/events/publichealthawareness",
+};
+
 export default function EventComponent({ eventsData, eventGroupData }: any) {
+  const sortedGroups = Array.isArray(eventGroupData)
+    ? [...eventGroupData].sort(
+        (a, b) => (GROUP_ORDER[a.type] ?? 99) - (GROUP_ORDER[b.type] ?? 99)
+      )
+    : [];
+
   return (
     <>
-      <EventBanner event={eventsData[0]} />
-      {eventGroupData.map((group: any, idx: number) => {
-        switch (group.type) {
-          case "Brand Solutions":
-            return (
-              <div key={idx}>
-                <ReUsableSectionHeading
-                  name={group.type}
-                  href="/events/brandsolutions"
-                  arrow
-                />
-                <EventCard events={group.data} />
-              </div>
-            );
-          case "FlagShip Event":
-            return (
-              <div key={idx}>
-                <ReUsableSectionHeading
-                  name={group.type}
-                  href="/events/flagshipevent"
-                  arrow
-                />
-                <EventCard events={group.data} />
-              </div>
-            );
-          case "Public Health Awareness":
-            return (
-              <div key={idx}>
-                <ReUsableSectionHeading
-                  name={group.type}
-                  href="/events/publichealthawareness"
-                  arrow
-                />
-                <EventCard events={group.data} />
-              </div>
-            );
-          default:
-            return <h1>Wrong Event Type found...</h1>;
-        }
+      {/* Upcoming Events heading */}
+      <div className="flex flex-col items-center gap-2 mb-6 mt-2">
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[#363030] tracking-tight uppercase">
+          Upcoming{' '}
+          <span className="text-[#00A7B5]">Events</span>
+        </h2>
+        <div className="w-16 h-1 bg-[#00A7B5] rounded-full" />
+      </div>
+      <EventBannerCarousel />
+      {sortedGroups.map((group: any, idx: number) => {
+        const href = GROUP_HREFS[group.type] ?? "#";
+        return (
+          <div key={idx} className="mb-8">
+            <ReUsableSectionHeading name={group.type} href={href} arrow />
+            <EventCard events={group.data} />
+          </div>
+        );
       })}
     </>
   );
