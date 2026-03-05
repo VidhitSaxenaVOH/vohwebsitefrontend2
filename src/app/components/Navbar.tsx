@@ -509,12 +509,12 @@ const Navbar = () => {
                 <div className={`hidden lg:block w-full bg-white shadow-md transition-all duration-300 ${isScrolled ? 'fixed top-0 left-0 right-0 z-50' : 'relative'}`}>
                     <div className="max-w-full mx-auto px-4 md:px-8 lg:px-16">
                         <div className="flex items-center justify-between py-1">
-                            <div className="grid grid-cols-[auto_1fr_auto] items-center gap-6 w-full">
+                            <div className="grid grid-cols-[auto_1fr] items-center gap-6 w-full">
                                 <Link href="/" className="hover:opacity-90 transition-opacity">
                                     <Image src="/home.png" alt="Home" width={22} height={22} />
                                 </Link>
 
-                                <div className="flex items-center justify-center gap-8 ml-24">
+                                <div className="flex items-center justify-center gap-8">
                                     {sectionsLoading ? (
                                         <div className="text-gray-500 text-sm">Loading...</div>
                                     ) : (
