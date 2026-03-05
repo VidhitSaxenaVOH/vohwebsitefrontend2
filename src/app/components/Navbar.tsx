@@ -399,12 +399,12 @@ const Navbar = () => {
                             <Image src="/NewWebsiteLogo.jpg" alt="VOH Logo" width={160} height={48} className="h-8 md:h-12 w-auto" />
                         </Link>
                         <div className="flex items-center gap-2">
-                            <button
+                            {/* <button
                                 onClick={() => setIsSearchOpen(true)}
                                 className="p-2 text-gray-600 hover:text-[#1D9AEC] transition-colors"
                             >
                                 <FaSearch size={20} />
-                            </button>
+                            </button> */}
                             <button onClick={toggleMobileMenu} className="p-2 focus:outline-none" aria-label="Toggle menu">
                                 <HamburgerIcon isOpen={isMobileMenuOpen} />
                             </button>
@@ -548,7 +548,7 @@ const Navbar = () => {
                                     )}
                                 </div>
 
-                                <form onSubmit={handleSearchSubmit} className="relative">
+                                {/* <form onSubmit={handleSearchSubmit} className="relative">
                                     <input
                                         ref={searchInputRef}
                                         type="text"
@@ -564,18 +564,18 @@ const Navbar = () => {
                                     >
                                         <FaSearch size={16} />
                                     </button>
-                                </form>
+                                </form> */}
                             </div>
                         </div>
                     </div>
                 </div>
             </nav>
 
-            <SearchPage
+            {/* <SearchPage
                 isOpen={isSearchOpen}
                 onClose={handleSearchClose}
                 initialQuery={searchInitialQuery}
-            />
+            /> */}
         </>
     );
 };
