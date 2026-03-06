@@ -22,8 +22,7 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 86400,
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: 'event.vohnetwork.com' },
       { protocol: 'https', hostname: 'api.voiceofhealthcare.org' },
