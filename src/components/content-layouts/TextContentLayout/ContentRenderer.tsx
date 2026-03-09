@@ -63,23 +63,39 @@ export default function ContentRenderer({ blocks }: ContentRendererProps) {
 
 
           case 'image': {
-            // Image data is always in block.metadata (content is null for image blocks)
-            const imageUrl = block.metadata?.url || null;
-            if (!imageUrl) return null;
+            // Admin stores image data as JSON in block.content: {url, alt, caption}
+            // Fallback to metadata.url for backwards compatibility
+            let imgUrl: string | null = null;
+            let imgAlt = '';
+            let imgCaption: string | null = null;
+            try {
+              const parsed = block.content ? JSON.parse(block.content) : null;
+              imgUrl = parsed?.url || block.metadata?.url || null;
+              imgAlt = parsed?.alt || block.metadata?.alt || '';
+              imgCaption = parsed?.caption || block.metadata?.caption || null;
+            } catch {
+              imgUrl = block.metadata?.url || null;
+              imgAlt = block.metadata?.alt || '';
+              imgCaption = block.metadata?.caption || null;
+            }
+            if (!imgUrl) return null;
 
             return (
               <figure key={block.id} className="my-10">
                 <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-gray-100 shadow-md">
                   <Image
-                    src={imageUrl}
-                    alt={block.metadata?.alt || ''}
+                    src={imgUrl}
+                    alt={imgAlt}
                     fill
+                    sizes="(max-width: 768px) 100vw, 800px"
                     className="object-cover"
+                    unoptimized={imgUrl.startsWith('http')}
+                    loading="lazy"
                   />
                 </div>
-                {block.metadata?.caption && (
+                {imgCaption && (
                   <figcaption className="mt-3 text-sm text-gray-600 italic text-center">
-                    {block.metadata.caption}
+                    {imgCaption}
                   </figcaption>
                 )}
               </figure>
