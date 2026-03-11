@@ -9,7 +9,7 @@ import { buildArticleUrl } from '@/lib/utils/newsTransform'
 import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for VOH TV
-const VOHTV_SECTION_ID = 10;
+const VOHTV_SECTION_ID = 5;
 // Format API date to "06, Nov 2025"
 
 
