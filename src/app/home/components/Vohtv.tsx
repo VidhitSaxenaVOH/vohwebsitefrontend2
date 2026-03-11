@@ -5,11 +5,11 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useNewsBySection } from '@/hooks/useNews'
+import { buildArticleUrl } from '@/lib/utils/newsTransform'
 import SafeDate from '@/app/components/SafeDate'
 
 // Section ID for VOH TV
-const VOHTV_SECTION_ID = 5;
-
+const VOHTV_SECTION_ID = 10;
 // Format API date to "06, Nov 2025"
 
 
@@ -59,10 +59,7 @@ const Vohtv = () => {
 
   // Transform API data to video format
   const apiVideos = news.map((item) => {
-    let url: string | null = item.url ?? null;
-    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
-      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
-    }
+    const url = buildArticleUrl(item);
     return {
       id: item.id,
       thumbnail: item.hero_image || '/vohtv-featured.jpg',

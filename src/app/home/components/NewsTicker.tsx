@@ -6,6 +6,7 @@ import Image from 'next/image'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { newsApi } from '@/services/api/news.api'
+import { buildArticleUrl } from '@/lib/utils/newsTransform'
 import type { News } from '@/types/news.types'
 
 interface NewsItem {
@@ -39,10 +40,7 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
         const data = await newsApi.getLatestNewsBySectionSlug("news", 3)
         setNewsData(
           data.news.map((item: News) => {
-            let url = item.url || '';
-            if (url.startsWith('http://') || url.startsWith('https://')) {
-              try { url = new URL(url).pathname; } catch { /* keep as-is */ }
-            }
+            const url = buildArticleUrl(item);
             return {
               id: item.id,
               title: item.title,

@@ -72,13 +72,25 @@ export const getCategorySlug = (item: News): string => {
 };
 
 /**
+ * Build a routable article URL.
+ * Backend stores 2-segment URLs for articles with no subsection (e.g. /voh-exclusives/slug).
+ * These don't match any [section]/[category]/[slug] route, so we always ensure 3 segments.
+ */
+export const buildArticleUrl = (item: News): string => {
+  const relativeUrl = getRelativeUrl(item.url);
+  const segments = relativeUrl?.split('/').filter(Boolean) ?? [];
+  if (segments.length >= 3) return relativeUrl!;
+  const sectionSlug = item.sections[0]?.slug ?? 'news';
+  return `/${sectionSlug}/${getCategorySlug(item)}/${item.slug}`;
+};
+
+/**
  * Transform API News to NewsItem for components
  * @param item - News item from API
  * @param categoryName - Optional category name to override (for subsection pages)
  */
 export const transformToNewsItem = (item: News, categoryName?: string): NewsItem => {
-  // Extract relative path from backend URL (backend stores absolute URLs like http://localhost:3000/...)
-  const url = getRelativeUrl(item.url) || `/news/${getCategorySlug(item)}/${item.slug}`;
+  const url = buildArticleUrl(item);
   
   return {
     id: item.id,

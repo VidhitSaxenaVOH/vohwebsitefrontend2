@@ -5,9 +5,10 @@ import React, { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useNewsBySection } from '@/hooks/useNews'
+import { buildArticleUrl } from '@/lib/utils/newsTransform'
 import SafeDate from '@/app/components/SafeDate'
 
-const PODCAST_SECTION_ID = 3;
+const PODCAST_SECTION_ID = 6;
 
 interface PodcastEpisode {
   id: number
@@ -33,10 +34,7 @@ const Podcast = () => {
     .sort((a, b) => new Date(b.published_at || b.date).getTime() - new Date(a.published_at || a.date).getTime())
     .slice(0, 3)
     .map((item) => {
-      let url = item.url || '/news';
-      if (url.startsWith('http://') || url.startsWith('https://')) {
-        try { url = new URL(url).pathname; } catch { /* keep as-is */ }
-      }
+      const url = buildArticleUrl(item);
       return { id: item.id, title: item.title, date: item.published_at || item.date, image: item.hero_image || '/podcast1.jpg', url };
     });
 

@@ -7,6 +7,7 @@ import Link from 'next/link'
 import useEmblaCarousel from 'embla-carousel-react'
 import Autoplay from 'embla-carousel-autoplay'
 import { useNewsBySection } from '@/hooks/useNews'
+import { buildArticleUrl } from '@/lib/utils/newsTransform'
 import SafeDate from '@/app/components/SafeDate'
 
 const INITIAL_VISIBLE = 4;
@@ -74,10 +75,7 @@ const Insights = () => {
 
   // Transform API data to insights format
   const apiInsights = news.map((item) => {
-    let url: string | null = item.url ?? null;
-    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
-      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
-    }
+    const url = buildArticleUrl(item);
     return {
       id: item.id,
       image: item.hero_image || '/insight2.jpg',

@@ -42,9 +42,10 @@ export default async function VOHTVVideoPage({ params }: VOHTVVideoPageProps) {
 
   // Verify article belongs to this subsection (case-insensitive)
   const subsectionLower = subsection.toLowerCase();
-  const belongsToSubsection = article.subsections?.some(
-    ss => ss.slug.toLowerCase() === subsectionLower
-  );
+  // Allow section slug as fallback for articles with no subsection
+  const belongsToSubsection =
+    article.subsections?.some(ss => ss.slug.toLowerCase() === subsectionLower) ||
+    article.sections.some(s => s.slug.toLowerCase() === subsectionLower);
 
   if (!belongsToSubsection) {
     notFound();

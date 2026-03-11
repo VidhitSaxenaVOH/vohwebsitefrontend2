@@ -6,9 +6,10 @@ import Link from "next/link";
 import Heading from "@/app/components/heading";
 import { useWindowSize } from '@/hooks/useWindowSize';
 import { useNewsBySection } from '@/hooks/useNews';
+import { buildArticleUrl } from '@/lib/utils/newsTransform';
 
 // Define the section ID for Exclusives
-const EXCLUSIVES_SECTION_ID = 4; // ← Change this to your actual Exclusives section ID
+const EXCLUSIVES_SECTION_ID = 7; // ← Change this to your actual Exclusives section ID
 
 export default function Exclusives() {
   const [active, setActive] = useState(0);
@@ -19,10 +20,7 @@ export default function Exclusives() {
 
   // Map API news to slides format
   const slides = news.slice(0, 5).map((item) => {
-    let url: string | null = item.url ?? null;
-    if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
-      try { url = new URL(url).pathname; } catch { /* keep as-is */ }
-    }
+    const url = buildArticleUrl(item);
     return {
       id: item.id,
       tag: item.subsections?.[0]?.name || "EXCLUSIVE",
