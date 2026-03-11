@@ -8,7 +8,7 @@ import { useNewsBySection } from '@/hooks/useNews'
 import { buildArticleUrl } from '@/lib/utils/newsTransform'
 import SafeDate from '@/app/components/SafeDate'
 
-const PODCAST_SECTION_ID = 6;
+const PODCAST_SECTION_ID = 3;
 
 interface PodcastEpisode {
   id: number

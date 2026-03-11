@@ -9,7 +9,7 @@ import { useNewsBySection } from '@/hooks/useNews';
 import { buildArticleUrl } from '@/lib/utils/newsTransform';
 
 // Define the section ID for Exclusives
-const EXCLUSIVES_SECTION_ID = 7; // ← Change this to your actual Exclusives section ID
+const EXCLUSIVES_SECTION_ID = 4; // ← Change this to your actual Exclusives section ID
 
 export default function Exclusives() {
   const [active, setActive] = useState(0);
