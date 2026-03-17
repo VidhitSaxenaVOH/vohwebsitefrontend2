@@ -77,13 +77,13 @@ const TrustedLeaders = () => {
     { id: 65, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773611885481%3A0.9977524315422701.png', alt: 'Partner 65' },
     { id: 66, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773611912605%3A0.7669886549304685.png', alt: 'Partner 66' },
     { id: 67, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773611953519%3A0.837006202644248.png', alt: 'Partner 67' },
-    { id: 68, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773611984101%3A0.6903060240015004.png', alt: 'Partner 68' },
-    { id: 69, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612009699%3A0.33081176237064125.png', alt: 'Partner 69' },
-    { id: 70, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612036131%3A0.9440076452119619.jpg', alt: 'Partner 70' },
-    { id: 71, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612218119%3A0.5810660355973922.jpg', alt: 'Partner 36' },
-    { id: 72, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612251392%3A0.2321078022971106.jpg', alt: 'Partner 37' },
-    { id: 73, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612285141%3A0.4347868863946083.jpg', alt: 'Partner 38' },
-    { id: 74, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612312578%3A0.19875066297416288.jpg', alt: 'Partner 39' },
+    
+    { id: 68, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612009699%3A0.33081176237064125.png', alt: 'Partner 69' },
+    { id: 69, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612036131%3A0.9440076452119619.jpg', alt: 'Partner 70' },
+    { id: 70, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612218119%3A0.5810660355973922.jpg', alt: 'Partner 36' },
+    { id: 71, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612251392%3A0.2321078022971106.jpg', alt: 'Partner 37' },
+    { id: 72, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612285141%3A0.4347868863946083.jpg', alt: 'Partner 38' },
+    { id: 73, src: 'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1773612312578%3A0.19875066297416288.jpg', alt: 'Partner 39' },
   ]
 
   const filteredRow1 = logosRow1.filter(l => l.src)
