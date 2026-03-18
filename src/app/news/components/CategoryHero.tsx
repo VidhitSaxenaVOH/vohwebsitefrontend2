@@ -26,12 +26,12 @@ export default function CategoryHero({ item }: { item: NewsItem }) {
             alt={item.title}
             fill
             quality={100}
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover"
           />
         </div>
 
         {/* Text */}
-        <div className="mt-4">
+        <div className="mt-2 mb-6">
           {/* Display name (can be capitalized) */}
           <span className="inline-block px-2 py-1 bg-white border-2 border-[#00A7B5]/50 text-[#00A7B5] text-xs font-bold rounded">
             {item.category}
@@ -39,7 +39,7 @@ export default function CategoryHero({ item }: { item: NewsItem }) {
 
           <span className="ml-4 text-gray-500 text-sm"><SafeDate dateString={item.date} /></span>
 
-          <h2 className="text-2xl md:text-3xl font-bold mt-4 group-hover:text-teal-600 transition-colors">
+          <h2 className="text-xl md:text-2xl font-bold mt-1 group-hover:text-teal-600 transition-colors tracking-normal">
             {item.title}
           </h2>
         </div>

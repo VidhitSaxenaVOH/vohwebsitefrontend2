@@ -16,13 +16,15 @@ import { notFound } from 'next/navigation';
 
 // Import components
 import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
-import Heading from '@/app/podcast/components/Heading';
-import Podcast from '@/app/home/components/Podcast';
+// import Heading from '@/app/podcast/components/Heading';
+// import Podcast from '@/app/home/components/Podcast';
 import BigIdeaPreview from './components/BigIdeaPreview';
 import BoldVoicesPreview from './components/BoldVoicesPreview';
 import VoiceOfChangePreview from './components/VoiceOfChangePreview';
 import CompassionateVoicesPreview from './components/CompassionateVoicesPreview';
 import VoicesOfCardiologyPreview from './components/VoicesOfCardiologyPreview';
+import NewsTicker from '../home/components/NewsTicker';
+import Podcast from './components/Podcast';
 
 export const dynamic = 'force-dynamic';
 
@@ -107,10 +109,12 @@ export default async function PodcastPage() {
   const voicesOfCardiologyArticles = transformNewsArray(voicesOfCardiologyData.news, 'Voices of Cardiology');
   return (
     <>
+    {/* <NewsTicker /> */}
       {/* Page Header */}
       {/* <Heading title="PODCASTS" /> */}
       
       {/* Hero/Banner - If you have one */}
+      {/* <Podcast /> */}
       <Podcast />
 
       {/* The Big Idea Preview */}

@@ -59,7 +59,7 @@ const NewsCard: React.FC<Props> = ({ item }) => {
 
 
                 {/* Title */}
-                <h3 className="text-[#363030] font-bold text-base md:text-lg leading-tight group-hover:text-teal-600 transition-colors duration-300">
+                <h3 className="text-[#363030] font-bold text-base md:text-lg leading-tight group-hover:text-teal-600 transition-colors duration-300 line-clamp-3">
                     {item.title}
                 </h3>
             </div>

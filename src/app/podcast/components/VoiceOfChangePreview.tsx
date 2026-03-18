@@ -25,9 +25,10 @@ export default function VoiceOfChangePreview({ articles }: VoiceOfChangeProps) {
   const displayArticles = articles.slice(0, 3);
 
   return (
-    <section className="py-8 md:py-12" style={{ fontFamily: 'var(--font-ibm)' }}>
-      <div className="max-w-6xl mx-auto px-4 md:px-8">
-        {/* Section Label */}
+    <section className="bg-[#EBF2F3]" style={{ fontFamily: 'var(--font-ibm)' }}>
+      <div className="max-w-full mx-auto px-4 md:px-8 py-8 md:py-12 rounded-b-[20px] md:rounded-b-[40px] bg-white">
+        <div className='max-w-6xl mx-auto'>
+          {/* Section Label */}
         <div className="flex items-center gap-3 mb-6">
           <div className="w-1.5 h-8 bg-[#00A7B5] rounded-full" />
           <h2 className="text-2xl md:text-3xl font-bold text-[#363030] tracking-tight">
@@ -39,7 +40,7 @@ export default function VoiceOfChangePreview({ articles }: VoiceOfChangeProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
           {displayArticles.map((item) => (
             <Link key={item.id} href={item.url} className="group block">
-              <div className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 border border-gray-100">
+              <div className="bg-[#F6F5F5] rounded-2xl overflow-hidden border border-gray-200">
                 {/* Image */}
                 <div className="relative w-full aspect-video overflow-hidden">
                   <Image
@@ -48,7 +49,7 @@ export default function VoiceOfChangePreview({ articles }: VoiceOfChangeProps) {
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   {/* Play button — appears on hover */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div className="w-12 h-12 rounded-full bg-[#00A7B5] flex items-center justify-center shadow-lg scale-75 group-hover:scale-100 transition-transform duration-300">
@@ -90,6 +91,7 @@ export default function VoiceOfChangePreview({ articles }: VoiceOfChangeProps) {
           >
             Load More
           </Link>
+        </div>
         </div>
       </div>
     </section>

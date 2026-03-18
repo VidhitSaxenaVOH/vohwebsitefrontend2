@@ -12,6 +12,8 @@
 import { newsApi } from '@/services/api/news.api';
 import { notFound } from 'next/navigation';
 import VideoContentLayout from '@/components/content-layouts/VideoContentLayout';
+import Partners from '@/components/events/OneUp/Template/Template1/Partners';
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
 interface PodcastVideoPageProps {
   params: Promise<{ subsection: string; slug: string }>;
@@ -56,7 +58,12 @@ export default async function VOHTVVideoPage({ params }: PodcastVideoPageProps) 
 
 
   // All VOH-TV content uses VideoContentLayout
-  return <VideoContentLayout content={article} />;
+  return (
+    <>
+    <VideoContentLayout content={article} />
+    <PartnershipOpportunities />
+    </>
+  );
 }
 
 // Generate metadata for SEO

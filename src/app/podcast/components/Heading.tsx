@@ -9,7 +9,7 @@ const Heading: React.FC<HeadingProps> = ({ title }) => {
     <div className="relative flex items-center justify-center py-4 overflow-hidden" >
       {/* Background shadow text - large, light gray, solid fill */}
       <span 
-        className="absolute text-[60px] sm:text-[100px] md:text-[90px] lg:text-[90px] font-black tracking-wider text-[#F2F4F5] uppercase select-none whitespace-nowrap"
+        className="hidden md:block absolute text-[60px] sm:text-[100px] md:text-[90px] lg:text-[90px] font-black tracking-wider text-[#F2F4F5] uppercase select-none whitespace-nowrap"
         aria-hidden="true" style={{ fontFamily: "var(--font-poppins)" }}
 
       >

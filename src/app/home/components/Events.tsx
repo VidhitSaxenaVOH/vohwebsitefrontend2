@@ -29,7 +29,7 @@ const Events = () => {
         <div className='flex justify-center pb-6 md:pb-8' style={{ fontFamily: "var(--font-ibm)" }}>
           <Link
             href="/events"
-            className='px-8 md:px-10 py-2 md:py-2.5 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg text-sm md:text-base'
+            className='px-8 md:px-10 py-2 md:py-2.5 bg-gray-800 hover:bg-[#00A7B5] transition-colors text-white font-semibold rounded-full duration-300 shadow-md hover:shadow-lg text-sm md:text-base'
           >
             See All Events
           </Link>

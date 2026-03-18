@@ -961,7 +961,7 @@ const PartnershipPage: React.FC = () => {
       </section>
 
       {/* SECTION 9 - FAQ */}
-      <section className="py-24 bg-linear-to-b from-slate-50 to-white">
+      <section className="py-24 bg-[#EBF2F3]">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="inline-block px-4 py-1 rounded-full bg-blue-50 text-blue-600 text-sm font-semibold mb-4 font-body">Questions</span>

@@ -539,8 +539,8 @@ const Navbar = () => {
                                                             )
                                                         )}
                                                     </span>
-                                                    <span className={`absolute -bottom-2 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transition-all duration-300 ${isActive(item.href) ? 'opacity-100' : 'opacity-0'}`} />
-                                                    <span className={`absolute -bottom-2 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transform transition-transform duration-300 origin-left ${isActive(item.href) ? 'scale-x-0' : 'scale-x-0 group-hover:scale-x-100'}`} />
+                                                    <span className={`absolute -bottom-1 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transition-all duration-300 ${isActive(item.href) ? 'opacity-100' : 'opacity-0'}`} />
+                                                    <span className={`absolute -bottom-1 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transform transition-transform duration-300 origin-left ${isActive(item.href) ? 'scale-x-0' : 'scale-x-0 group-hover:scale-x-100'}`} />
                                                 </Link>
                                                 {item.hasDropdown && activeDropdown === item.name && <DesktopDropdown item={item} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} />}
                                             </div>

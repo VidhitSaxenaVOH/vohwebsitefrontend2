@@ -11,12 +11,14 @@ import TrustedLeaders from "./home/components/TrustedLeaders";
 import Vohtv from "./home/components/Vohtv";
 import PartnershipOpportunities from "./home/components/PartnershipOpportunities";
 import WebStories from "./home/components/WebStories";
+import NewsletterSubscription from "./news/components/NewsletterSubscription";
 
 export default function Home() {
   return (
     <>
     {/* <h1>Test voice of healthcare</h1> */}
     <NewsTicker/>
+    <NewsletterSubscription />
     <NewsGridSection sectionId={2}/>
     <Events/>
     <WhyChooseUs/>

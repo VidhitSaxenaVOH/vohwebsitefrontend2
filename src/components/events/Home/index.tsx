@@ -1,3 +1,4 @@
+import Heading from "@/app/podcast/components/Heading";
 import ReUsableSectionHeading from "../ReUsableSectionHeading";
 import EventBannerCarousel from "./EventBannerCarousel";
 import EventCard from "./FlagShipEvent";
@@ -24,18 +25,19 @@ export default function EventComponent({ eventsData, eventGroupData }: any) {
   return (
     <>
       {/* Upcoming Events heading */}
-      <div className="flex flex-col items-center gap-2 mb-6 mt-2">
+      {/* <div className="flex flex-col items-center gap-2 mb-6 mt-2">
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-[#363030] tracking-tight uppercase">
           Upcoming{' '}
           <span className="text-[#00A7B5]">Events</span>
         </h2>
         <div className="w-16 h-1 bg-[#00A7B5] rounded-full" />
-      </div>
+      </div> */}
+      <Heading title="Upcoming Events" />
       <EventBannerCarousel />
       {sortedGroups.map((group: any, idx: number) => {
         const href = GROUP_HREFS[group.type] ?? "#";
         return (
-          <div key={idx} className="mb-8">
+          <div key={idx} className="pb-8">
             <ReUsableSectionHeading name={group.type} href={href} arrow />
             <EventCard events={group.data} />
           </div>

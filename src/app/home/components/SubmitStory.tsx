@@ -28,10 +28,10 @@ const SubmitStory: React.FC<SubmitStoryProps> = ({
   rightRingImage = '/ring-right.png',
   topEclipse = '/Ellipse 34.png',      // Add your uploaded image path
   bottomEclipse = '/Ellipse 34.png',   // Same image used twice
-  backgroundColor = 'bg-gradient-to-b from-[#E8F4F5] to-[#F0F8F9]'
+  // backgroundColor = '#EBF2F3'
 }) => {
   return (
-    <section className={`relative py-22 md:py-10 ${backgroundColor} overflow-hidden`}>
+    <section className={`relative py-22 md:py-10 bg-[#EBF2F3] overflow-hidden`}>
       
       {/* 🔷 TOP ECLIPSE */}
       <div className="absolute top-[-450px] left-1/2 -translate-x-1/2 w-[650px] h-[650px] opacity-70 blur-lg z-0 pointer-events-none">
@@ -78,7 +78,7 @@ const SubmitStory: React.FC<SubmitStoryProps> = ({
           {/* CTA Button */}
           <Link
             href={buttonUrl}
-            className="inline-block px-8 py-3 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105"
+            className="inline-block px-8 py-3 bg-gray-800 hover:bg-[#00A7B5] transition-colors text-white font-semibold rounded-full shadow-lg "
           >
             {buttonText}
           </Link>

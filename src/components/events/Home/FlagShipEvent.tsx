@@ -11,8 +11,8 @@ const BREAKPOINTS = {
 export default function FlagShip({ events }: any) {
     if (!Array.isArray(events)) return <h1>Something went wrong...</h1>;
     return (
-        <div className="px-4 md:px-8">
-            <ReUsableSlider slideNumber={1} gap={16} breakpoints={BREAKPOINTS} loading>
+        <div className="px-4 md:px-16 py-2">
+            <ReUsableSlider slideNumber={1} gap={8} breakpoints={BREAKPOINTS} loading>
                 {events.map((event: any, idx: number) => (
                     <FlagShipCard event={event} key={idx} />
                 ))}

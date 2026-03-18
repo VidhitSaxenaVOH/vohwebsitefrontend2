@@ -60,11 +60,11 @@ const BrandInFocus = ({ articles }: BrandInFocusProps) => {
                       sizes="(max-width: 768px) 50vw, 33vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
-                    <div className="absolute top-2 left-2">
+                    {/* <div className="absolute top-2 left-2">
                       <span className="px-2 py-0.5 bg-black/60 backdrop-blur-sm text-white text-[9px] font-bold rounded">
                         {item.category}
                       </span>
-                    </div>
+                    </div> */}
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
                       <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-[#00A7B5] text-white text-xs font-bold px-4 py-1.5 rounded-full">
                         Explore
@@ -139,11 +139,11 @@ const BrandInFocus = ({ articles }: BrandInFocusProps) => {
                             sizes="33vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
                           />
-                          <div className="absolute top-3 left-3">
+                          {/* <div className="absolute top-3 left-3">
                             <span className="px-2.5 py-1 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold rounded">
                               {item.category}
                             </span>
-                          </div>
+                          </div> */}
                           {/* CTA overlay slides up on hover */}
                           <div
                             className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-[#00A7B5] to-transparent transition-all duration-300"

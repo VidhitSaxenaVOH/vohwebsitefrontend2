@@ -38,7 +38,7 @@ export default function CompassionateVoicesPreview({ articles }: CompassionateVo
 
         {/* Featured Card — Large hero */}
         <Link href={featured.url} className="group block mb-4">
-          <div className="relative bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100">
+          <div className="relative bg-[#F6F5F5] rounded-2xl overflow-hidden border border-gray-200">
             <div className="flex flex-col md:flex-row">
               <div className="relative w-full md:w-3/5 aspect-video overflow-hidden">
                 <Image
@@ -79,7 +79,7 @@ export default function CompassionateVoicesPreview({ articles }: CompassionateVo
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {rest.map((item) => (
               <Link key={item.id} href={item.url} className="group block">
-                <div className="flex gap-3 bg-white rounded-xl border border-gray-100 p-3 shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="flex gap-3 bg-[#F6F5F5] rounded-xl border border-gray-200 p-3 ">
                   <div className="relative w-32 sm:w-36 aspect-video shrink-0 rounded-lg overflow-hidden">
                     <Image src={item.image} alt={item.title} fill className="object-cover transition-transform duration-300 group-hover:scale-105" />
                     <div className="absolute inset-0 flex items-center justify-center">

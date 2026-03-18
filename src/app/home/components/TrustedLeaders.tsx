@@ -35,7 +35,7 @@ const TrustedLeaders = () => {
       <div className="py-12 md:py-8 md:pb-0 bg-white overflow-hidden rounded-t-[20px] sm:rounded-t-[40px]">
         <div className="container max-w-6xl mx-auto px-4 text-center">
           {/* Heading */}
-          <h2 className="text-[#333333] text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[56px] font-extrabold tracking-tight mb-6 md:mb-8 lg:mb-12" style={{ fontFamily: "var(--font-poppins)" }}>
+          <h2 className="text-[#5D5D5D] text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight mb-6 md:mb-8 lg:mb-12" style={{ fontFamily: "var(--font-poppins)" }}>
             TRUSTED BY INDUSTRY LEADERS
           </h2>
 

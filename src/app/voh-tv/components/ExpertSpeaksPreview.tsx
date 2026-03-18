@@ -23,14 +23,16 @@ const ExpertSpeaksPreview = ({ articles }: ExpertSpeaksPreviewProps) => {
   return (
     <section className="bg-[#EBF2F3]">
       <div className="max-w-full bg-white rounded-b-[20px] md:rounded-b-[40px]">
-        <div className="py-8 md:py-12 max-w-7xl mx-auto px-4">
+        <div className="py-8 md:py-8 md:pt-2 max-w-7xl mx-auto px-4">
 
-          <h2
-            className="text-3xl md:text-4xl lg:text-5xl font-black text-[#5D5D5D] text-center mb-8 md:mb-12 uppercase tracking-wide"
-            style={{ fontFamily: 'var(--font-poppins)' }}
-          >
-            Expert Speaks
-          </h2>
+        <div className="text-center mb-8 md:mb-10">
+            <h2
+              className="text-2xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] font-extrabold text-[#5D5D5D] tracking-wide"
+              style={{ fontFamily: 'var(--font-poppins)' }}
+            >
+              EXPERT SPEAKS
+            </h2>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {items.map((video) => (
@@ -70,7 +72,7 @@ const ExpertSpeaksPreview = ({ articles }: ExpertSpeaksPreviewProps) => {
           <div className="flex justify-center mt-10 md:mt-14">
             <Link
               href="/voh-tv/expert-speaks"
-              className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+              className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#00A7B5] transition-colors"
               style={{ fontFamily: 'var(--font-poppins)' }}
             >
               View More

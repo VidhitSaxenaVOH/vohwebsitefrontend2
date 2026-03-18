@@ -9,6 +9,7 @@ import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import BoldVoicesClient from './BoldVoicesClient';
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,7 +52,12 @@ export default async function BoldVoicesPage() {
 
 
   // Pass all content to client component
-  return <BoldVoicesClient episodes={transformedContent} />;
+  return (
+    <>
+    <BoldVoicesClient episodes={transformedContent} />
+    <PartnershipOpportunities />
+    </>
+  );
 }
 
 // Generate metadata for SEO

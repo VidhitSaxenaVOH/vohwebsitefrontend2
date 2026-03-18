@@ -279,10 +279,10 @@ const Listicles = ({ articles }: ListiclesProps) => {
         </div>
 
         {/* See More Button */}
-        <div className="flex justify-center mt-6 lg:mt-4">
+        <div className="flex justify-center mt-2 lg:mt-4">
           <Link
             href="/voh-exclusives/listicles"
-            className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+            className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#00A7B5]  transition-colors"
             style={{ fontFamily: 'var(--font-poppins)' }}
           >
             See More
