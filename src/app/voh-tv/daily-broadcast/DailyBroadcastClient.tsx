@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import SafeDate from '@/app/components/SafeDate';
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
 interface NewsItem {
   id: number;
@@ -48,13 +49,16 @@ export default function DailyBroadcastClient({ videos }: DailyBroadcastClientPro
   };
 
   return (
+    <>
     <section className="bg-[#EBF2F3]">
       <div className="max-w-full bg-white rounded-b-[20px] md:rounded-b-[40px]">
         <div className="py-8 md:py-12 max-w-7xl mx-auto px-4">
           {/* Heading */}
-          <div className="flex items-center gap-3 mb-8 md:mb-10">
-            <div className="w-1.5 h-8 bg-[#00A7B5] rounded-full" />
-            <h2 className="text-2xl md:text-3xl font-bold text-[#363030] tracking-tight" style={{ fontFamily: 'var(--font-ibm)' }}>
+          <div className="text-center mb-8 md:mb-10">
+            <h2
+              className="text-2xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] font-extrabold text-[#5D5D5D] tracking-wide"
+              style={{ fontFamily: 'var(--font-poppins)' }}
+            >
               DAILY BROADCAST
             </h2>
           </div>
@@ -101,7 +105,7 @@ export default function DailyBroadcastClient({ videos }: DailyBroadcastClientPro
             <div className="flex justify-center mt-10 md:mt-14">
               <button
                 onClick={handleLoadMore}
-                className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+                className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#00A7B5] transition-colors"
                 style={{ fontFamily: 'var(--font-poppins)' }}
               >
                 Load More 
@@ -111,5 +115,8 @@ export default function DailyBroadcastClient({ videos }: DailyBroadcastClientPro
         </div>
       </div>
     </section>
+
+    <PartnershipOpportunities />
+    </>
   );
 }

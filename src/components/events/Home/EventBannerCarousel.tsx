@@ -61,10 +61,10 @@ export default function EventBannerCarousel() {
     if (isMobile) {
       const s: Record<Pos, React.CSSProperties> = {
         C:    { transform: 'translate(-50%,-50%) scale(1)',                            zIndex: 40, opacity: 1 },
-        L1:   { transform: 'translate(calc(-50% - 75px),-50%) scale(.72)',             zIndex: 30, opacity: 0.55 },
-        R1:   { transform: 'translate(calc(-50% + 75px),-50%) scale(.72)',             zIndex: 30, opacity: 0.55 },
-        L2:   { transform: 'translate(calc(-50% - 130px),-50%) scale(.52)',            zIndex: 20, opacity: 0.25 },
-        R2:   { transform: 'translate(calc(-50% + 130px),-50%) scale(.52)',            zIndex: 20, opacity: 0.25 },
+        L1:   { transform: 'translate(calc(-50% - 75px),-50%) scale(.72)',             zIndex: 30, opacity: 1 },
+        R1:   { transform: 'translate(calc(-50% + 75px),-50%) scale(.72)',             zIndex: 30, opacity: 1 },
+        L2:   { transform: 'translate(calc(-50% - 130px),-50%) scale(.52)',            zIndex: 20, opacity: 1 },
+        R2:   { transform: 'translate(calc(-50% + 130px),-50%) scale(.52)',            zIndex: 20, opacity: 1 },
         HIDE: { opacity: 0, pointerEvents: 'none' },
       };
       return s[pos];
@@ -83,10 +83,10 @@ export default function EventBannerCarousel() {
     // Desktop
     const s: Record<Pos, React.CSSProperties> = {
       C:    { transform: 'translate(-50%,-50%) scale(1)',                              zIndex: 40, opacity: 1 },
-      L1:   { transform: 'translate(calc(-50% - 220px),-50%) scale(.76)',              zIndex: 30, opacity: 0.6 },
-      R1:   { transform: 'translate(calc(-50% + 220px),-50%) scale(.76)',              zIndex: 30, opacity: 0.6 },
-      L2:   { transform: 'translate(calc(-50% - 390px),-50%) scale(.58)',              zIndex: 20, opacity: 0.35 },
-      R2:   { transform: 'translate(calc(-50% + 390px),-50%) scale(.58)',              zIndex: 20, opacity: 0.35 },
+      L1:   { transform: 'translate(calc(-50% - 220px),-50%) scale(.76)',              zIndex: 30, opacity: 1 },
+      R1:   { transform: 'translate(calc(-50% + 220px),-50%) scale(.76)',              zIndex: 30, opacity: 1 },
+      L2:   { transform: 'translate(calc(-50% - 390px),-50%) scale(.58)',              zIndex: 20, opacity: 1 },
+      R2:   { transform: 'translate(calc(-50% + 390px),-50%) scale(.58)',              zIndex: 20, opacity: 1 },
       HIDE: { opacity: 0, pointerEvents: 'none' },
     };
     return s[pos];
@@ -123,7 +123,7 @@ export default function EventBannerCarousel() {
             >
               <Link
                 href={isCenter ? ev.registerLink : '#'}
-                className={`relative block ${cardWidth} aspect-[2/1] rounded-2xl overflow-hidden shadow-2xl ${isCenter ? 'cursor-pointer' : 'pointer-events-none'}`}
+                className={`relative block ${cardWidth} aspect-2/1 rounded-2xl overflow-hidden ${isCenter ? 'cursor-pointer' : 'pointer-events-none'}`}
                 tabIndex={isCenter ? 0 : -1}
               >
                 <Image
@@ -137,8 +137,8 @@ export default function EventBannerCarousel() {
 
                 {/* Tag badge — center top */}
                 {isCenter && ev.shortLabel && (
-                  <div className="absolute top-3 left-1/2 -translate-x-1/2">
-                    <span className="px-4 py-1 bg-[#00A7B5]/90 backdrop-blur-sm text-white text-[11px] md:text-xs font-bold tracking-widest uppercase rounded-full shadow-lg">
+                  <div className="absolute top-1 md:top-3 left-1/2 -translate-x-1/2">
+                    <span className="px-2 py-0.5 md:px-4 md:py-1 bg-transparent border border-white  text-white text-[8px] md:text-xs font-semibold tracking-widest uppercase rounded-full shadow-lg">
                       {ev.shortLabel}
                     </span>
                   </div>
@@ -152,17 +152,17 @@ export default function EventBannerCarousel() {
       {/* ---- Prev / Next arrows ---- */}
       <button
         onClick={prev}
-        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 w-8 h-8 md:w-10 md:h-10 bg-white/90 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all"
+        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-50 w-6 h-6 md:w-10 md:h-10 bg-[#00A7B5] rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-105" 
         aria-label="Previous"
       >
-        <ChevronLeft size={18} className="text-[#363030]" />
+        <ChevronLeft size={18} className="text-white" />
       </button>
       <button
         onClick={next}
-        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-50 w-8 h-8 md:w-10 md:h-10 bg-white/90 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all"
+        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-50 w-6 h-6 md:w-10 md:h-10 bg-[#00A7B5] rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-105"
         aria-label="Next"
       >
-        <ChevronRight size={18} className="text-[#363030]" />
+        <ChevronRight size={18} className="text-white" />
       </button>
 
       {/* ---- Dot indicators ---- */}

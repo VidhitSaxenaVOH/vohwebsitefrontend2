@@ -72,22 +72,22 @@ export default function EventsCarousel() {
       L1: {
         transform: "translate(calc(-50% - 180px), -50%) scale(.82)",
         zIndex: 30,
-        opacity: 0.75,
+        opacity: 1,
       },
       R1: {
         transform: "translate(calc(-50% + 180px), -50%) scale(.82)",
         zIndex: 30,
-        opacity: 0.75,
+        opacity: 1,
       },
       L2: {
         transform: "translate(calc(-50% - 330px), -50%) scale(.68)",
         zIndex: 20,
-        opacity: 0.5,
+        opacity: 1,
       },
       R2: {
         transform: "translate(calc(-50% + 330px), -50%) scale(.68)",
         zIndex: 20,
-        opacity: 0.5,
+        opacity: 1,
       },
       HIDE: {
         opacity: 0,
@@ -214,7 +214,7 @@ export default function EventsCarousel() {
   const active = eventsData[current];
 
   return (
-    <section className="pb-2" style={{ fontFamily: "var(--font-ibm)" }}>
+    <section className="pb-2 md:mt-2" style={{ fontFamily: "var(--font-ibm)" }}>
 
       {/* --- MOBILE SLIDER --- */}
       <div className="md:hidden">
@@ -233,7 +233,7 @@ export default function EventsCarousel() {
                 style={style}
                 className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[220px] aspect-[2/1] rounded-2xl overflow-hidden shadow-xl bg-white">
+                <div className="relative w-[220px] aspect-2/1 rounded-2xl overflow-hidden shadow-xl bg-white">
                   <Image
                     src={ev.image}
                     alt={ev.title}
@@ -311,7 +311,7 @@ export default function EventsCarousel() {
                 style={style}
                 className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[320px] aspect-[2/1] rounded-3xl overflow-hidden shadow-xl bg-white">
+                <div className="relative w-[320px] aspect-2/1 rounded-3xl overflow-hidden shadow-xl bg-white">
                   <Image
                     src={ev.image}
                     alt={ev.title}
@@ -322,7 +322,7 @@ export default function EventsCarousel() {
 
                   {pos === "C" && (
                     <>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/30 to-transparent" />
 
                       <div className="absolute inset-0 flex flex-col justify-end p-4">
                         <h3 className="text-white text-lg font-bold leading-tight mb-2">
@@ -411,7 +411,7 @@ export default function EventsCarousel() {
                 style={style}
                 className="absolute left-1/2 top-1/2 transition-[transform,opacity,z-index] duration-700 ease-in-out"
               >
-                <div className="relative w-[70vw] md:w-[600px] aspect-[2/1] rounded-4xl overflow-hidden shadow-2xl bg-white">
+                <div className="relative w-[70vw] md:w-[600px] aspect-2/1 rounded-4xl overflow-hidden shadow-2xl bg-white">
                   <Image
                     src={ev.image}
                     alt={ev.title}

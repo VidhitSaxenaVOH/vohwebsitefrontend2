@@ -29,7 +29,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   // Step 1: Get all sections with subsections
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  
+
   // Step 2: Try to find as a section first
   const section = (sectionsResponse.sections ?? []).find(
     (s) => s.slug.toLowerCase() === category.toLowerCase()
@@ -38,7 +38,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   // Step 3: If not found as section, try as subsection
   let subsection = null;
   let parentSection = null;
-  
+
   if (!section) {
     // Search through all sections for a subsection with this slug
     for (const sec of sectionsResponse.sections) {
@@ -46,7 +46,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         const foundSubsection = sec.subsections.find(
           (sub) => sub.slug.toLowerCase() === category.toLowerCase()
         );
-        
+
         if (foundSubsection) {
           subsection = foundSubsection;
           parentSection = sec;
@@ -93,8 +93,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <section className="bg-[#EBF2F3] overflow-hidden rounded-b-[40px]">
           <div className="bg-white">
             <div className="max-w-6xl mx-auto px-4 py-20 text-center">
-              <h1 
-                className="text-[56px] text-[#5D5D5D] font-bold mb-4 uppercase" 
+              <h1
+                className="text-[56px] text-[#5D5D5D] font-bold mb-4 uppercase"
                 style={{ fontFamily: "var(--font-poppins)" }}
               >
                 {pageTitle}
@@ -133,75 +133,77 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <>
-      <section className="bg-[#EBF2F3] overflow-hidden rounded-b-[40px]">
+      <section className=" overflow-hidden">
         <div className="bg-white">
           <NewsTicker />
           <NewsletterSubscription />
           <div className="max-w-6xl mx-auto px-4 py-4">
 
             {/* Category Title */}
-            <h1 
-              className="text-[56px] text-[#5D5D5D] font-bold text-center mb-8 uppercase" 
+            <h1
+              className="text-[56px] text-[#5D5D5D] font-bold text-center mb-8 uppercase"
               style={{ fontFamily: "var(--font-poppins)" }}
             >
               {pageTitle}
             </h1>
 
-            <div 
-              className="grid grid-cols-1 lg:grid-cols-3 gap-10" 
-              style={{ fontFamily: "var(--font-ibm)" }}
-            >
+            <div className="bg-white">
+              <div
+                className="grid grid-cols-1 lg:grid-cols-3 gap-10"
+                style={{ fontFamily: "var(--font-ibm)" }}
+              >
 
-              {/* Left Side — HERO NEWS (spans 2 columns) */}
-              <div className="lg:col-span-2">
-                <CategoryHero item={heroNews} />
-              </div>
+                {/* Left Side — HERO NEWS (spans 2 columns) */}
+                <div className="lg:col-span-2">
+                  <CategoryHero item={heroNews} />
+                </div>
 
-              {/* Right Side — Trending News */}
-              <div className="lg:col-span-1">
-                <div className="sticky top-4">
-                  <div className="bg-gray-800 rounded-t-lg">
-                    <h2 className="text-white text-xl font-bold px-4 py-3">
-                      Trending News
-                    </h2>
-                  </div>
-                  <div className="bg-white rounded-b-lg shadow-lg">
-                    {transformedTrending.length > 0 ? (
-                      <div className="divide-y divide-gray-200">
-                        {transformedTrending.map((item) => (
-                          <a
-                            key={item.id}
-                            href={item.url}
-                            className="flex gap-3 p-4 hover:bg-gray-50 transition-colors group"
-                          >
-                            <div className="relative w-28 aspect-video shrink-0 overflow-hidden rounded bg-gray-100">
-                              <Image
-                                src={item.image || '/placeholder.jpg'}
-                                alt={typeof item.title === 'string' ? item.title : 'News image'}
-                                fill
-                                className="object-cover transition-transform duration-300 group-hover:scale-110"
-                              />
-                            </div>
-                            <div className="flex-1 min-w-0 flex flex-col justify-center">
-                              <span className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded mb-1 w-fit">
-                                {item.category}
-                              </span>
-                              <h4 className="text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
-                                {item.title}
-                              </h4>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="p-4 text-center text-gray-500">
-                        <p>No trending news available</p>
-                      </div>
-                    )}
+                {/* Right Side — Trending News */}
+                <div className="lg:col-span-1">
+                  <div className="sticky top-4">
+                    <div className="bg-gray-800">
+                      <h2 className="text-white text-xl font-bold px-4 py-3">
+                        Trending News
+                      </h2>
+                    </div>
+                    <div className="bg-white ">
+                      {transformedTrending.length > 0 ? (
+                        <div className="divide-y divide-gray-200">
+                          {transformedTrending.map((item) => (
+                            <a
+                              key={item.id}
+                              href={item.url}
+                              className="flex gap-3 p-4 hover:bg-gray-50 transition-colors group"
+                            >
+                              <div className="relative w-28 aspect-video shrink-0 overflow-hidden rounded bg-gray-100">
+                                <Image
+                                  src={item.image || '/placeholder.jpg'}
+                                  alt={typeof item.title === 'string' ? item.title : 'News image'}
+                                  fill
+                                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                                />
+                              </div>
+                              <div className="flex-1 min-w-0 flex flex-col justify-center">
+                                <span className="inline-block px-2 py-0.5 bg-white border border-[#00A7B5]/50 text-[#00A7B5] text-[10px] font-semibold rounded mb-1 w-fit">
+                                  {item.category}
+                                </span>
+                                <h4 className="text-sm font-bold text-gray-900 line-clamp-2 group-hover:text-[#00A7B5] transition-colors">
+                                  {item.title}
+                                </h4>
+                              </div>
+                            </a>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="p-4 text-center text-gray-500">
+                          <p>No trending news available</p>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
 
+              </div>
             </div>
 
             {/* Bottom News Grid */}
@@ -224,7 +226,7 @@ export async function generateMetadata({ params }: CategoryPageProps) {
   const { category } = await params;
 
   const sectionsResponse = await sectionsApi.getAllSections({ include_subsections: true });
-  
+
   // Try section first
   // eslint-disable-next-line prefer-const
   let section = (sectionsResponse.sections ?? []).find(

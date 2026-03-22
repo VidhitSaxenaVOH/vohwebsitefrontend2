@@ -7,7 +7,9 @@ import 'swiper/css/autoplay';
 export default function EventsLayout({ children }: { children: React.ReactNode }) {
   return (
     <AppRouterCacheProvider>
-      <div className="max-w-[100%] mx-auto mt-[10px]">{children}</div>
+      <div>
+        <div className="max-w-full mx-auto">{children}</div>
+      </div>
     </AppRouterCacheProvider>
   );
 }

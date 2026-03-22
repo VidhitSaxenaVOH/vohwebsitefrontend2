@@ -53,13 +53,16 @@ export default function EditorialsClient({ articles }: EditorialsClientProps) {
 
   return (
     <section className="bg-[#EBF2F3]">
-      <div className="bg-white rounded-b-[30px] md:rounded-b-[50px] pb-10 md:pb-14">
+      <div className="bg-white rounded-b-[30px] md:rounded-b-[50px] pb-10 md:pb-14 py-8 md:py-12">
         {/* Header */}
-        <Heading
-          title='EDITORIALS'
-          linkText="EXPLORE ALL"
-          linkHref="/voh-exclusives/editorials"
-        />
+        <div className="text-center mb-8 md:mb-10">
+            <h2
+              className="text-2xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[42px] font-extrabold text-[#5D5D5D] tracking-wide"
+              style={{ fontFamily: 'var(--font-poppins)' }}
+            >
+              EDITORIALS
+            </h2>
+          </div>
 
         <div className="max-w-6xl mx-auto px-4 md:px-8 lg:px-12 mt-6 md:mt-10">
           {/* Main Content Grid - Featured + Sidebar */}

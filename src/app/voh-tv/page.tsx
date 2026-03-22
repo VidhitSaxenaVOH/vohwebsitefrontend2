@@ -14,10 +14,12 @@ import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
-import Tv from '@/app/home/components/Vohtv';
+// import Tv from '@/app/home/components/Vohtv';
+import Tv from './components/VohTv'
 import DailyBroadcastPreview from './components/DailyBroadcastPreview';
 import ExpertSpeaksPreview from './components/ExpertSpeaksPreview';
 import Heading from '@/app/podcast/components/Heading'; 
+import Vohtv from './components/Tv';
 export const dynamic = 'force-dynamic';
 
 export default async function VOHTVPage() {
@@ -73,6 +75,7 @@ export default async function VOHTVPage() {
     <>
     {/* <Heading title="VOH-TV" /> */}
       {/* VOH-TV Hero/Banner */}
+      {/* <Tv /> */}
       <Tv />
 
       {/* Daily Broadcast Preview */}

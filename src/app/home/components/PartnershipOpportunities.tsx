@@ -36,10 +36,11 @@ const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> = ({
     partnershipImage = '/partnership-handshake.jpg',
     leftRingImage = '/ring-left.png',
     rightRingImage = '/ring-right.png',
-    backgroundColor = 'bg-gradient-to-br from-[#E8F4F5] via-[#F0F8F9] to-[#E8F4F5]'
+    // backgroundColor = '#EBF2F3'
+    // backgroundColor = 'bg-gradient-to-br from-[#E8F4F5] via-[#F0F8F9] to-[#E8F4F5]'
 }) => {
     return (
-        <section className={`relative py-6 md:py-8 lg:py-10 ${backgroundColor} overflow-hidden`}>
+        <section className={`relative py-6 md:py-8 lg:py-10 bg-[#EBF2F3] overflow-hidden`}>
 
             {/* Mobile & Tablet Layout */}
             <div className="lg:hidden">
@@ -93,7 +94,7 @@ const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> = ({
                     <div className="flex flex-wrap gap-3 justify-center">
                         <Link
                             href={primaryButtonUrl}
-                            className="inline-flex items-center gap-2 px-3 sm:px-6 py-1.5 sm:py-2.5 bg-gray-900 hover:bg-gray-800 text-white text-sm sm:text-base font-semibold rounded-full transition-all duration-300 shadow-md"
+                            className="inline-flex items-center gap-2 px-3 sm:px-6 py-1.5 sm:py-2.5 bg-gray-900 hover:bg-[#00A7B5] text-white text-sm sm:text-base font-semibold rounded-full transition-all duration-300 shadow-md"
                         >
                             {primaryButtonText}
                             <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -174,7 +175,7 @@ const PartnershipOpportunities: React.FC<PartnershipOpportunitiesProps> = ({
                                 <div className="flex flex-wrap gap-4">
                                     <Link
                                         href={primaryButtonUrl}
-                                        className="inline-flex items-center gap-2 px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-white font-semibold rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
+                                        className="inline-flex items-center gap-2 px-4 py-1.5 bg-gray-900 hover:bg-[#00A7B5] text-white font-semibold rounded-full transition-all  shadow-md hover:shadow-lg"
                                     >
                                         {primaryButtonText}
                                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

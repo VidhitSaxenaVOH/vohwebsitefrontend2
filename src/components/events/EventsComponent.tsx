@@ -53,21 +53,24 @@ export default function PublicHealthAwareness({ eventsData, type }: any) {
 
   return (
     <>
-      <div className="w-[95%] m-auto">
-        <EventBanner event={items[0]} />
-        <ReUsableSectionHeading
-          name={type}
-          href={`/events/${type.toLowerCase().replace(/\s+/g, "-")}`}
-        />
-        <div className={classes.publicContainer}>
-          {Array.isArray(items) &&
-            items.map((event: any, idx: number) => {
-              return <FlagShipCard event={event} key={idx} />;
-            })}
+      <div className="bg-[#EBF2F3]">
+        <div className="w-full m-auto rounded-b-[20px] md:rounded-b-[40px] bg-white px-8 md:px-16 lg:px-24">
+          <EventBanner event={items[0]} />
+          <ReUsableSectionHeading
+            name={type}
+            href={`/events/${type.toLowerCase().replace(/\s+/g, "-")}`}
+          />
+          <div className={classes.publicContainer}>
+            {Array.isArray(items) &&
+              items.map((event: any, idx: number) => {
+                return <FlagShipCard event={event} key={idx} />;
+              })}
+          </div>
+          <div className="mt-5">{loading && <Loading />}</div>
+          <div style={{ height: "1px" }} ref={ref} />
         </div>
-        <div className="mt-5">{loading && <Loading />}</div>
-        <div style={{ height: "1px" }} ref={ref} />
       </div>
+
     </>
   );
 }

@@ -12,6 +12,7 @@
 import { newsApi } from '@/services/api/news.api';
 import { notFound } from 'next/navigation';
 import VideoContentLayout from '@/components/content-layouts/VideoContentLayout';
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
 interface VOHTVVideoPageProps {
   params: Promise<{ subsection: string; slug: string }>;
@@ -57,7 +58,13 @@ export default async function VOHTVVideoPage({ params }: VOHTVVideoPageProps) {
 
 
   // All VOH-TV content uses VideoContentLayout
-  return <VideoContentLayout content={article} />;
+  // return <VideoContentLayout content={article} />;
+  return (
+    <>
+     <VideoContentLayout content={article} />
+    <PartnershipOpportunities />
+    </>
+  );
 }
 
 // Generate metadata for SEO

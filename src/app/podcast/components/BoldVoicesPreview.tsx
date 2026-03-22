@@ -40,7 +40,7 @@ export default function BoldVoicesPreview({ articles }: BoldVoicesProps) {
         <div className="flex flex-col md:flex-row gap-4">
           {/* Featured — large card */}
           <Link href={featured.url} className="group block md:w-3/5">
-            <div className="rounded-2xl overflow-hidden shadow-xl md:h-full flex flex-col bg-white border border-gray-100">
+            <div className="rounded-2xl overflow-hidden md:h-full flex flex-col bg-[#F6F5F5] border border-gray-200">
               {/* Image — 16:9 */}
               <div className="relative w-full aspect-video shrink-0 overflow-hidden">
                 <Image
@@ -82,7 +82,7 @@ export default function BoldVoicesPreview({ articles }: BoldVoicesProps) {
             <div className="flex flex-col gap-4 md:w-2/5">
               {rest.map((item) => (
                 <Link key={item.id} href={item.url} className="group block flex-1">
-                  <div className="relative rounded-xl overflow-hidden shadow-md h-full">
+                  <div className="relative rounded-xl overflow-hidden h-full">
                     <div className="relative w-full aspect-video">
                       <Image
                         src={item.image}
@@ -90,7 +90,7 @@ export default function BoldVoicesPreview({ articles }: BoldVoicesProps) {
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
                       {/* Play icon */}
                       <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#00A7B5]/80 flex items-center justify-center group-hover:bg-[#00A7B5] transition-colors duration-300">
                         <svg className="w-4 h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">

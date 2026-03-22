@@ -152,7 +152,7 @@ const NewsSection: React.FC<Props> = ({
                     <div className="flex justify-center">
                         <button
                             onClick={() => router.push(`/news/${categorySlug}`)}
-                            className="px-4 sm:px-10 py-1.5 sm:py-2.5 bg-[#5D5D5D] hover:bg-gray-700 text-white text-sm sm:text-base font-semibold rounded-full transition-colors duration-300 shadow-md hover:shadow-lg"
+                            className="px-4 sm:px-10 py-1.5 sm:py-2.5 bg-[#5D5D5D] hover:bg-[#00A7B5] transition-colors text-white text-sm sm:text-base font-semibold rounded-full duration-300 shadow-md hover:shadow-lg"
                             style={{ fontFamily: "var(--font-ibm)" }}
                         >
                             Load More
@@ -177,7 +177,7 @@ const NewsSection: React.FC<Props> = ({
                     <div className="flex justify-center">
                         <button
                             onClick={() => router.push(`/news/${categorySlug}`)}
-                            className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+                            className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#00A7B5] transition-colors"
                             style={{ fontFamily: "var(--font-ibm)" }}
                         >
                             SEE MORE

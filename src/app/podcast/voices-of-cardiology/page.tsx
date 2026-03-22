@@ -4,6 +4,7 @@ import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import VoicesOfCardiologyClient from './VoicesOfCardiologyClient';
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +30,12 @@ export default async function VoicesOfCardiologyPage() {
 
   const transformedContent = transformNewsArray(contentResponse.news ?? [], 'Voices of Cardiology');
 
-  return <VoicesOfCardiologyClient episodes={transformedContent} />;
+  return (
+    <>
+    <VoicesOfCardiologyClient episodes={transformedContent} />
+    <PartnershipOpportunities />
+    </>
+  );
 }
 
 export async function generateMetadata() {

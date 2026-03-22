@@ -17,7 +17,7 @@ export default function NewsGrid({ items }: { items: NewsItem[] }) {
         <div className="flex justify-center mt-10">
           <button
             onClick={() => setVisible(visible + 4)}
-            className="px-10 py-3 bg-gray-800 text-white rounded-full"
+            className="px-6 py-1.5 bg-gray-800 text-white rounded-full hover:bg-[#00A7B5] transition-colors"
           >
             Load More
           </button>

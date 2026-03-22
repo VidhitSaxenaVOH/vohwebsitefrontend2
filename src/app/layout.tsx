@@ -1,11 +1,119 @@
-import type { Metadata } from "next";
+// import type { Metadata } from "next";
 
-export const dynamic = 'force-dynamic';
-// import { Geist, Geist_Mono } from "next/font/google";
+// export const dynamic = 'force-dynamic';
+// // import { Geist, Geist_Mono } from "next/font/google";
+// import { Lato, Lora } from "next/font/google";
+// import "./globals.css";
+// import Navbar from "./components/Navbar";
+// import Footer from "./components/Footer";
+
+// // LATO — content / body font
+// export const poppins = Lato({
+//   subsets: ["latin"],
+//   weight: ["300", "400", "700", "900"],
+//   variable: "--font-poppins"
+// });
+
+// // LORA — title / heading font
+// export const ibmPlexSans = Lora({
+//   subsets: ["latin"],
+//   weight: ["400", "500", "600", "700"],
+//   variable: "--font-ibm"
+// });
+
+// export const metadata: Metadata = {
+//   metadataBase: new URL('https://vohnetwork.com'),
+//   title: {
+//     default: 'Voice of Healthcare',
+//     template: '%s | Voice of Healthcare',
+//   },
+//   description:
+//     'Voice of Healthcare acts as an industry connect platform that sources ideas, synergizes stakeholders, and solves bottlenecks to advance healthcare relentlessly.',
+//   keywords: [
+//     'healthcare',
+//     'medical news',
+//     'health industry',
+//     'VOH',
+//     'voice of healthcare',
+//     'healthcare insights',
+//     'healthcare podcasts',
+//   ],
+//   authors: [{ name: 'Voice of Healthcare', url: 'https://vohnetwork.com' }],
+//   creator: 'Voice of Healthcare',
+//   robots: {
+//     index: true,
+//     follow: true,
+//     googleBot: {
+//       index: true,
+//       follow: true,
+//       'max-video-preview': -1,
+//       'max-image-preview': 'large',
+//       'max-snippet': -1,
+//     },
+//   },
+//   openGraph: {
+//     type: 'website',
+//     locale: 'en_IN',
+//     url: 'https://vohnetwork.com',
+//     siteName: 'Voice of Healthcare',
+//     title: 'Voice of Healthcare',
+//     description:
+//       'Voice of Healthcare acts as an industry connect platform that sources ideas, synergizes stakeholders, and solves bottlenecks to advance healthcare relentlessly.',
+//     images: [
+//       {
+//         url: '/og-image.jpg',
+//         width: 1200,
+//         height: 630,
+//         alt: 'Voice of Healthcare',
+//       },
+//     ],
+//   },
+//   twitter: {
+//     card: 'summary_large_image',
+//     title: 'Voice of Healthcare',
+//     description:
+//       'Voice of Healthcare — industry connect platform advancing healthcare.',
+//     images: ['/og-image.jpg'],
+//   },
+//   icons: {
+//   icon: [
+//     { url: "/favicon.ico" },
+//     { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+//     { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }
+//   ],
+//   apple: "/apple-touch-icon.png",
+// },
+// };
+
+// export default function RootLayout({
+//   children,
+// }: Readonly<{
+//   children: React.ReactNode;
+// }>) {
+//   return (
+//     <html lang="en">
+//       <body
+//         // className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} ${ibmPlexSans.variable} antialiased`}
+//         className={`${poppins.variable} ${ibmPlexSans.variable} antialiased`}
+//       >
+//         <Navbar />
+//         {children}
+//         <Footer />
+//       </body>
+//     </html>
+//   );
+// }
+
+
+import type { Metadata } from "next";
+import Script from "next/script";
 import { Lato, Lora } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Analytics from "./components/Analytics";
+
+export const dynamic = 'force-dynamic';
 
 // LATO — content / body font
 export const poppins = Lato({
@@ -76,26 +184,45 @@ export const metadata: Metadata = {
     images: ['/og-image.jpg'],
   },
   icons: {
-  icon: [
-    { url: "/favicon.ico" },
-    { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-    { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }
-  ],
-  apple: "/apple-touch-icon.png",
-},
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <body
-        // className={`${geistSans.variable} ${geistMono.variable} ${poppins.variable} ${ibmPlexSans.variable} antialiased`}
         className={`${poppins.variable} ${ibmPlexSans.variable} antialiased`}
       >
+        {/* ✅ Google Analytics Script */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-P6QMJ60PND"
+          strategy="afterInteractive"
+        />
+
+        {/* ✅ GA Config */}
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'G-P6QMJ60PND');
+          `}
+        </Script>
+
+        {/* ✅ Route Tracking */}
+        <Analytics />
+
         <Navbar />
         {children}
         <Footer />

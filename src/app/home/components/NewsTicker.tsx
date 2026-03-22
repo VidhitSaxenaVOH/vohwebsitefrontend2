@@ -88,7 +88,7 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
 
   if (loading) {
     return (
-      <section className="py-4 bg-[#EEF2F3]">
+      <section className="py-4 bg-[#EBF2F3]">
         <div className="container mx-auto px-4">
           <p className="text-center text-gray-500">Loading news...</p>
         </div>
@@ -147,7 +147,7 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
                 <div key={item.id} className="flex-[0_0_33.33%] pl-4">
                   <Link href={item.url} className="flex gap-3 group">
                     {item.hero_image && (
-                      <div className="relative w-[96px] h-[54px] rounded-md overflow-hidden shrink-0">
+                      <div className="relative w-24 h-[54px] rounded-md overflow-hidden shrink-0">
                         <Image
                           src={item.hero_image}
                           alt={item.title}
@@ -157,7 +157,7 @@ const NewsTicker: React.FC<NewsTickerProps> = ({
                         />
                       </div>
                     )}
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex flex-col space-y-0">
                       <p className="font-semibold text-sm group-hover:text-[#00A7B5] line-clamp-2 leading-snug">
                         {item.title}
                       </p>

@@ -101,7 +101,7 @@ export default function Exclusives() {
   }
 
   return (
-    <section className="w-full bg-[#E9F1F2] py-10">
+    <section className="w-full bg-[#EBF2F3] py-10">
       {/* Heading */}
       <Heading title="EXCLUSIVE" linkText="EXPLORE ALL" linkHref="/voh-exclusives" />
 
@@ -149,14 +149,14 @@ export default function Exclusives() {
           <h2 className="text-gray-900 font-bold text-base leading-snug line-clamp-2 mb-2">
             {displaySlides[active].title}
           </h2>
-          {displaySlides[active].desc && (
+          {/* {displaySlides[active].desc && (
             <p className="text-gray-600 text-sm leading-relaxed line-clamp-2 mb-3">
               {displaySlides[active].desc}
             </p>
-          )}
+          )} */}
           <Link
             href={displaySlides[active].url ?? '#'}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#2D2D2D] text-white text-xs font-bold rounded-full hover:bg-black transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-[#2D2D2D] text-white text-xs font-bold rounded-full hover:bg-[#00A7B5] transition-colors"
           >
             Read More
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -189,17 +189,17 @@ export default function Exclusives() {
             {displaySlides[active].tag}
           </span>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-snug mb-4 sm:mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 leading-snug mb-4 sm:mb-6">
             {displaySlides[active].title}
           </h2>
 
-          <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-xl mb-6 leading-relaxed">
+          {/* <p className="text-sm sm:text-base md:text-lg text-gray-700 max-w-xl mb-6 leading-relaxed">
             {displaySlides[active].desc}
-          </p>
+          </p> */}
 
           <Link 
             href={displaySlides[active].url || '#'}
-            className="px-6 sm:px-8 py-2 sm:py-3 bg-[#2D2D2D] text-white rounded-full font-semibold hover:bg-black transition-all w-fit text-sm sm:text-base"
+            className="px-6 sm:px-8 py-2 sm:py-2 bg-[#2D2D2D] text-white rounded-full font-semibold hover:bg-[#00A7B5] transition-colors w-fit text-sm sm:text-base"
           >
             Read More
           </Link>

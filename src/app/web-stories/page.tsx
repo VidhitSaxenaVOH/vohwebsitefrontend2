@@ -30,10 +30,10 @@ export default async function WebStoriesPage() {
     .filter((s): s is WebStory => s !== null)
 
   return (
-    <>
+    <section className='pt-2'>
       <Heading title="WEB STORIES" />
       <Stories stories={stories} />
       <WhyChooseUs />
-    </>
+    </section>
   )
 }

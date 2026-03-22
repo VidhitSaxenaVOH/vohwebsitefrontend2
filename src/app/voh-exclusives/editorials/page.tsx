@@ -9,6 +9,7 @@ import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import EditorialsClient from './EditorialsClient';
+import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,7 +52,12 @@ export default async function EditorialsPage() {
 
 
   // Pass all articles to client component
-  return <EditorialsClient articles={transformedArticles} />;
+  return (
+    <>
+    <EditorialsClient articles={transformedArticles} />
+    <PartnershipOpportunities />
+    </>
+  );
 }
 
 // Generate metadata for SEO

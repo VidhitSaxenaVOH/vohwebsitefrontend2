@@ -72,9 +72,9 @@ const Podcast = () => {
     if (relPos === 0) {
       return { transform: 'translateX(0px) scale(1) perspective(1200px) rotateY(0deg)',     opacity: 1,   zIndex: 20, transition };
     } else if (relPos === 1) {
-      return { transform: 'translateX(350px) scale(0.75) perspective(1200px) rotateY(-28deg)', opacity: 0.75, zIndex: 10, transition };
+      return { transform: 'translateX(350px) scale(0.75) perspective(1200px) rotateY(-28deg)', opacity: 1, zIndex: 10, transition };
     } else if (relPos === -1) {
-      return { transform: 'translateX(-350px) scale(0.75) perspective(1200px) rotateY(28deg)',  opacity: 0.75, zIndex: 10, transition };
+      return { transform: 'translateX(-350px) scale(0.75) perspective(1200px) rotateY(28deg)',  opacity: 1, zIndex: 10, transition };
     } else {
       const far = relPos > 0 ? '750px' : '-750px';
       return { transform: `translateX(${far}) scale(0.5)`, opacity: 0, zIndex: 0, transition, pointerEvents: 'none' };
@@ -111,8 +111,8 @@ const Podcast = () => {
   }
 
   return (
-    <section>
-      <div className="py-6 md:py-8 bg-white">
+    <section className='bg-[#EBF2F3]'>
+      <div className="py-6 md:py-8 bg-white rounded-[20px] md:rounded-[40px]">
         <Heading title="PODCAST" linkText="EXPLORE ALL" linkHref="/podcast" />
 
         <div className="container mx-auto px-4 md:px-6">
@@ -122,7 +122,7 @@ const Podcast = () => {
             <div className="lg:hidden w-full">
 
               {/* Sliding image strip */}
-              <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-xl mb-4">
+              <div className="relative w-full aspect-video rounded-2xl overflow-hidden mb-4">
                 <div
                   className="flex h-full"
                   style={{
@@ -203,7 +203,7 @@ const Podcast = () => {
                       }}
                       onClick={relPos === 1 ? goToNext : relPos === -1 ? goToPrevious : undefined}
                     >
-                      <div className={`relative w-[560px] aspect-video overflow-hidden shadow-2xl ${relPos === 0 ? 'rounded-2xl ring-2 ring-[#00A7B5]/30' : 'rounded-xl'}`}>
+                      <div className={`relative w-[560px] aspect-video overflow-hidden ${relPos === 0 ? 'rounded-2xl ring-2 ring-[#00A7B5]/30' : 'rounded-xl'}`}>
                         <Image src={ep.image} alt={ep.title} fill loading="lazy" sizes="560px" className="object-cover" unoptimized={ep.image.startsWith('http')} />
                       </div>
                     </div>
@@ -222,14 +222,14 @@ const Podcast = () => {
 
               {/* Info card — fades + slides up on change */}
               <div className="max-w-5xl mx-auto">
-                <div className="bg-gradient-to-r from-[#00A7B5] to-[#00BCC9] rounded-3xl px-8 py-6 shadow-xl min-h-[120px] flex items-center overflow-hidden">
+                <div className="bg-gradient-to-r from-[#00A7B5] to-[#00BCC9] rounded-3xl px-8 py-4 shadow-xl min-h-[120px] flex items-center overflow-hidden">
                   <div
                     key={activeIndex}
                     className="flex w-full items-center justify-between gap-6"
                     style={{ animation: 'podcastFadeIn 400ms ease forwards' }}
                   >
                     <div className="flex-1 text-white">
-                      <h3 className="text-2xl font-bold mb-2 line-clamp-2 leading-tight">
+                      <h3 className="text-xl font-bold mb-2 line-clamp-2 leading-tight">
                         {episodes[safeActiveIndex].title}
                       </h3>
                       <p className="text-base text-white/90 font-medium">

@@ -8,7 +8,6 @@ import { sectionsApi } from '@/services/api/sections.api';
 import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import WhyChooseUs from '@/app/home/components/WhyChooseUs';
-import Exclusives from '../home/components/VohExclusives';
 import ListiclesPreview from './components/Listicles';
 import BrandInFocusPreview from './components/BrandInFocus';
 import IdeaLeaderPreview from './components/IdeaLeader';
@@ -16,6 +15,7 @@ import EditorialsPreview from './components/Editorials';
 import KnowledgeHubPreview from './components/KnowledgeHub';
 import InsightsPreview from './components/Insights';
 import Heading from '@/app/podcast/components/Heading';
+import Exclusives from './components/Exclusive';
 export const dynamic = 'force-dynamic';
 
 export default async function VOHExclusivesPage() {
@@ -82,10 +82,11 @@ export default async function VOHExclusivesPage() {
   const transformedInsights = transformNewsArray(insightsData.news, 'Insights');
 
   return (
-    <>
+    <section className='pt-2'>
     <Heading title="VOH-EXCLUSIVES" />
       {/* Hero carousel from Home */}
       <Exclusives />
+      {/* Insights */}
 
       {transformedInsights.length > 0 && (
         <InsightsPreview articles={transformedInsights} />
@@ -130,7 +131,7 @@ export default async function VOHExclusivesPage() {
       
 
       <WhyChooseUs />
-    </>
+    </section>
   );
 }
 

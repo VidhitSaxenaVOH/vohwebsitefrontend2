@@ -100,7 +100,7 @@ const Insights = ({ articles }: InsightsProps) => {
                 sizes="(max-width: 1280px) 58vw, 700px"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/30 to-transparent" />
 
               <div className="absolute top-4 left-5 text-7xl font-black text-white/10 leading-none select-none">01</div>
 
@@ -143,12 +143,12 @@ const Insights = ({ articles }: InsightsProps) => {
                 onMouseLeave={() => setHoveredId(null)}
               >
                 {/* Number */}
-                <span className="shrink-0 text-4xl font-black text-gray-100 w-10 text-right leading-none select-none">
+                <span className="shrink-0 text-4xl font-black text-gray-300 w-10 text-right leading-none select-none">
                   {String(index + 2).padStart(2, '0')}
                 </span>
 
                 {/* Thumbnail 16:9 */}
-                <div className="relative w-[160px] aspect-video rounded-lg overflow-hidden shrink-0">
+                <div className="relative w-40 aspect-video rounded-lg overflow-hidden shrink-0">
                   <Image
                     src={item.image}
                     alt={item.title}

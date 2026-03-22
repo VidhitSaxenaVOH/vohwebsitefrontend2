@@ -60,7 +60,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
   if (isLoading) {
     return (
       <section className="bg-[#EBF2F3]">
-        <div className="py-8 md:py-12 rounded-t-[20px] sm:rounded-t-[40px] bg-white">
+        <div className="py-8 md:py-12 bg-white">
           <div className="container mx-auto px-4 max-w-7xl">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -76,7 +76,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
   if (error) {
     return (
       <section className="bg-[#EBF2F3]">
-        <div className="py-8 md:py-12 rounded-t-[20px] sm:rounded-t-[40px] bg-white">
+        <div className="py-8 md:py-12 bg-white">
           <div className="container mx-auto px-4 max-w-7xl">
             <div className="text-center py-12">
               <p className="text-red-500 text-lg mb-4">{error}</p>
@@ -99,7 +99,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
   if (!hasNews) {
     return (
       <section className="bg-[#EBF2F3]">
-        <div className="py-8 md:py-12 rounded-t-[20px] sm:rounded-t-[40px] bg-white">
+        <div className="py-8 md:py-12 bg-white">
           <div className="container mx-auto px-4 max-w-7xl">
             <div className="text-center py-12">
               <p className="text-gray-500 text-lg">No news available at the moment.</p>
@@ -112,7 +112,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
 
   return (
     <section className="bg-[#EBF2F3]">
-      <div className="py-8 md:py-12 rounded-t-[20px] sm:rounded-t-[40px] bg-white">
+      <div className="py-8 md:py-12 bg-white">
         <div className="container mx-auto px-4 max-w-7xl" style={{ fontFamily: "var(--font-ibm)" }}>
 
           {/* Mobile Layout */}
@@ -272,7 +272,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               <div className="flex justify-center">
                 <Link
                   href={readMoreUrl}
-                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#00A7B5] transition-colors"
                 >
                   Read More
                 </Link>
@@ -404,7 +404,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
               <div className="flex justify-center">
                 <Link
                   href={readMoreUrl}
-                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#00A7B5] transition-colors"
                 >
                   Read More
                 </Link>
@@ -445,7 +445,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                   </span>
                                 </div>
                               </div>
-                              <h3 className="text-xl font-bold text-gray-700 group-hover:text-[#00A7B5] transition-colors line-clamp-3">
+                              <h3 className="text-lg font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
                                 {article.title}
                               </h3>
                             </div>
@@ -484,7 +484,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               <SafeDate dateString={middleColumnNews[0].date} />
                             </span>
                           </div>
-                          <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
+                          <h3 className="text-lg md:text-lg font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors line-clamp-2">
                             {middleColumnNews[0].title}
                           </h3>
                         </div>
@@ -517,7 +517,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 <SafeDate dateString={middleColumnNews[1].date} />
                               </span>
                             </div>
-                            <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
+                            <h3 className="text-lg md:text-lg font-bold text-gray-900 group-hover:text-[#00A7B5] transition-colors">
                               {middleColumnNews[1].title}
                             </h3>
                           </div>
@@ -579,10 +579,10 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
 
             {/* Read More Button - Desktop */}
             {showReadMore && (
-              <div className="flex justify-center mt-4">
+              <div className="flex justify-center mt-6">
                 <Link
                   href={readMoreUrl}
-                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#1e2d3a] transition-colors"
+                  className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#363030] text-white text-sm sm:text-base font-medium rounded-full hover:bg-[#00A7B5] transition-colors"
                 >
                   Read More
                 </Link>

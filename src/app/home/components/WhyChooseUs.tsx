@@ -77,55 +77,58 @@ const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                 {/* Mobile Layout */}
                 <div className="lg:hidden">
                     {/* Title Section */}
-                    <div className="text-center relative mb-6">
-                        {/* Decorative Paper Plane */}
-                        <div className="flex justify-center mb-3">
+                    <div className="relative mb-6 flex flex-col items-center">
+                        {/* Paper Plane — positioned to the upper-right of the text */}
+                        <div className="absolute top-6 left-[65%]">
                             <Image
                                 src={decorativeImageUrl}
                                 alt="Decorative element"
-                                width={80}
-                                height={60}
-                                className="w-16 h-auto object-contain"
+                                width={120}
+                                height={90}
+                                className="w-20 sm:w-24 md:w-28 h-auto object-contain"
                                 priority
                             />
                         </div>
 
-                        <h2 className="text-2xl font-bold text-gray-800 mb-1">
-                            {title}
-                        </h2>
-                        <h3 className="text-3xl font-bold bg-linear-to-r from-[#048DEF] to-[#02BD9A] bg-clip-text text-transparent mb-5">
-                            {highlightText}
-                        </h3>
+                        {/* Text content — left aligned */}
+                        <div className="pt-10 sm:pt-12 text-left">
+                            <h2 className="text-2xl font-bold text-gray-800 mb-1">
+                                {title}
+                            </h2>
+                            <h3 className="text-3xl font-bold bg-linear-to-r from-[#048DEF] to-[#02BD9A] bg-clip-text text-transparent mb-5">
+                                {highlightText}
+                            </h3>
 
-                        <Link
-                            href={buttonUrl}
-                            className="inline-block px-6 py-2.5 bg-gray-800 hover:bg-gray-700 text-white font-semibold rounded-full transition-colors duration-300 shadow-lg text-sm"
-                        >
-                            {buttonText}
-                        </Link>
+                            <Link
+                                href={buttonUrl}
+                                className="inline-block px-6 py-1.5 bg-gray-800 hover:bg-[#00A7B5] transition-colors text-white font-semibold rounded-full duration-300 shadow-lg text-sm"
+                            >
+                                {buttonText}
+                            </Link>
+                        </div>
                     </div>
 
-                    {/* Feature Cards - Vertical Stack */}
-                    <div className="flex flex-col gap-3 mt-2">
+                    {/* Feature Cards - Horizontal Row */}
+                    <div className="grid grid-cols-3 gap-3 mt-2">
                         {featuresData.map((feature) => (
                             <div
                                 key={`mobile-${feature.id}`}
-                                className="bg-white rounded-2xl shadow-md p-4 flex items-start gap-4"
+                                className="bg-white rounded-2xl shadow-md p-4 flex flex-col items-center text-center"
                             >
                                 {/* Icon */}
-                                <div className="w-12 h-12 shrink-0 bg-linear-to-b from-[#048DEF]/60 to-[#02BD9A]/60 rounded-full flex items-center justify-center text-white">
+                                <div className="w-12 h-12 shrink-0 bg-linear-to-b from-[#048DEF]/60 to-[#02BD9A]/60 rounded-full flex items-center justify-center text-white mb-3">
                                     {feature.icon}
                                 </div>
 
-                                {/* Text */}
-                                <div className="flex-1">
-                                    <h4 className="text-sm font-bold text-gray-900 mb-1 leading-tight">
-                                        {feature.title}
-                                    </h4>
-                                    <p className="text-xs text-gray-600 leading-relaxed">
-                                        {feature.description}
-                                    </p>
-                                </div>
+                                {/* Title */}
+                                <h4 className="text-sm font-bold text-gray-900 mb-2 leading-tight">
+                                    {feature.title}
+                                </h4>
+
+                                {/* Description */}
+                                <p className="text-xs text-gray-600 leading-normal">
+                                    {feature.description}
+                                </p>
                             </div>
                         ))}
                     </div>
@@ -156,7 +159,7 @@ const WhyChooseUs: React.FC<WhyChooseUsProps> = ({
                             </h3>
                             <Link
                                 href={buttonUrl}
-                                className="inline-block px-8 py-3 bg-gray-800 hover:bg-gray-600 text-white font-semibold rounded-full transition-colors duration-300 shadow-lg hover:shadow-xl text-lg"
+                                className="inline-block px-6 py-1.5 bg-gray-800 hover:bg-[#00A7B5] transition-colors text-white font-semibold rounded-full duration-300 shadow-lg hover:shadow-xl text-lg"
                             >
                                 {buttonText}
                             </Link>
