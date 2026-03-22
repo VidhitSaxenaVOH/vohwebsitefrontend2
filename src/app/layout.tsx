@@ -108,6 +108,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Lato, Lora } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -221,7 +222,9 @@ export default function RootLayout({
         </Script>
 
         {/* ✅ Route Tracking */}
-        <Analytics />
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
 
         <Navbar />
         {children}
