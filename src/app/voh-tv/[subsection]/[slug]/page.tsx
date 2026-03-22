@@ -14,6 +14,8 @@ import { notFound } from 'next/navigation';
 import VideoContentLayout from '@/components/content-layouts/VideoContentLayout';
 import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
+export const revalidate = 60; // ISR: revalidate every 60 seconds
+
 interface VOHTVVideoPageProps {
   params: Promise<{ subsection: string; slug: string }>;
 }

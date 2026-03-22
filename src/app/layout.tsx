@@ -113,7 +113,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
 
-export const dynamic = 'force-dynamic';
+// Removed global force-dynamic — individual pages set their own strategy
 
 // LATO — content / body font
 export const poppins = Lato({

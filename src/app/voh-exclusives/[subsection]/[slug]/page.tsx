@@ -16,6 +16,8 @@ import { newsApi } from '@/services/api/news.api';
 import { notFound } from 'next/navigation';
 import TextContentLayout from '@/components/content-layouts/TextContentLayout';
 
+export const revalidate = 60; // ISR: revalidate every 60 seconds
+
 interface VOHExclusiveArticlePageProps {
   params: Promise<{ subsection: string; slug: string }>;
 }

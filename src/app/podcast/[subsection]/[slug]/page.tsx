@@ -15,6 +15,8 @@ import VideoContentLayout from '@/components/content-layouts/VideoContentLayout'
 import Partners from '@/components/events/OneUp/Template/Template1/Partners';
 import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
 
+export const revalidate = 60; // ISR: revalidate every 60 seconds
+
 interface PodcastVideoPageProps {
   params: Promise<{ subsection: string; slug: string }>;
 }

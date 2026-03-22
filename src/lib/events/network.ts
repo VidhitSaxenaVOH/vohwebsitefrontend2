@@ -25,7 +25,7 @@ export const getAPICall = async (
         ...headers,
         'api-key': '7wpty85e739cvohb40e615b0e23e9er7',
       },
-      next: { revalidate: 0 },
+      next: { revalidate: 300 }, // cache 5 mins
     };
     try {
       const data = await fetch(

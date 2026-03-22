@@ -2,6 +2,8 @@ import { newsApi } from '@/services/api/news.api';
 import { notFound } from 'next/navigation';
 import TextContentLayout from '@/components/content-layouts/TextContentLayout';
 
+export const revalidate = 60; // ISR: revalidate every 60 seconds
+
 interface NewsDetailPageProps {
   params: Promise<{ category: string; slug: string }>;
 }
