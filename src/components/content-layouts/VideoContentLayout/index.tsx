@@ -14,7 +14,6 @@ interface VideoContentLayoutProps {
 }
 
 export default function VideoContentLayout({ content }: VideoContentLayoutProps) {
-  const [showVideo, setShowVideo] = useState(false);
   const [relatedPodcasts, setRelatedPodcasts] = useState<News[]>([]);
 
   // Fetch related podcasts from same section
@@ -31,17 +30,21 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
       .catch(() => {});
   }, [content.id, content.sections]);
 
-  // Get video embed URL from content_blocks with type 'embed'
+  // Get video embed URL — check multiple possible block types
   const videoEmbedBlock = content.content_blocks?.find(
-    (block) => block.block_type === 'embed'
+    (block) => ['embed', 'video', 'youtube', 'iframe', 'jsembed'].includes(block.block_type)
   );
 
   const getVideoUrl = () => {
     if (!videoEmbedBlock) return '';
-    const iframeHtml = (videoEmbedBlock.metadata?.url as string | undefined) || videoEmbedBlock.content || '';
-    const srcMatch = iframeHtml.match(/src=["']([^"']+)["']/);
-    if (srcMatch && srcMatch[1]) return srcMatch[1];
-    return iframeHtml;
+    const raw = (videoEmbedBlock.metadata?.url as string | undefined)
+      || (videoEmbedBlock.metadata?.src as string | undefined)
+      || videoEmbedBlock.content
+      || '';
+    if (raw.startsWith('http') && !raw.includes('<')) return raw;
+    const srcMatch = raw.match(/src=["']([^"'>]+)["']/);
+    if (srcMatch?.[1]) return srcMatch[1];
+    return '';
   };
 
   const videoUrl = getVideoUrl();
@@ -81,35 +84,23 @@ export default function VideoContentLayout({ content }: VideoContentLayoutProps)
           />
         </div>
         {/* Video Embed */}
-        <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-6 md:mb-8 group shadow-md">
-          {!showVideo ? (
-            <>
-              <Image
-                src={content.hero_image || '/placeholder.jpg'}
-                alt={content.hero_image_alt || content.title}
-                fill
-                className="object-cover"
-                priority
-                unoptimized={!!content.hero_image && content.hero_image.startsWith('http')}
-              />
-              <button
-                onClick={() => setShowVideo(true)}
-                className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors"
-              >
-                <div className="w-16 h-11 bg-[#FF0000] rounded-xl flex items-center justify-center hover:bg-[#CC0000] transition-colors shadow-lg">
-                  <svg className="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </div>
-              </button>
-            </>
-          ) : videoUrl ? (
+        <div className="relative w-full aspect-video rounded-xl overflow-hidden mb-6 md:mb-8 shadow-md">
+          {videoUrl ? (
             <iframe
               src={videoUrl}
               className="absolute inset-0 w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
               title={content.title}
+            />
+          ) : content.hero_image ? (
+            <Image
+              src={content.hero_image}
+              alt={content.hero_image_alt || content.title}
+              fill
+              className="object-cover"
+              priority
+              unoptimized={content.hero_image.startsWith('http')}
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-gray-100">

@@ -168,17 +168,16 @@ const Navbar = () => {
     const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const userMenuRef = useRef<HTMLDivElement>(null);
-    const [loggedInUser, setLoggedInUser] = useState<{ name: string } | null>(() => {
-        if (typeof window === 'undefined') return null;
-        try {
-            const userData = localStorage.getItem('user');
-            return userData ? JSON.parse(userData) : null;
-        } catch { return null; }
-    });
+    const [loggedInUser, setLoggedInUser] = useState<{ name: string } | null>(null);
     const [userMenuOpen, setUserMenuOpen] = useState(false);
 
-    // Sync user state when auth changes (login/signup without remount)
+    // Read localStorage only on client after mount to avoid hydration mismatch
     useEffect(() => {
+        try {
+            const userData = localStorage.getItem('user');
+            setLoggedInUser(userData ? JSON.parse(userData) : null);
+        } catch { setLoggedInUser(null); }
+
         const handleAuthChange = () => {
             const userData = localStorage.getItem('user');
             if (userData) {
