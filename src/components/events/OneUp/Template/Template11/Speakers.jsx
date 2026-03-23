@@ -173,7 +173,7 @@ const Speakers = ({ speakersData, colors, fontFamily }) => {
                             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
                                 <div
                                     ref={modalRef}
-                                    style={{ backgroundColor: `${colors.tertiaryColor || '#deeppink'}` }}
+                                    style={{ backgroundColor: `${colors.sixthColor || '#deeppink'}` }}
                                     className="rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col md:flex-row relative"
                                 >
                                     {/* Close button */}

@@ -15,6 +15,8 @@ import EventTemplate10 from './Template/Template10';
 import EventTemplate11 from './Template/Template11';
 import EventTemplate12 from './Template/Template12';
 import EventTemplate13 from './Template/Template13';
+import EventTemplate14 from './Template/Template14';
+
 
 const templates: { [key: number]: React.FC<{ event: any }> } = {
     1: EventTemplate1,
@@ -30,6 +32,7 @@ const templates: { [key: number]: React.FC<{ event: any }> } = {
     11: EventTemplate11,
     12: EventTemplate12,
     13: EventTemplate13,
+    14: EventTemplate14,
 };
 
 interface EventProps {
