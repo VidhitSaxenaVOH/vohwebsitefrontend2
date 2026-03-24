@@ -10,7 +10,7 @@ const KeyDiscussionPoints = ({ discussionData, colors, fontFamily }) => {
     };
 
     return (
-        <div className="py-8 sm:py-14" style={{ backgroundColor: colors?.sixthColor }}>
+        <div className="py-6 sm:py-8 md:py-10 lg:py-14" style={{ backgroundColor: colors?.sixthColor }}>
             <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="w-full flex flex-col md:flex-row items-start gap-2 md:gap-4 lg:gap-6">
 

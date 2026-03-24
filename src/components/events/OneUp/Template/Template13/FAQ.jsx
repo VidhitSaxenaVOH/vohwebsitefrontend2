@@ -86,12 +86,13 @@ const FAQ = ({ faq, colors, fontFamily }) => {
                         <div
                             className="
                 w-full
-                bg-[#f3e6da]
+                
                 border
                 border-[#d6bfa6]
                 flex
                 flex-col
               "
+              style={{background : colors.fourthColor}}
                         >
                             {/* Top golden strip */}
                             <div
@@ -142,8 +143,8 @@ const FAQ = ({ faq, colors, fontFamily }) => {
             hover:scale-105
           "
                     style={{
-                        backgroundColor: "#d2b48c",
-                        color: "#2d1b0e",
+                        backgroundColor: colors.tertiaryColor,
+                        color: colors.primaryColor,
                         fontFamily: fontFamily.font,
                     }}
                     onClick={registerHandleScroll}

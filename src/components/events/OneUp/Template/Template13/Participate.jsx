@@ -54,7 +54,7 @@ const Participate = ({ participate, colors, fontFamily }) => {
           )}
 
           {/* ===== ICON + TEXT PILLS ===== */}
-          <div className="flex flex-wrap justify-center gap-6 md:gap-4 max-w-6xl mx-auto">
+          <div className="flex flex-wrap justify-center gap-6 md:gap-4 md:gap-y-5 max-w-6xl mx-auto">
             {participate.data.map((item, index) => (
               <div
                 key={item._id || index}
