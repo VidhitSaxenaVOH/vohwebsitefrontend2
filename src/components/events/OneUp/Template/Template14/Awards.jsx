@@ -10,7 +10,7 @@ const Awards = ({ awardsData, colors, fontFamily }) => {
 
     return (
         <section 
-            className="w-full py-8 sm:py-10 md:py-12 lg:py-16"
+            className="w-full py-4 sm:py-5 md:py-6 lg:py-8"
             style={{ backgroundColor: colors?.sixthColor || '#f5f5dc' }}
         >
             <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-6 sm:gap-6 md:gap-6 lg:gap-6">
@@ -56,7 +56,7 @@ const Awards = ({ awardsData, colors, fontFamily }) => {
                     {awards.map((item, index) => (
                         <div 
                             key={index} 
-                            className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] p-5 sm:p-6 md:p-7 rounded-2xl transition-all duration-300 hover:shadow-lg"
+                            className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] p-5 sm:p-6 md:p-7 rounded-2xl transition-all duration-300 hover:shadow-lg text-center"
                             style={{ 
                                 backgroundColor: colors?.tertiaryColor || '#e8dcc4',
                             }}

@@ -9,7 +9,7 @@ const KeyTracks = ({ keyTracksData, colors, fontFamily }) => {
                 <div>
                     {/* Header Section */}
                     {keyTracksData.groupHeading && (
-                        <div className="relative w-full flex justify-center items-center py-4 sm:py-6 lg:py-10 bg-transparent overflow-hidden">
+                        <div className="relative w-full flex justify-center items-centerpy-4 sm:py-5 md:py-6 lg:py-8 bg-transparent overflow-hidden">
                             <div className="flex items-center z-10 px-4">
                                
 

@@ -18,7 +18,7 @@ function Contact({ contactData, colors, fontFamily }) {
                     <div className="w-full flex flex-col items-start justify-start gap-[20px] max-w-full mt-2">
                         {/* ******************* */}
                         {contactData.groupHeading && (
-                             <div className="relative w-full flex justify-center items-center py-8 sm:py-10 lg:py-10 bg-transparent overflow-hidden">
+                             <div className="relative w-full flex justify-center items-center py-4 sm:py-5 lg:py-6 bg-transparent overflow-hidden">
                         <div className="flex items-center z-10 px-4">
                            
 

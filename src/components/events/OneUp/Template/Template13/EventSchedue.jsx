@@ -377,7 +377,8 @@ const EventSchedule = ({ eventData, colors, fontFamily }) => {
                     <div
                         className="rounded-2xl sm:rounded-3xl lg:rounded-[40px] py-8 sm:py-10 lg:py-12 px-6 sm:px-12 lg:px-20 mx-auto max-w-4xl transition-all duration-700 ease-in-out flex items-center justify-center"
                         style={{
-                            backgroundColor: 'rgba(180, 160, 140, 0.6)',
+                            // backgroundColor: 'rgba(180, 160, 140, 0.6)',
+                            backgroundColor: colors.tertiaryColor,
                             height: '120px',
                             minHeight: '120px',
                             maxHeight: '120px',

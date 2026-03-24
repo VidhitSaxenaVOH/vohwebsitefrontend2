@@ -11,7 +11,7 @@ const Registration = ({ registerData, colors, fontFamily }) => {
     return (
         <div id="registration" className="relative">
             <section
-                className="relative overflow-hidden py-2"
+                className="relative overflow-hidden py-4 sm:py-5 md:py-6 lg:py-12"
                 style={{ backgroundColor: `${colors.sixthColor}` }}
             >
                 <div className="max-w-7xl mx-auto">

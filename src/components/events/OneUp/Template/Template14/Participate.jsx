@@ -8,7 +8,7 @@ const Participate = ({ participate, colors, fontFamily }) => {
     };
 
     return (
-        <div className="py-2 md:py-6" style={{ backgroundColor: `${colors.sixthColor}` }}>
+        <div className="" style={{ backgroundColor: `${colors.sixthColor}` }}>
             <section className="max-w-7xl mx-auto ">
                 <div className="w-full text-center">
 
@@ -37,8 +37,8 @@ const Participate = ({ participate, colors, fontFamily }) => {
                     )}
 
                     {/* Outer wrapper centers the inner block horizontally */}
-                    <div className="flex justify-center w-full mx-auto">
-                        <div className="flex flex-wrap justify-center gap-x-6 gap-y-6 max-w-6xl w-full px-4">
+                    <div className="flex justify-center w-full mx-auto items-center">
+                        <div className="flex flex-wrap justify-center gap-x-6 gap-y-6 md:gap-y-7 max-w-7xl w-full mx-auto">
                             {participate.data.map((item, index) => (
                                 <div
                                     key={index}

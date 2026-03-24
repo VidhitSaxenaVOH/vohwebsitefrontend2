@@ -18,7 +18,7 @@ const Overview = ({ overViewData, colors, fontFamily }) => {
         <>
             <section
                 id="overview"
-                className="relative overflow-hidden py-0"
+                className="relative overflow-hidden py-4 md:py-8"
                 style={{ backgroundColor: colors?.sixthColor || '#ffffff' }}
             >
                 <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-0">

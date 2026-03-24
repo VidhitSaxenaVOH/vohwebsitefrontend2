@@ -221,46 +221,34 @@ const EventSchedule = ({ eventData, colors, fontFamily }) => {
 
                 {/* Heading */}
 
-                <div className="self-stretch flex flex-col items-center justify-center box-border gap-[8px] max-w-full md:px-6 md:mb-4">
-                    <div className="w-full flex flex-col items-center justify-center md:flex-row md:items-center md:justify-center lg:w-full lg:max-w-full lg:flex-wrap mx-auto">
-                        <div className="flex flex-col items-center justify-center box-border min-w-[175px] max-w-[300px] md:flex-1">
-                            <div className="relative mr-2 sm:mr-3">
-                                <div
-                                    className="w-8 sm:w-16 md:w-20 lg:w-56 rounded-full"
-                                    style={{
-                                        height: '4px',
-                                        clipPath: 'polygon(0 50%, 100% 0, 100% 100%, 0 50%)',
-                                        backgroundColor: `${colors.secondaryColor || '#deeppink'}`
-                                    }}
-                                />
+                <div className="self-stretch flex flex-col items-center justify-center box-border gap-[22px] max-w-full md:px-6">
+                            <div className="w-full flex flex-col items-center justify-center md:flex-row md:items-center md:justify-center lg:w-full lg:max-w-full lg:flex-wrap mx-auto">
+                                <div className="flex flex-col items-center justify-center box-border min-w-[175px] max-w-[300px] md:flex-1">
+                                    <div
+                                        className="self-stretch h-px relative box-border border-t-[2px] border-solid"
+                                        style={{ borderColor: `${colors.primaryColor || '#deeppink'}` }}
+                                    />
+                                </div>
+                                <div className="w-auto max-w-[700px] ">
+                                    <h3
+                                        className="self-stretch relative m-auto text-center w-auto"
+                                        // style={{ color: `${colors.primaryColor}` }}
+                                        dangerouslySetInnerHTML={{ __html: `${eventData.groupHeading}` }}
+                                    />
+                                </div>
+                                <div className="flex flex-col items-center justify-center box-border min-w-[170px] max-w-[300px] md:flex-1">
+                                    <div
+                                        className="self-stretch h-px relative box-border border-t-[2px] border-solid"
+                                        style={{ borderColor: `${colors.primaryColor || '#deeppink'}` }}
+                                    />
+                                </div>
                             </div>
                         </div>
-                        <div className="w-auto max-w-[700px]">
-                            <h3
-                                className="self-stretch relative m-auto mx-0 text-center w-auto mt-0 mb-0"
-                                style={{ color: `${colors.primaryColor || '#deeppink'}` }}
-                                dangerouslySetInnerHTML={{ __html: `${eventData.groupHeading}` }}
-                            />
-                        </div>
-                        <div className="flex flex-col items-center justify-center px-0 pb-0 box-border min-w-[170px] max-w-[300px] md:flex-1">
-                            <div className="relative ml-2 sm:ml-3">
-                                <div
-                                    className="w-8 sm:w-16 md:w-20 lg:w-56 rounded-full"
-                                    style={{
-                                        height: '4px',
-                                        clipPath: 'polygon(0 0, 100% 50%, 0 100%, 0 0)',
-                                        backgroundColor: `${colors.secondaryColor || '#deeppink'}`
-                                    }}
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
 
                 {/* Cards */}
 
-                <div className="lg:w-[80%] md:w-[90%] w-full flex flex-col gap-[13px]">
+                <div className="lg:w-[80%] md:w-[80%] w-full flex flex-col gap-[13px] pt-8">
 
                     {events?.map((event, idx) => {
 
@@ -275,7 +263,7 @@ const EventSchedule = ({ eventData, colors, fontFamily }) => {
                                 key={idx}
                                 className="rounded-3xl transition duration-500 cursor-pointer"
                                 style={{
-                                    background: colors.secondaryColor,
+                                    background: colors.primaryColor,
                                     fontFamily: fontFamily.font
                                 }}
                             >
