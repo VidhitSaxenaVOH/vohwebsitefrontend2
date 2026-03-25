@@ -10,6 +10,8 @@
 import React from "react";
 import Image from "next/image";
 import CategoryHero from "../components/CategoryHero";
+
+export const revalidate = 60;
 import NewsGrid from "../components/NewsGrid";
 import NewsTicker from "@/app/home/components/NewsTicker";
 import NewsletterSubscription from "../components/NewsletterSubscription";
