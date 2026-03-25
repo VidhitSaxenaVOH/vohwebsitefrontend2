@@ -3,6 +3,8 @@ import Heading from '../podcast/components/Heading'
 import Stories from './components/Stories'
 import { newsApi } from '@/services/api/news.api'
 
+export const revalidate = 60;
+
 interface WebStory {
   id: number
   title: string

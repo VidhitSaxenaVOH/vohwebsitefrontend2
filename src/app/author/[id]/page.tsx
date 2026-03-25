@@ -4,6 +4,8 @@
  * Fetches all published stories by a given author_id
  */
 
+export const revalidate = 60;
+
 import { newsApi } from '@/services/api/news.api';
 import AuthorStoriesClient from './AuthorStoriesClient';
 import { notFound } from 'next/navigation';

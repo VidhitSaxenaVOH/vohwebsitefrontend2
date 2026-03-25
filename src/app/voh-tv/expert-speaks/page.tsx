@@ -4,6 +4,8 @@ import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import ExpertSpeaksClient from './ExpertSpeaksClient';
 
+export const revalidate = 60;
+
 export const dynamic = 'force-dynamic';
 
 export default async function ExpertSpeaksPage() {
