@@ -108,11 +108,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Lato, Lora } from "next/font/google";
-import { Suspense } from "react";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Analytics from "./components/Analytics";
 
 // Removed global force-dynamic — individual pages set their own strategy
 
@@ -204,27 +202,24 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} ${ibmPlexSans.variable} antialiased`}
       >
-        {/* ✅ Google Analytics Script */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-P6QMJ60PND"
-          strategy="afterInteractive"
-        />
+        {/* ✅ Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-KN85HFRQ"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
 
-        {/* ✅ GA Config */}
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', 'G-P6QMJ60PND');
-          `}
+        {/* ✅ Google Tag Manager */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KN85HFRQ');`}
         </Script>
-
-        {/* ✅ Route Tracking */}
-        <Suspense fallback={null}>
-          <Analytics />
-        </Suspense>
 
         <Navbar />
         {children}
