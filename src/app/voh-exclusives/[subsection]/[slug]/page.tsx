@@ -13,7 +13,7 @@
  */
 
 import { newsApi } from '@/services/api/news.api';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import TextContentLayout from '@/components/content-layouts/TextContentLayout';
 
 export const revalidate = 60; // ISR: revalidate every 60 seconds
@@ -53,6 +53,10 @@ export default async function VOHExclusiveArticlePage({ params }: VOHExclusiveAr
     article.sections.some(s => s.slug.toLowerCase() === subsectionLower);
 
   if (!belongsToSubsection) {
+    const correctSubsection = article.subsections?.[0]?.slug || article.sections?.[0]?.slug;
+    if (correctSubsection) {
+      redirect(`/voh-exclusives/${correctSubsection}/${slug}`);
+    }
     notFound();
   }
 

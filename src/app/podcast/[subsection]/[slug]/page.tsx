@@ -10,7 +10,7 @@
  */
 
 import { newsApi } from '@/services/api/news.api';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import VideoContentLayout from '@/components/content-layouts/VideoContentLayout';
 import Partners from '@/components/events/OneUp/Template/Template1/Partners';
 import PartnershipOpportunities from '@/app/home/components/PartnershipOpportunities';
@@ -52,6 +52,10 @@ export default async function VOHTVVideoPage({ params }: PodcastVideoPageProps) 
     article.sections.some(s => s.slug.toLowerCase() === subsectionLower);
 
   if (!belongsToSubsection) {
+    const correctSubsection = article.subsections?.[0]?.slug || article.sections?.[0]?.slug;
+    if (correctSubsection) {
+      redirect(`/podcast/${correctSubsection}/${slug}`);
+    }
     notFound();
   }
 
