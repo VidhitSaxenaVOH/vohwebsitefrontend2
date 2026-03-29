@@ -97,7 +97,13 @@ export default function FlagShipCard({ event }: any) {
   };
   const handleClose = () => setAnchorEl(null);
 
-  const eventUrl = enCodeEventLink(event?.eventName, event?.eventId)
+  const eventUrl = enCodeEventLink(event?.eventName, event?.eventId);
+
+  const now = new Date();
+  const endDate = event?.endDate ? new Date(event.endDate) : null;
+  const startDate = event?.startDate ? new Date(event.startDate) : null;
+  const isUpcoming = endDate ? endDate >= now : (startDate ? startDate >= now : true);
+  const ctaText = isUpcoming ? 'REGISTER NOW' : 'VIEW DETAILS';
 
   return (
     <div className="relative pt-2  h-[260px] md:h-[280px] mb-2 mx-2">
@@ -144,7 +150,7 @@ export default function FlagShipCard({ event }: any) {
             <div className="flex items-center gap-1">
               <Link href={eventUrl}>
                 <button className="text-[10px] text-[#00A7B5]  border-2 border-[#00A7B5] px-3 py-1 rounded-xl hover:bg-[#00A7B5] hover:text-white transition-colors font-bold whitespace-nowrap tracking-wide">
-                  VIEW DETAILS
+                  {ctaText}
                 </button>
               </Link>
               {/* <IconButton

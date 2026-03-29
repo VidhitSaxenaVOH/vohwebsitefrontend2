@@ -398,12 +398,12 @@ const Navbar = () => {
                             <Image src="/NewWebsiteLogo.jpg" alt="VOH Logo" width={160} height={48} className="h-8 md:h-12 w-auto" />
                         </Link>
                         <div className="flex items-center gap-2">
-                            {/* <button
+                            <button
                                 onClick={() => setIsSearchOpen(true)}
                                 className="p-2 text-gray-600 hover:text-[#1D9AEC] transition-colors"
                             >
                                 <FaSearch size={20} />
-                            </button> */}
+                            </button>
                             <button onClick={toggleMobileMenu} className="p-2 focus:outline-none" aria-label="Toggle menu">
                                 <HamburgerIcon isOpen={isMobileMenuOpen} />
                             </button>
@@ -507,74 +507,75 @@ const Navbar = () => {
                 {/* Desktop Navigation Links Section */}
                 <div className={`hidden lg:block w-full bg-white shadow-md transition-all duration-300 ${isScrolled ? 'fixed top-0 left-0 right-0 z-50' : 'relative'}`}>
                     <div className="max-w-full mx-auto px-4 md:px-8 lg:px-16">
-                        <div className="flex items-center justify-between py-1">
-                            <div className="grid grid-cols-[auto_1fr] items-center gap-6 w-full">
-                                <Link href="/" className="hover:opacity-90 transition-opacity">
-                                    <Image src="/home.png" alt="Home" width={22} height={22} />
-                                </Link>
+                        <div className="flex items-center py-1 gap-4">
+                            {/* Left: Home icon */}
+                            <Link href="/" className="hover:opacity-90 transition-opacity shrink-0">
+                                <Image src="/home.png" alt="Home" width={22} height={22} />
+                            </Link>
 
-                                <div className="flex items-center justify-center gap-8">
-                                    {sectionsLoading ? (
-                                        <div className="text-gray-500 text-sm">Loading...</div>
-                                    ) : (
-                                        navItems.map((item) => (
-                                            <div
-                                                key={item.id}
-                                                className="relative dropdown-container"
-                                                onMouseEnter={() => item.hasDropdown && handleMouseEnter(item.name)}
-                                                onMouseLeave={() => item.hasDropdown && handleMouseLeave()}
+                            {/* Center: Nav items */}
+                            <div className="flex-1 flex items-center justify-center gap-8">
+                                {sectionsLoading ? (
+                                    <div className="text-gray-500 text-sm">Loading...</div>
+                                ) : (
+                                    navItems.map((item) => (
+                                        <div
+                                            key={item.id}
+                                            className="relative dropdown-container"
+                                            onMouseEnter={() => item.hasDropdown && handleMouseEnter(item.name)}
+                                            onMouseLeave={() => item.hasDropdown && handleMouseLeave()}
+                                        >
+                                            <Link
+                                                href={item.href}
+                                                className={`relative flex items-center gap-1 text-black hover:text-[#5CC5E5] font-medium text-base transition-colors group whitespace-nowrap cursor-pointer ${isActive(item.href) ? 'text-[#5CC5E5]' : ''}`}
                                             >
-                                                <Link
-                                                    href={item.href}
-                                                    className={`relative flex items-center gap-1 text-black hover:text-[#5CC5E5] font-medium text-base transition-colors group whitespace-nowrap cursor-pointer ${isActive(item.href) ? 'text-[#5CC5E5]' : ''}`}
-                                                >
-                                                    <span className="flex items-center gap-1.5 justify-center align-bottom">
-                                                        {item.name}
-                                                        {item.hasDropdown && (
-                                                            activeDropdown === item.name ? (
-                                                                <FaMinus className="w-2.5 h-2.5 transition-all duration-200 inline-block align-middle text-[#1BC0A8]" />
-                                                            ) : (
-                                                                <FaPlus className="w-2.5 h-2.5 transition-all duration-200 inline-block align-middle" />
-                                                            )
-                                                        )}
-                                                    </span>
-                                                    <span className={`absolute -bottom-1 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transition-all duration-300 ${isActive(item.href) ? 'opacity-100' : 'opacity-0'}`} />
-                                                    <span className={`absolute -bottom-1 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transform transition-transform duration-300 origin-left ${isActive(item.href) ? 'scale-x-0' : 'scale-x-0 group-hover:scale-x-100'}`} />
-                                                </Link>
-                                                {item.hasDropdown && activeDropdown === item.name && <DesktopDropdown item={item} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} />}
-                                            </div>
-                                        ))
-                                    )}
-                                </div>
-
-                                {/* <form onSubmit={handleSearchSubmit} className="relative">
-                                    <input
-                                        ref={searchInputRef}
-                                        type="text"
-                                        placeholder="Search...."
-                                        value={searchQuery}
-                                        onChange={handleSearchChange}
-                                        onFocus={handleSearchFocus}
-                                        className="w-56 px-3 pr-10 py-1.5 border border-black rounded-full focus:outline-none focus:ring-2 focus:ring-[#5CC5E5] focus:border-transparent text-sm"
-                                    />
-                                    <button
-                                        type="submit"
-                                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#5CC5E5] hover:text-[#4AB5D5] transition-colors"
-                                    >
-                                        <FaSearch size={16} />
-                                    </button>
-                                </form> */}
+                                                <span className="flex items-center gap-1.5 justify-center align-bottom">
+                                                    {item.name}
+                                                    {item.hasDropdown && (
+                                                        activeDropdown === item.name ? (
+                                                            <FaMinus className="w-2.5 h-2.5 transition-all duration-200 inline-block align-middle text-[#1BC0A8]" />
+                                                        ) : (
+                                                            <FaPlus className="w-2.5 h-2.5 transition-all duration-200 inline-block align-middle" />
+                                                        )
+                                                    )}
+                                                </span>
+                                                <span className={`absolute -bottom-1 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transition-all duration-300 ${isActive(item.href) ? 'opacity-100' : 'opacity-0'}`} />
+                                                <span className={`absolute -bottom-1 left-0 w-full h-[3px] bg-gradient-to-r from-[#048DEF] to-[#02BD9A] transform transition-transform duration-300 origin-left ${isActive(item.href) ? 'scale-x-0' : 'scale-x-0 group-hover:scale-x-100'}`} />
+                                            </Link>
+                                            {item.hasDropdown && activeDropdown === item.name && <DesktopDropdown item={item} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} />}
+                                        </div>
+                                    ))
+                                )}
                             </div>
+
+                            {/* Right: Search */}
+                            <form onSubmit={handleSearchSubmit} className="relative shrink-0">
+                                <input
+                                    ref={searchInputRef}
+                                    type="text"
+                                    placeholder="Search...."
+                                    value={searchQuery}
+                                    onChange={handleSearchChange}
+                                    onFocus={handleSearchFocus}
+                                    className="w-48 px-3 pr-10 py-1.5 border border-black rounded-full focus:outline-none focus:ring-2 focus:ring-[#5CC5E5] focus:border-transparent text-sm"
+                                />
+                                <button
+                                    type="submit"
+                                    className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#5CC5E5] hover:text-[#4AB5D5] transition-colors"
+                                >
+                                    <FaSearch size={16} />
+                                </button>
+                            </form>
                         </div>
                     </div>
                 </div>
             </nav>
 
-            {/* <SearchPage
+            <SearchPage
                 isOpen={isSearchOpen}
                 onClose={handleSearchClose}
                 initialQuery={searchInitialQuery}
-            /> */}
+            />
         </>
     );
 };

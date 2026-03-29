@@ -1,5 +1,5 @@
 import { newsApi } from '@/services/api/news.api';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import TextContentLayout from '@/components/content-layouts/TextContentLayout';
 
 export const revalidate = 60; // ISR: revalidate every 60 seconds
@@ -32,6 +32,12 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
       news.sections.some(s => s.slug.toLowerCase() === categoryLower);
 
     if (!belongsToCategory) {
+      // Article moved to a different section/subsection — redirect to correct URL
+      const correctCategory =
+        news.subsections?.[0]?.slug || news.sections?.[0]?.slug;
+      if (correctCategory) {
+        redirect(`/news/${correctCategory}/${slug}`);
+      }
       notFound();
     }
 

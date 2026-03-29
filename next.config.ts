@@ -21,7 +21,6 @@ const nextConfig: NextConfig = {
   },
 
   images: {
-    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: 'event.vohnetwork.com' },
       { protocol: 'https', hostname: 'api.vohnetwork.com' },
