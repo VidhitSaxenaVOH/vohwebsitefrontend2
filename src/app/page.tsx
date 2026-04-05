@@ -1,3 +1,5 @@
+export const revalidate = 60; // ISR: revalidate home page every 60 seconds
+
 import Heading from "./components/heading";
 import Events from "./home/components/Events";
 import Exclusives from "./home/components/VohExclusives";
