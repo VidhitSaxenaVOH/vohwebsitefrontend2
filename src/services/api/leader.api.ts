@@ -23,7 +23,7 @@ class LeaderApiService {
 
     const response = await fetch(url, {
       method: "GET",
-      cache: "no-store",
+      next: { revalidate: 3600 }, // Leaders data rarely changes — cache for 1 hour
     });
 
     if (!response.ok) {

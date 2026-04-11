@@ -221,9 +221,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KN85HFRQ');`}
         </Script>
 
-        <Navbar />
+        <div id="site-navbar"><Navbar /></div>
         {children}
-        <Footer />
+        <div id="site-footer"><Footer /></div>
       </body>
     </html>
   );
