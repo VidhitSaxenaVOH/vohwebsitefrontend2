@@ -9,6 +9,20 @@ import type { News, NewsArticle, TrendingNewsItem } from '@/types/news.types';
 import SafeDate from '@/app/components/SafeDate';
 import { newsApi } from '@/services/api/news.api';
 
+const ContentTagBadge = ({ tag }: { tag?: string | null }) => {
+  if (!tag) return null;
+  const colors: Record<string, string> = {
+    sponsored: 'bg-yellow-400 text-yellow-900',
+    supported: 'bg-blue-500 text-white',
+    editorial: 'bg-gray-800 text-white',
+  };
+  return (
+    <span className={`absolute top-2 right-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded z-10 ${colors[tag] || 'bg-gray-700 text-white'}`}>
+      {tag}
+    </span>
+  );
+};
+
 interface NewsGridSectionProps {
   sectionId: number;
   showReadMore?: boolean;
@@ -131,6 +145,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                       unoptimized={allFeaturedNews[0].image.startsWith('http')}
                     />
+                    <ContentTagBadge tag={allFeaturedNews[0].content_tag} />
                   </div>
                   <div className="py-3">
                     <div className="flex items-center justify-between gap-3 mb-2">
@@ -167,6 +182,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                             className="object-cover transition-transform duration-300 group-hover:scale-105"
                             unoptimized={article.image.startsWith('http')}
                           />
+                          <ContentTagBadge tag={article.content_tag} />
                         </div>
                         <div className="py-2">
                           <div className="flex flex-wrap justify-between items-center gap-1 mb-1">
@@ -208,6 +224,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
                           unoptimized={article.image.startsWith('http')}
                         />
+                        <ContentTagBadge tag={article.content_tag} />
                       </div>
                       <div className="flex flex-col">
                         <span className="text-[8px] font-medium text-[#00A7B5] border border-[#00A7B5] px-1.5 py-0.5 rounded w-fit mb-1 pr-1">
@@ -296,6 +313,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                       className="object-cover transition-transform duration-300 group-hover:scale-105"
                       unoptimized={allFeaturedNews[0].image.startsWith('http')}
                     />
+                    <ContentTagBadge tag={allFeaturedNews[0].content_tag} />
                   </div>
                   <div className="py-4">
                     <div className="flex items-center gap-3 mb-2 justify-between">
@@ -333,6 +351,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                               unoptimized={article.image.startsWith('http')}
                             />
+                            <ContentTagBadge tag={article.content_tag} />
                           </div>
                           <div className="p-3">
                             <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -433,6 +452,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                                 className="transition-transform duration-300 group-hover:scale-105"
                                 unoptimized={article.image.startsWith('http')}
                               />
+                              <ContentTagBadge tag={article.content_tag} />
                             </div>
                             <div className="py-1">
                               <div className="flex flex-col gap-2 mb-1">
@@ -474,6 +494,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                             className="transition-transform duration-300 group-hover:scale-105"
                             unoptimized={middleColumnNews[0].image.startsWith('http')}
                           />
+                          <ContentTagBadge tag={middleColumnNews[0].content_tag} />
                         </div>
                         <div className="p-2">
                           <div className="flex items-center justify-between w-full mb-1">
@@ -507,6 +528,7 @@ const NewsGridSection: React.FC<NewsGridSectionProps> = ({
                               className="object-cover transition-transform duration-300 group-hover:scale-105"
                               unoptimized={middleColumnNews[1].image.startsWith('http')}
                             />
+                            <ContentTagBadge tag={middleColumnNews[1].content_tag} />
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center justify-between w-full mb-1">
