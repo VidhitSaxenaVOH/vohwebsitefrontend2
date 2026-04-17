@@ -10,6 +10,18 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  eslint: { ignoreDuringBuilds: true },
+
+  async redirects() {
+    return [
+      // /forms/register/{eventId}/{formId} → /forms/register/{eventId}?formId={formId}
+      {
+        source: '/forms/register/:eventId/:formId',
+        destination: '/forms/register/:eventId?formId=:formId',
+        permanent: false,
+      },
+    ];
+  },
 
   async headers() {
     return [

@@ -397,6 +397,14 @@ const NewsletterSubscription: React.FC<NewsletterSubscriptionProps> = ({
                         <p className="text-xs md:text-sm text-gray-700 mt-8 font-semibold">
                             Get weekly update about our product on your email, no spam guaranteed we promise
                         </p>
+
+                        {/* Privacy consent */}
+                        <p className="text-[11px] text-gray-500 mt-2">
+                            By continuing you agree to our{' '}
+                            <a href="/privacy-policy" className="underline hover:text-gray-700 transition-colors">Privacy Policy</a>
+                            {' '}&amp;{' '}
+                            <a href="/terms-and-conditions" className="underline hover:text-gray-700 transition-colors">Terms &amp; Conditions</a>
+                        </p>
                     </div>
                 </div>
             </div>

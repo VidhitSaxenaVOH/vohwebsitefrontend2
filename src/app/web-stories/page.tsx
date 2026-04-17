@@ -3,7 +3,7 @@ import Heading from '../podcast/components/Heading'
 import Stories from './components/Stories'
 import { newsApi } from '@/services/api/news.api'
 
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 interface WebStory {
   id: number

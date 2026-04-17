@@ -302,7 +302,7 @@ const LoginPage = () => {
                     {/* Sign Up Link */}
                     <p className="text-center text-sm text-gray-600 mt-6">
                         Don&apos;t have account yet?{' '}
-                        <Link href="/Sign-up" className="text-[#03A4C7] font-medium hover:underline">
+                        <Link href="/sign-up" className="text-[#03A4C7] font-medium hover:underline">
                             New Account
                         </Link>
                     </p>
