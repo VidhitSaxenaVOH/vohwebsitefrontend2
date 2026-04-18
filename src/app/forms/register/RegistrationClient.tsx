@@ -666,7 +666,7 @@ export default function RegistrationClient({ eventId, siteId, formId }: { eventI
   const eventLandingUrl = eventInfo
     ? `/events/${encodeURI(
         (eventInfo.eventName || '').replace(/<[^>]*>/g, '').replace(/\?/g, '').trim().replace(/\s+/g, '-')
-      )}~${resolvedId}`
+      )}~${(eventInfo as any).eventId || resolvedId}`
     : '/events';
 
   // Shared mini top bar — showBack=false hides the back button (Step 0)
