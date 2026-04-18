@@ -59,7 +59,7 @@ interface EventForm {
   gstPercent: number;
   formTemplateId?: { fields: FormField[]; formCategory: string };
   dynamicFields?: FormField[];
-  eventId?: { _id: string; eventName: string; primaryColor?: string; secondaryColor?: string };
+  eventId?: { _id: string; eventName: string; eventId?: string; primaryColor?: string; secondaryColor?: string };
 }
 
 // ── Conditional logic helpers ─────────────────────────────────────────────────
@@ -372,7 +372,6 @@ export default function RegistrationClient({ eventId, siteId, formId }: { eventI
         const res = await apiFetch(formsEndpoint);
         const now = new Date();
         const allForms: EventForm[] = res.data || [];
-        console.log('[forms-loaded] raw API response:', JSON.stringify(res.data?.map((f: any) => ({ id: f._id, name: f.formName, templateFields: f.formTemplateId?.fields })), null, 2));
 
         const isFormAvailable = (f: EventForm) => {
           if (!f.isActive) return false;
@@ -666,7 +665,7 @@ export default function RegistrationClient({ eventId, siteId, formId }: { eventI
   const eventLandingUrl = eventInfo
     ? `/events/${encodeURI(
         (eventInfo.eventName || '').replace(/<[^>]*>/g, '').replace(/\?/g, '').trim().replace(/\s+/g, '-')
-      )}~${(eventInfo as any).eventId || resolvedId}`
+      )}~${eventInfo.eventId || resolvedId}`
     : '/events';
 
   // Shared mini top bar — showBack=false hides the back button (Step 0)
