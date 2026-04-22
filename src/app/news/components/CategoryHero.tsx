@@ -25,7 +25,7 @@ export default function CategoryHero({ item }: { item: NewsItem }) {
             src={item.image}
             alt={item.title}
             fill
-            quality={100}
+            quality={75}
             className="object-cover"
           />
         </div>
