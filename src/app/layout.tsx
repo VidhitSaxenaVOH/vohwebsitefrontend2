@@ -118,14 +118,18 @@ import Footer from "./components/Footer";
 export const poppins = Lato({
   subsets: ["latin"],
   weight: ["300", "400", "700", "900"],
-  variable: "--font-poppins"
+  variable: "--font-poppins",
+  display: "swap",
+  preload: false,
 });
 
 // LORA — title / heading font
 export const ibmPlexSans = Lora({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm"
+  variable: "--font-ibm",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
