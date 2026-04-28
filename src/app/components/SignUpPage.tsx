@@ -356,13 +356,9 @@ const SignUpPage = () => {
                             />
                             <label htmlFor="agreeToTerms" className="text-sm text-gray-600">
                                 By creating an account you agree to the{' '}
-                                <Link href="/terms-of-use" className="text-[#03A4C7] hover:underline">
-                                    terms of use
-                                </Link>{' '}
-                                and our{' '}
-                                <Link href="/privacy-policy" className="text-[#03A4C7] hover:underline">
-                                    privacy policy
-                                </Link>.
+                                <Link href="/terms-and-conditions" className="text-[#03A4C7] hover:underline">
+                                    Terms & Conditions
+                                </Link>
                             </label>
                         </div>
 
@@ -403,7 +399,7 @@ const SignUpPage = () => {
                     {/* Login Link */}
                     <p className="text-center text-sm text-gray-600 mt-6">
                         Already have an account?{' '}
-                        <Link href="/Login" className="text-[#03A4C7] font-medium hover:underline">
+                        <Link href="/login" className="text-[#03A4C7] font-medium hover:underline">
                             Log in
                         </Link>
                     </p>

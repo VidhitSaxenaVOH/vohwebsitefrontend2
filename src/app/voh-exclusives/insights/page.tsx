@@ -6,7 +6,6 @@ import { transformNewsArray } from '@/lib/utils/newsTransform';
 import { notFound } from 'next/navigation';
 import InsightsClient from './components/InsightsClient';
 
-export const revalidate = 60;
 
 export const dynamic = 'force-dynamic';
 

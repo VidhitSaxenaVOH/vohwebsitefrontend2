@@ -244,13 +244,10 @@ export default function ContactUsForm() {
             />
             <p className="leading-relaxed">
               I agree to the{" "}
-              <Link href="/terms" className="text-[#00A7B5] font-semibold hover:underline">
-                Terms of Use
-              </Link>{" "}
-              and{" "}
-              <Link href="/privacy" className="text-[#00A7B5] font-semibold hover:underline">
-                Privacy Policy
+              <Link href="/terms-and-conditions" className="text-[#00A7B5] font-semibold hover:underline">
+                Terms & Conditions
               </Link>
+             
             </p>
           </div>
 

@@ -1,3 +1,5 @@
+export const revalidate = 30;
+
 import EventComponent from '@/components/events/Home';
 import { getAPICall } from '@/lib/events/network';
 import PartnershipOpportunities from '../home/components/PartnershipOpportunities';

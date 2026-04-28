@@ -12,6 +12,7 @@ export interface NewsItem {
     category: string; // Display name (for badge)
     slug?: string;    // Legacy static data identifier
     url?: string;     // Full URL from backend
+    content_tag?: 'editorial' | 'supported' | 'sponsored' | null;
 }
 
 interface Props {
@@ -44,6 +45,15 @@ const NewsCard: React.FC<Props> = ({ item }) => {
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
+                {item.content_tag && (
+                    <span className={`absolute top-2 right-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded z-10 ${
+                        item.content_tag === 'sponsored' ? 'bg-yellow-400 text-yellow-900' :
+                        item.content_tag === 'supported' ? 'bg-blue-500 text-white' :
+                        'bg-gray-800 text-white'
+                    }`}>
+                        {item.content_tag}
+                    </span>
+                )}
             </div>
 
             <div className="mt-2">

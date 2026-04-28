@@ -72,11 +72,12 @@ const taglineItems = [
     'And we never stop learning',
 ]
 
-const WhyVOH2 = () => {
+const WhyVOH = () => {
     return (
         <section className='' style={{ background: 'linear-gradient(135deg, #e8f7fd 0%, #edfaf6 100%)' }}>
             <div
                 className="bg-white rounded-b-[20px] sm:rounded-b-[40px] py-5 md:py-7 lg:py-8 px-4 md:px-8 lg:px-12"
+                
             >
                 <div className="max-w-6xl mx-auto">
 
@@ -93,10 +94,10 @@ const WhyVOH2 = () => {
                         className="text-center text-sm md:text-base text-[#696969] leading-relaxed mt-3 md:mt-4 max-w-2xl mx-auto"
                         style={{ fontFamily: "var(--font-poppins)" }}
                     >
-                        We&apos;re more than a healthcare media company. We&apos;re catalysts for positive change in the global healthcare ecosystem.
+                        We're more than a healthcare media company. We're catalysts for positive change in the global healthcare ecosystem.
                     </p>
 
-                    {/* Benefits pills */}
+                    {/* Benefits pills — flex wrap, centered */}
                     <div className="flex flex-wrap justify-center gap-3 md:gap-6 mt-8 md:mt-10">
                         {benefitsData.map((benefit) => (
                             <div
@@ -143,4 +144,4 @@ const WhyVOH2 = () => {
     )
 }
 
-export default WhyVOH2
+export default WhyVOH

@@ -26,6 +26,7 @@ export interface NewsArticle {
   date: string;
   image: string;
   url: string | null;
+  content_tag?: 'editorial' | 'supported' | 'sponsored' | null;
 }
 
 export interface TrendingNewsItem {
@@ -59,7 +60,8 @@ export interface News {
   hero_image_alt?: string | null;
   hero_image_caption?: string | null;
   is_trending: boolean;
-  status: 'published' | 'draft' | 'submitted';
+  status: 'published' | 'draft' | 'submitted' | 'scheduled';
+  content_tag?: 'editorial' | 'supported' | 'sponsored' | null;
   seo_title?: string | null;
   seo_description?: string | null;
   seo_keywords?: string | null;

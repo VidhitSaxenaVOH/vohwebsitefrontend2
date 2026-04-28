@@ -72,6 +72,7 @@ export const transformToNewsArticle = (news: News): NewsArticle => {
     date: news.published_at || news.date,
     image: news.hero_image || '/placeholder-news.png',
     url: buildArticleUrl(news),
+    content_tag: news.content_tag || null,
   };
 };
 

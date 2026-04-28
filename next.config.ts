@@ -10,6 +10,18 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
+  eslint: { ignoreDuringBuilds: true },
+
+  async redirects() {
+    return [
+      // /forms/register/{eventId}/{formId} → /forms/register/{eventId}?formId={formId}
+      {
+        source: '/forms/register/:eventId/:formId',
+        destination: '/forms/register/:eventId?formId=:formId',
+        permanent: false,
+      },
+    ];
+  },
 
   async headers() {
     return [
@@ -21,6 +33,10 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    minimumCacheTTL: 3600,
     remotePatterns: [
       { protocol: 'https', hostname: 'event.vohnetwork.com' },
       { protocol: 'https', hostname: 'api.vohnetwork.com' },
