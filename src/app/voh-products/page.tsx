@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import ContactUsForm from '@/app/contact-us/components/ContactForm';
 
 // Types
@@ -141,10 +142,10 @@ const ChevronDownIcon = () => (
 );
 
 // Animated Counter Component
-const AnimatedCounter: React.FC<{ end: number; suffix?: string; duration?: number }> = ({ 
-  end, 
-  suffix = '', 
-  duration = 2000 
+const AnimatedCounter: React.FC<{ end: number; suffix?: string; duration?: number }> = ({
+  end,
+  suffix = '',
+  duration = 2000
 }) => {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
@@ -190,7 +191,7 @@ const FAQItemComponent: React.FC<{ item: FAQItem; index: number }> = ({ item, in
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div 
+    <div
       className="border-b border-slate-200 last:border-0"
       style={{ animationDelay: `${index * 100}ms` }}
     >
@@ -369,19 +370,19 @@ const PartnershipPage: React.FC = () => {
           <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-emerald-200/30 blur-3xl animate-float" />
           <div className="absolute bottom-32 right-20 w-96 h-96 rounded-full bg-sky-200/30 blur-3xl animate-float" style={{ animationDelay: '-2s' }} />
           <div className="absolute top-1/2 left-1/3 w-48 h-48 rounded-full bg-teal-200/20 blur-2xl animate-float" style={{ animationDelay: '-4s' }} />
-          
+
           {/* Grid Pattern */}
           <div className="absolute inset-0 opacity-[0.03]" style={{
             backgroundImage: `linear-gradient(#059669 1px, transparent 1px), linear-gradient(90deg, #059669 1px, transparent 1px)`,
             backgroundSize: '60px 60px'
           }} />
-          
+
           {/* Medical Cross Pattern */}
           <svg className="absolute top-40 right-32 w-24 h-24 text-emerald-200/40 animate-float" viewBox="0 0 100 100" style={{ animationDelay: '-1s' }}>
             <rect x="40" y="10" width="20" height="80" fill="currentColor" />
             <rect x="10" y="40" width="80" height="20" fill="currentColor" />
           </svg>
-          
+
           <svg className="absolute bottom-40 left-20 w-16 h-16 text-sky-200/40 animate-float" viewBox="0 0 100 100" style={{ animationDelay: '-3s' }}>
             <rect x="40" y="10" width="20" height="80" fill="currentColor" />
             <rect x="10" y="40" width="80" height="20" fill="currentColor" />
@@ -396,25 +397,25 @@ const PartnershipPage: React.FC = () => {
                 <span className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
                 <span className="text-sm font-medium text-cyan-700 font-body">Healthcare Media Partnership</span>
               </div>
-              
+
               <h1 className="text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight font-heading">
                 <span className="text-slate-800">Partner With</span>
                 <br />
                 {/* <span className="text-gradient">Voice of Healthcare</span> */}
                 <span className="bg-linear-to-r from-[#048DEF] to-[#02BD9A] bg-clip-text text-transparent">
-  Voice of Healthcare
-</span>
+                  Voice of Healthcare
+                </span>
 
               </h1>
-              
+
               <p className="text-xl lg:text-2xl text-slate-600 leading-relaxed max-w-xl font-body">
                 Collaborate with India&apos;s most trusted healthcare media platform to create meaningful conversations, credible visibility, and measurable impact across the healthcare ecosystem.
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Link
                   href="/contact-us"
-                  className="bg-[#02BD9A] px-8 py-4 rounded-xl text-white font-semibold text-lg inline-flex items-center justify-center gap-3 font-body"
+                  className="bg-[#02AABB] px-8 py-4 rounded-xl text-white font-semibold text-lg inline-flex items-center justify-center gap-3 font-body"
                 >
                   Start a Collaboration
                   <ArrowRightIcon />
@@ -423,10 +424,10 @@ const PartnershipPage: React.FC = () => {
                   Download Partnership Deck
                 </button> */}
               </div>
-              
+
               {/* Trust Indicators */}
               <div className="flex items-center gap-6 pt-6">
-                <div className="flex -space-x-2">
+                <div className="flex -space-x-8">
                   {[
                     'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368234752%3A0.7656262012315127.png',
                     'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368298612%3A0.33580553770955857.png',
@@ -435,7 +436,17 @@ const PartnershipPage: React.FC = () => {
                     'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368396487%3A0.47043695135547114.png',
                     'https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772368420712%3A0.5658527915617253.png',
                   ].map((src, i) => (
-                    <img key={i} src={src} alt={`Partner ${i + 1}`} className="w-14 h-14 rounded-full border-2 border-white" />
+                    <div
+                      key={i}
+                      className="w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center overflow-hidden aspect-video"
+                      style={{ zIndex: i - 10 }}
+                    >
+                      <img
+                        src={src}
+                        alt={`Partner ${i + 1}`}
+                        className="w-16 h-16 object-contain"
+                      />
+                    </div>
                   ))}
                 </div>
                 <p className="text-sm text-slate-500 font-body">
@@ -450,7 +461,7 @@ const PartnershipPage: React.FC = () => {
               <div className="relative">
                 {/* Main Image Container */}
                 <div className="relative rounded-3xl overflow-hidden">
-                  <img 
+                  <img
                     // src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop"
                     src="https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772195279231%3A0.44278895698586695.png"
                     alt="Healthcare professionals collaborating"
@@ -459,7 +470,7 @@ const PartnershipPage: React.FC = () => {
                   {/* Overlay gradient */}
                   {/* <div className="absolute inset-0 bg-linear-to-tr from-cyan-900/30 via-transparent to-transparent" /> */}
                 </div>
-                
+
                 {/* Floating Stats Card */}
                 {/* <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-5 border border-cyan-100">
                   <div className="flex items-center gap-4">
@@ -487,7 +498,7 @@ const PartnershipPage: React.FC = () => {
                     </div>
                   </div>
                 </div> */}
-                
+
                 {/* Decorative Elements */}
                 <div className="absolute -z-10 -top-8 -right-8 w-32 h-32 rounded-full bg-cyan-200/50 blur-2xl" />
                 <div className="absolute -z-10 -bottom-8 -left-8 w-40 h-40 rounded-full bg-blue-200/50 blur-2xl" />
@@ -511,48 +522,16 @@ const PartnershipPage: React.FC = () => {
             {/* Left Side - Heading with Background Illustration */}
             <div className="relative">
               {/* Background SVG Illustration - Gear with Healthcare Worker */}
-              <svg 
-                className="absolute inset-0 w-full h-full opacity-[0.15]" 
-                viewBox="0 0 400 400" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                {/* Large Gear */}
-                <path 
-                  d="M200 80l15-30h20l15 30 30-15 15 15 15 15-15 30 30 15v20l-30 15 15 30-15 15-15 15-30-15-15 30h-20l-15-30-30 15-15-15-15-15 15-30-30-15v-20l30-15-15-30 15-15 15-15 30 15z" 
-                  stroke="#06b6d4" 
-                  strokeWidth="3" 
-                  fill="none"
-                  transform="translate(-20, 20) scale(1.3)"
+              <div className="absolute inset-0 flex items-center justify-center opacity-100">
+                <Image
+                  src="https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1775724491510%3A0.136794984618682.png"
+                  alt="Healthcare illustration"
+                  width={400}
+                  height={400}
+                  className="object-contain"
                 />
-                <circle cx="220" cy="180" r="60" stroke="#06b6d4" strokeWidth="3" fill="none" transform="translate(-20, 20) scale(1.3)" />
-                
-                {/* Healthcare Worker Silhouette */}
-                <g transform="translate(130, 100) scale(1.2)" stroke="#0891b2" strokeWidth="2.5" fill="none">
-                  {/* Head */}
-                  <circle cx="70" cy="45" r="25" />
-                  {/* Body/Coat */}
-                  <path d="M45 70 L45 150 L95 150 L95 70" />
-                  {/* Collar/V-neck */}
-                  <path d="M45 70 L70 95 L95 70" />
-                  {/* Arms */}
-                  <path d="M45 80 L25 120" />
-                  <path d="M95 80 L115 120" />
-                  {/* Stethoscope */}
-                  <path d="M60 95 Q50 110 55 130" />
-                  <circle cx="55" cy="135" r="8" />
-                  {/* Clipboard */}
-                  <rect x="100" y="100" width="30" height="40" rx="3" />
-                  <line x1="105" y1="115" x2="125" y2="115" />
-                  <line x1="105" y1="125" x2="120" y2="125" />
-                </g>
-                
-                {/* Small decorative elements */}
-                <circle cx="80" cy="100" r="4" fill="#06b6d4" opacity="0.5" />
-                <circle cx="320" cy="280" r="6" fill="#0891b2" opacity="0.5" />
-                <path d="M60 250 L80 250 L70 230 Z" fill="#06b6d4" opacity="0.3" />
-              </svg>
-              
+              </div>
+
               <div className="relative z-10 py-8">
                 <h2 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight font-heading">
                   <span className="text-slate-800">Why</span>
@@ -563,10 +542,13 @@ const PartnershipPage: React.FC = () => {
                 </h2>
               </div>
             </div>
-            
+
             {/* Right Side - Content with Left Border */}
-            <div className="relative pl-8 border-l-4 border-cyan-500">
-              <div className="space-y-6 text-lg text-slate-600 leading-relaxed font-body">
+            <div className="relative pl-8">
+              {/* Custom shorter left border */}
+              <div className="absolute left-0 top-11 -translate-y-1/2 w-1 h-1/4 bg-cyan-500 rounded-full" />
+
+              <div className="space-y-6 text-lg text-black leading-relaxed font-body">
                 <p>
                   <span className="font-bold text-gradient-cyan">Voice of Healthcare</span>{' '}
                   connects healthcare leaders, clinicians, policymakers, innovators, and institutions through powerful storytelling, knowledge exchange, and industry dialogue.
@@ -594,7 +576,7 @@ const PartnershipPage: React.FC = () => {
               What Makes Voice of Healthcare a Powerful Partner?
             </h2>
           </div>
-          
+
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left Side - Text Content */}
             <div className="space-y-6">
@@ -611,11 +593,11 @@ const PartnershipPage: React.FC = () => {
                 Website, interviews, events, webinars, roundtables, social media, newsletters — one integrated ecosystem.
               </p>
             </div>
-            
+
             {/* Right Side - Image */}
             <div className="relative flex items-center justify-center">
               <div className="relative w-full max-w-[450px]">
-                <img 
+                <img
                   src="https://voh-buckets.s3.ap-south-1.amazonaws.com/stage/1772737239674%3A0.5547716520556014.png"
                   alt="VOH Partnership - Targeted Healthcare Audience, Credibility & Trust, Thought Leadership Positioning, Integrated Media Presence"
                   className="w-full h-auto"
@@ -639,10 +621,10 @@ const PartnershipPage: React.FC = () => {
             </div>
             <h2 className="text-3xl lg:text-5xl font-bold text-slate-800 font-heading">Ways You Can Collaborate With Us</h2>
           </div>
-          
+
           {/* Cards Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            
+
             {/* Card 1 - Co-Branded Knowledge Content */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-shadow duration-300">
               {/* Icon */}
@@ -652,20 +634,20 @@ const PartnershipPage: React.FC = () => {
                   <path d="M7 7h10M7 11h10M7 15h6" strokeLinecap="round" />
                 </svg>
               </div>
-              
+
               {/* Title with Arrow */}
               <h3 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2 font-heading group cursor-pointer">
                 Co-Branded Content
-                <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                {/* <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                </svg> */}
               </h3>
-              
+
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
                 Collaborate with our content team to craft stories that convey your brand&apos;s expertise and position it as a thought leader.
               </p>
-              
+
               {/* Tags */}
               <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600 font-medium font-body">
                 <span className="flex items-center">Expert Interviews <span className="ml-3 text-slate-300">|</span></span>
@@ -673,7 +655,7 @@ const PartnershipPage: React.FC = () => {
                 <span>Feature Articles</span>
               </div>
             </div>
-            
+
             {/* Card 2 - Webinars & Panels */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-shadow duration-300">
               {/* Icon */}
@@ -684,20 +666,20 @@ const PartnershipPage: React.FC = () => {
                   <path d="M9 10l4 2.5L9 15V10z" fill="currentColor" stroke="none" />
                 </svg>
               </div>
-              
+
               {/* Title with Arrow */}
               <h3 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2 font-heading group cursor-pointer">
                 Webinars & Panels
-                <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                {/* <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                </svg> */}
               </h3>
-              
+
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
                 Co-host engaging discussions with healthcare experts and leaders through virtual panels and knowledge sessions.
               </p>
-              
+
               {/* Tags */}
               <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600 font-medium font-body">
                 <span className="flex items-center">Expert Panels <span className="ml-3 text-slate-300">|</span></span>
@@ -705,7 +687,7 @@ const PartnershipPage: React.FC = () => {
                 <span>Roundtables</span>
               </div>
             </div>
-            
+
             {/* Card 3 - Bespoke Events */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-shadow duration-300">
               {/* Icon */}
@@ -717,20 +699,20 @@ const PartnershipPage: React.FC = () => {
                   <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" strokeLinecap="round" strokeWidth="2" />
                 </svg>
               </div>
-              
+
               {/* Title with Arrow */}
               <h3 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2 font-heading group cursor-pointer">
                 Bespoke Events
-                <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                {/* <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                </svg> */}
               </h3>
-              
+
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
                 Make a mark by crafting experiential events such as roundtable discussions, conferences, or awards with our expertise.
               </p>
-              
+
               {/* Tags */}
               <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600 font-medium font-body">
                 <span className="flex items-center">Roundtables <span className="ml-3 text-slate-300">|</span></span>
@@ -739,7 +721,7 @@ const PartnershipPage: React.FC = () => {
                 <span>IP Events & Awards</span>
               </div>
             </div>
-            
+
             {/* Card 4 - Integrated Campaigns */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-shadow duration-300">
               {/* Icon */}
@@ -749,27 +731,27 @@ const PartnershipPage: React.FC = () => {
                   <path d="M2 17l10 5 10-5M2 12l10 5 10-5" />
                 </svg>
               </div>
-              
+
               {/* Title with Arrow */}
               <h3 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2 font-heading group cursor-pointer">
                 Integrated Campaigns
-                <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                {/* <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                </svg> */}
               </h3>
-              
+
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
                 Launch campaigns through multiple channels including microsites, emailers, newsletters, social media & WhatsApp.
               </p>
-              
+
               {/* Tags */}
               <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600 font-medium font-body">
                 <span className="flex items-center">Customised Campaigns <span className="ml-3 text-slate-300">|</span></span>
                 <span>Media Partnership</span>
               </div>
             </div>
-            
+
             {/* Card 5 - Research & Reports */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-shadow duration-300">
               {/* Icon */}
@@ -780,20 +762,20 @@ const PartnershipPage: React.FC = () => {
                   <path d="M8 11h6M11 8v6" strokeLinecap="round" />
                 </svg>
               </div>
-              
+
               {/* Title with Arrow */}
               <h3 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2 font-heading group cursor-pointer">
                 Research & Reports
-                <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                {/* <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                </svg> */}
               </h3>
-              
+
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
                 Create authoritative industry surveys, insight reports, and whitepapers that position you as a knowledge leader.
               </p>
-              
+
               {/* Tags */}
               <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600 font-medium font-body">
                 <span className="flex items-center">Industry Surveys <span className="ml-3 text-slate-300">|</span></span>
@@ -801,7 +783,7 @@ const PartnershipPage: React.FC = () => {
                 <span>Data Reports</span>
               </div>
             </div>
-            
+
             {/* Card 6 - Advertorial */}
             <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-lg transition-shadow duration-300">
               {/* Icon */}
@@ -811,20 +793,20 @@ const PartnershipPage: React.FC = () => {
                   <path d="M19 15l2 2-2 2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              
+
               {/* Title with Arrow */}
               <h3 className="text-xl font-bold text-slate-800 mb-3 flex items-center gap-2 font-heading group cursor-pointer">
                 Advertorial
-                <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                {/* <svg className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                </svg> */}
               </h3>
-              
+
               {/* Description */}
               <p className="text-slate-500 text-sm leading-relaxed mb-5 font-body">
                 Collaborate with our content team to craft stories that convey your brand&apos;s ideology and position it as the leader.
               </p>
-              
+
               {/* Tags */}
               <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-slate-600 font-medium font-body">
                 <span className="flex items-center">Immersive Advertorials <span className="ml-3 text-slate-300">|</span></span>
@@ -834,7 +816,7 @@ const PartnershipPage: React.FC = () => {
                 <span>Sponsorship</span>
               </div>
             </div>
-            
+
           </div>
         </div>
       </section>
@@ -848,16 +830,16 @@ const PartnershipPage: React.FC = () => {
             backgroundSize: '40px 40px'
           }} />
         </div>
-        
+
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="inline-block px-4 py-1 rounded-full bg-white/10 text-cyan-200 text-sm font-semibold mb-4 font-body">Our Partners</span>
             <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6 font-heading">Who We Work With</h2>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {partners.map((partner, i) => (
-              <div 
+              <div
                 key={i}
                 className="group bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
               >
@@ -880,11 +862,11 @@ const PartnershipPage: React.FC = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-blue-50 text-blue-600 text-sm font-semibold mb-4 font-body">How It Works</span>
             <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6 font-heading">Our Collaboration Process</h2>
           </div>
-          
+
           <div className="relative">
             {/* Connection Line */}
             <div className="hidden lg:block absolute top-24 left-0 right-0 h-1 bg-linear-to-r from-cyan-200 via-blue-300 to-cyan-200" />
-            
+
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {processSteps.map((step, i) => (
                 <div key={i} className="relative text-center">
@@ -909,10 +891,10 @@ const PartnershipPage: React.FC = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-cyan-50 text-cyan-600 text-sm font-semibold mb-4 font-body">Our Reach</span>
             <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 mb-6 font-heading">Our Impact in the Healthcare Community</h2>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             {stats.map((stat, i) => (
-              <div 
+              <div
                 key={i}
                 className="bg-white rounded-3xl p-10 text-center shadow-sm border border-slate-100 card-hover"
               >
@@ -923,7 +905,7 @@ const PartnershipPage: React.FC = () => {
               </div>
             ))}
           </div>
-          
+
           {/* Trust Logos Placeholder */}
           {/* <div className="bg-white rounded-3xl p-8 lg:p-12 border border-slate-100">
             <p className="text-center text-slate-500 mb-8 font-semibold font-body">Trusted by Leading Healthcare Organisations</p>
@@ -945,7 +927,7 @@ const PartnershipPage: React.FC = () => {
           <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-white/5 blur-3xl" />
           <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-white/5 blur-3xl" />
         </div>
-        
+
         <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <h2 className="text-3xl lg:text-5xl font-bold text-white mb-8 font-heading">
             Let&apos;s Build Something Meaningful for Healthcare — Together.
@@ -967,7 +949,7 @@ const PartnershipPage: React.FC = () => {
             <span className="inline-block px-4 py-1 rounded-full bg-blue-50 text-blue-600 text-sm font-semibold mb-4 font-body">Questions</span>
             <h2 className="text-4xl lg:text-5xl font-bold text-slate-800 font-heading">Frequently Asked Questions</h2>
           </div>
-          
+
           <div className="bg-white rounded-3xl p-8 lg:p-10 border border-slate-100 shadow-sm">
             {faqs.map((faq, i) => (
               <FAQItemComponent key={i} item={faq} index={i} />

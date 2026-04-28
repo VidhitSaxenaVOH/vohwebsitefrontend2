@@ -509,7 +509,7 @@ const EventSchedule = ({ eventData, colors, fontFamily }) => {
 
                                         {/* Speakers Section */}
                                         {event.speakers && event.speakers.length > 0 && (
-                                            <div className="flex items-start gap-2 sm:gap-3 pt-0 border-t border-white/20">
+                                            <div className="flex items-start gap-2 sm:gap-3 pt-0">
                                                 <div className="flex items-start gap-2 sm:gap-4 flex-wrap">
                                                     {event.speakers.map((speaker, speakerIdx) => (
                                                         <div
@@ -520,7 +520,7 @@ const EventSchedule = ({ eventData, colors, fontFamily }) => {
                                                             onClick={(e) => handleSpeakerInteraction(idx, speakerIdx, e)}
                                                         >
                                                             {/* Speaker Image */}
-                                                            <div className="relative w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full overflow-hidden border-2 border-black/50 hover:border-black transition-all duration-300 hover:scale-110">
+                                                            <div className="relative w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full overflow-hidden hover:border-black transition-all duration-300 hover:scale-110">
                                                                 <Image
                                                                     src={speaker.image}
                                                                     alt={speaker.name}

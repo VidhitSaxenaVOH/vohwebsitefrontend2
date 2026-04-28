@@ -208,7 +208,7 @@ const Overview = ({ overViewData, colors, fontFamily }) => {
                         {hasImage && (
                             <div
                                 ref={imageRef}
-                                className="overview-slide-left flex-shrink-0 flex justify-center"
+                                className="overview-slide-left shrink-0 flex justify-center"
                             >
                                 <div className="relative w-[150px] h-[150px] sm:w-[180px] sm:h-[180px] md:w-[200px] md:h-[200px] lg:w-[350px] lg:h-[350px]">
                                     <Image
