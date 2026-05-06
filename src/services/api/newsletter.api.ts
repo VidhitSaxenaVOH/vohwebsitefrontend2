@@ -4,6 +4,11 @@
  */
 
 import { getApiUrl } from '@/lib/api/config';
+import type {
+  Newsletter,
+  NewsletterListResponse,
+  GetNewslettersParams,
+} from '@/types/newsletter.types';
 
 export interface NewsletterSubscribeResponse {
   message: string;
@@ -113,6 +118,50 @@ export class NewsletterApiService {
     } catch (error) {
       throw error;
     }
+  }
+
+  /**
+   * Get all published newsletters (with optional frequency filter)
+   */
+  async getPublishedNewsletters(params?: GetNewslettersParams): Promise<NewsletterListResponse> {
+    const query = new URLSearchParams();
+    query.set('status', 'published');
+    if (params?.frequency) query.set('frequency', params.frequency);
+    if (params?.limit) query.set('limit', String(params.limit));
+    if (params?.offset) query.set('offset', String(params.offset));
+
+    const url = getApiUrl(`${this.endpoint}/list?${query.toString()}`);
+
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      next: { revalidate: 60 },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch newsletters');
+    }
+
+    return response.json();
+  }
+
+  /**
+   * Get a single newsletter by slug
+   */
+  async getNewsletterBySlug(slug: string): Promise<Newsletter> {
+    const url = getApiUrl(`${this.endpoint}/slug/${slug}`);
+
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      next: { revalidate: 60 },
+    });
+
+    if (!response.ok) {
+      throw new Error('Newsletter not found');
+    }
+
+    return response.json();
   }
 }
 
